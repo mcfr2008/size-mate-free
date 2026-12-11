@@ -88,6 +88,32 @@ body {
   }
 }
 
+.sources-card > .card-header {
+  background: transparent;
+}
+
+.sources-card:not(:has(#data-sources-panel.show)) > .card-header {
+  border-bottom: 0;
+}
+
+.sources-panel-toggle:focus-visible {
+  outline: 2px solid var(--tblr-primary);
+  outline-offset: 2px;
+  border-radius: var(--tblr-border-radius);
+}
+
+.sources-chevron i {
+  transition: transform 0.2s ease;
+}
+
+.sources-panel-toggle[aria-expanded="true"] .sources-chevron i {
+  transform: rotate(180deg);
+}
+
+#data-sources-panel.show .sources-panel {
+  border-top: 1px solid var(--tblr-border-color);
+}
+
 .sources-panel .sources-kpi .h2 {
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
