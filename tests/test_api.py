@@ -277,6 +277,16 @@ def test_recommend_uses_official_chart_for_matching_gender():
     })
     assert asics_shoes.status_code == 200
 
+    asics_dress = client.post("/api/v1/recommend", json={
+        "gender": "women",
+        "unit": "cm",
+        "measurements": {"height": 168, "chest": 90, "waist": 74},
+        "brand_id": _brand_id("ASICS"),
+        "category": "dress",
+        "fit_preference": "regular",
+    })
+    assert asics_dress.status_code == 200
+
     assert shoes.status_code == 200
     assert shoes.json()["recommendations"][0]["size"] == "US 7.5"
     assert shoes.json()["chart_source"]["url"] == "https://www.adidas.com/us/help/size_charts/men-shoes"

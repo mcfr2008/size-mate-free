@@ -538,6 +538,7 @@ def _asics_nz_charts() -> list[OfficialChart]:
         ),
         OfficialChart("ASICS", "tops", "men", "NZ", url, men_tops),
         OfficialChart("ASICS", "tops", "women", "NZ", url, women_tops),
+        OfficialChart("ASICS", "dress", "women", "NZ", url, women_tops),
     ]
 
 
