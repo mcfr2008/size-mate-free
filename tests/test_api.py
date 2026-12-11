@@ -247,6 +247,36 @@ def test_recommend_uses_official_chart_for_matching_gender():
     })
     assert levis_shoes.status_code == 200
 
+    hm_women_shoes = client.post("/api/v1/recommend", json={
+        "gender": "women",
+        "unit": "cm",
+        "measurements": {"foot_length": 24.3},
+        "brand_id": _brand_id("H&M"),
+        "category": "shoes",
+        "fit_preference": "regular",
+    })
+    assert hm_women_shoes.status_code == 200
+
+    asics_tops = client.post("/api/v1/recommend", json={
+        "gender": "men",
+        "unit": "cm",
+        "measurements": {"height": 178, "chest": 100, "waist": 88},
+        "brand_id": _brand_id("ASICS"),
+        "category": "tops",
+        "fit_preference": "regular",
+    })
+    assert asics_tops.status_code == 200
+
+    asics_shoes = client.post("/api/v1/recommend", json={
+        "gender": "women",
+        "unit": "cm",
+        "measurements": {"foot_length": 25.5},
+        "brand_id": _brand_id("ASICS"),
+        "category": "shoes",
+        "fit_preference": "regular",
+    })
+    assert asics_shoes.status_code == 200
+
     assert shoes.status_code == 200
     assert shoes.json()["recommendations"][0]["size"] == "US 7.5"
     assert shoes.json()["chart_source"]["url"] == "https://www.adidas.com/us/help/size_charts/men-shoes"

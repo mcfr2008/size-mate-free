@@ -434,6 +434,113 @@ def _puma_shoes() -> list[OfficialChart]:
     ]
 
 
+def _hm_women_shoes() -> OfficialChart:
+    url = "https://id.hm.com/en/pages/size-guide-women"
+    pairs = (
+        (34, 21.6),
+        (35, 22.3),
+        (36, 23.0),
+        (37, 23.6),
+        (38, 24.3),
+        (39, 25.0),
+        (40, 25.6),
+        (41, 26.3),
+        (42, 26.9),
+    )
+    return OfficialChart(
+        "H&M",
+        "shoes",
+        "women",
+        "ID",
+        url,
+        tuple(_point(f"EU {size}", cm) for size, cm in pairs),
+    )
+
+
+def _asics_nz_charts() -> list[OfficialChart]:
+    url = "https://www.asics.com/nz/en-nz/size-guide"
+    men_shoe_pairs = (
+        (4, 22.5),
+        (5, 23.5),
+        (5.5, 24.0),
+        (6, 24.5),
+        (6.5, 25.0),
+        (7, 25.5),
+        (7.5, 25.75),
+        (8, 26.0),
+        (8.5, 26.5),
+        (9, 27.0),
+        (9.5, 27.5),
+        (10, 28.0),
+        (10.5, 28.25),
+        (11, 28.5),
+        (11.5, 29.0),
+        (12, 29.5),
+        (12.5, 30.0),
+        (13, 30.5),
+        (13.5, 30.75),
+        (14, 31.0),
+        (15, 32.0),
+        (16, 33.0),
+    )
+    women_shoe_pairs = (
+        (5, 22.0),
+        (5.5, 22.5),
+        (6, 23.0),
+        (6.5, 23.5),
+        (7, 24.0),
+        (7.5, 24.5),
+        (8, 25.0),
+        (8.5, 25.5),
+        (9, 25.75),
+        (9.5, 26.0),
+        (10, 26.5),
+        (10.5, 27.0),
+        (11, 27.5),
+        (11.5, 28.0),
+        (12, 28.5),
+        (12.5, 28.75),
+        (13, 29.0),
+    )
+    men_tops = (
+        _body("XS", (87, 93), (74, 80), (87, 92)),
+        _body("S", (93, 99), (80, 86), (92, 98)),
+        _body("M", (99, 105), (86, 92), (98, 104)),
+        _body("L", (105, 111), (92, 99), (104, 110)),
+        _body("XL", (111, 117), (99, 107), (110, 116)),
+        _body("2XL", (117, 126), (107, 115), (116, 124)),
+        _body("3XL", (126, 133), (115, 126), (124, 132)),
+    )
+    women_tops = (
+        _body("XS", (78, 84), (63, 67), (86, 91)),
+        _body("S", (84, 90), (67, 73), (91, 97)),
+        _body("M", (90, 96), (73, 79), (97, 103)),
+        _body("L", (96, 103), (79, 86), (103, 110)),
+        _body("XL", (103, 111), (86, 95), (110, 117)),
+        _body("2XL", (111, 119), (95, 104), (117, 125)),
+    )
+    return [
+        OfficialChart(
+            "ASICS",
+            "shoes",
+            "men",
+            "US",
+            url,
+            tuple(_point(f"US {_label(us_size)}", cm) for us_size, cm in men_shoe_pairs),
+        ),
+        OfficialChart(
+            "ASICS",
+            "shoes",
+            "women",
+            "US",
+            url,
+            tuple(_point(f"US {_label(us_size)}", cm) for us_size, cm in women_shoe_pairs),
+        ),
+        OfficialChart("ASICS", "tops", "men", "NZ", url, men_tops),
+        OfficialChart("ASICS", "tops", "women", "NZ", url, women_tops),
+    ]
+
+
 def _new_balance_shoes() -> list[OfficialChart]:
     url = "https://www.newbalance.com/size-guide.html"
     men_rows = []
@@ -622,6 +729,7 @@ def official_charts() -> tuple[OfficialChart, ...]:
         OfficialChart("H&M", "tops", "men", "AE", hm_men_url, hm_men_tops),
         OfficialChart("H&M", "pants", "men", "AE", hm_men_url, hm_men_pants),
         OfficialChart("H&M", "shoes", "men", "AE", hm_men_url, hm_men_shoes),
+        _hm_women_shoes(),
         OfficialChart("Puma", "tops", "men", "AU", puma_url, puma_men),
         OfficialChart("Puma", "pants", "men", "AU", puma_url, tuple(
             (label, tuple(measure for measure in measures if measure[0] != "chest"))
@@ -637,6 +745,7 @@ def official_charts() -> tuple[OfficialChart, ...]:
         *_new_balance_shoes(),
         OfficialChart("ASICS", "pants", "men", "US", "https://www.asics.com/us/en-us/aligned-size-charts/", asics_men_pants),
         OfficialChart("ASICS", "pants", "women", "US", "https://www.asics.com/us/en-us/aligned-size-charts/", asics_women_pants),
+        *_asics_nz_charts(),
         *_levis_charts(),
     ]
     return tuple(charts)
