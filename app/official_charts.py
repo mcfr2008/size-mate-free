@@ -274,13 +274,97 @@ def _nike_extra_charts() -> list[OfficialChart]:
     (22, 39),
     (22.5, 39.5),
   )
+  women_dress_url = "https://www.nike.com/size-fit/womens-skirt-dress"
+  women_dress = _nike_inch_body(
+    (
+      ("XXS", 27.5, 29.5, 21.25, 23.5, 30.5, 33),
+      ("XS", 29.5, 32.5, 23.5, 26, 33, 35.5),
+      ("S", 32.5, 35.5, 26, 29, 35.5, 38.5),
+      ("M", 35.5, 38, 29, 31.5, 38.5, 41),
+      ("L", 38, 41, 31.5, 34.5, 41, 44),
+      ("XL", 41, 44.5, 34.5, 38.5, 44, 47),
+      ("XXL", 44.5, 48.5, 38.5, 42.5, 47, 50),
+      ("0X", 44, 47, 40, 43, 48, 51),
+      ("1X", 47, 49.5, 43, 45.5, 51, 54),
+      ("2X", 49.5, 52, 45.5, 49, 54, 57),
+      ("3X", 52, 55, 49, 53, 57, 61),
+      ("4X", 55, 58, 53, 57, 61, 65),
+    ),
+    include_chest=True,
+  )
   return [
     OfficialChart("Nike", "tops", "men", "US", men_tops_url, men_tops),
     OfficialChart("Nike", "pants", "men", "US", men_pants_url, men_pants),
     OfficialChart("Nike", "pants", "women", "US", women_pants_url, women_pants),
+    OfficialChart("Nike", "dress", "women", "US", women_dress_url, women_dress),
     _nike_shoe_chart("men", "US", men_shoes_url, men_shoe_pairs),
     _nike_shoe_chart("women", "US", women_shoes_url, women_shoe_pairs),
   ]
+
+
+def _puma_shoes() -> list[OfficialChart]:
+    url = "https://au.puma.com/au/en/help/size-guide"
+    men_pairs = (
+        (4, 22),
+        (4.5, 22.5),
+        (5, 23),
+        (5.5, 23.5),
+        (6, 24),
+        (6.5, 24.5),
+        (7, 25),
+        (7.5, 25.5),
+        (8, 26),
+        (8.5, 26.5),
+        (9, 27),
+        (9.5, 27.5),
+        (10, 28),
+        (10.5, 28.5),
+        (11, 29),
+        (11.5, 29.5),
+        (12, 30),
+        (12.5, 30.5),
+        (13, 31),
+        (14, 31.5),
+        (15, 32),
+        (16, 32.5),
+        (17, 33),
+        (18, 33.5),
+    )
+    women_pairs = (
+        (4, 20.5),
+        (4.5, 21),
+        (5, 21.5),
+        (5.5, 22),
+        (6, 22.5),
+        (6.5, 23),
+        (7, 23.5),
+        (7.5, 24),
+        (8, 24.5),
+        (8.5, 25),
+        (9, 25.5),
+        (9.5, 26),
+        (10, 26.5),
+        (10.5, 27),
+        (11, 27.5),
+    )
+    return [
+        OfficialChart(
+            "Puma",
+            "shoes",
+            "men",
+            "AU",
+            url,
+            tuple(_point(f"US {_label(us_size)}", cm) for us_size, cm in men_pairs),
+        ),
+        OfficialChart(
+            "Puma",
+            "shoes",
+            "women",
+            "AU",
+            url,
+            tuple(_point(f"US {_label(us_size)}", cm) for us_size, cm in women_pairs),
+        ),
+    ]
 
 
 def _new_balance_shoes() -> list[OfficialChart]:
@@ -453,6 +537,14 @@ def official_charts() -> tuple[OfficialChart, ...]:
         OfficialChart("Adidas", "tops", "women", "US", "https://www.adidas.com/us/help/size_charts/women-shirts_tops", adidas_women_tops),
         OfficialChart("Adidas", "pants", "men", "US", "https://www.adidas.com/us/help/size_charts/men-pants_shorts", adidas_men_pants),
         OfficialChart("Adidas", "pants", "women", "US", "https://www.adidas.com/us/help/size_charts/women-pants_shorts", adidas_women_pants),
+        OfficialChart(
+            "Adidas",
+            "dress",
+            "women",
+            "US",
+            "https://www.adidas.com/us/help/size_charts/women-shirts_tops",
+            adidas_women_tops,
+        ),
         *_adidas_shoes(),
         OfficialChart("H&M", "tops", "women", "ID", hm_women_url, _hm_women()),
         OfficialChart("H&M", "pants", "women", "ID", hm_women_url, tuple(
@@ -473,6 +565,7 @@ def official_charts() -> tuple[OfficialChart, ...]:
             (label, tuple(measure for measure in measures if measure[0] != "chest"))
             for label, measures in puma_women
         )),
+        *_puma_shoes(),
         *_new_balance_shoes(),
         OfficialChart("ASICS", "pants", "men", "US", "https://www.asics.com/us/en-us/aligned-size-charts/", asics_men_pants),
         OfficialChart("ASICS", "pants", "women", "US", "https://www.asics.com/us/en-us/aligned-size-charts/", asics_women_pants),
