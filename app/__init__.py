@@ -1,0 +1,1 @@
+"""SizeMate application package."""
