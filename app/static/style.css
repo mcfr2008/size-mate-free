@@ -134,3 +134,11 @@ body {
 #brand-source-filter {
   max-width: 28rem;
 }
+
+.official-catalog-table .btn {
+  white-space: nowrap;
+}
+
+.official-catalog-table th {
+  font-size: 0.75rem;
+}

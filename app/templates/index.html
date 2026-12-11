@@ -252,10 +252,22 @@
                         <p class="text-secondary mb-0" data-i18n="researchOverviewBody">ตารางที่ยืนยันจากเว็บทางการถูกใช้แนะนำไซต์แล้ว แบรนด์ที่ยังไม่มีตารางร่างกายจะไม่ถูกแนะนำ และข้อมูลตัวอย่างจะไม่ถูกใช้</p>
                       </div>
                       <div class="col-lg-4">
-                        <div class="card card-sm bg-primary-lt">
-                          <div class="card-body py-3">
-                            <div class="subheader" data-i18n="verifiedChartsTotal">ตารางที่ยืนยันในระบบ</div>
-                            <div class="h1 mb-0"><strong>{{ verified_chart_total }}</strong></div>
+                        <div class="row g-2">
+                          <div class="col-6">
+                            <div class="card card-sm bg-primary-lt">
+                              <div class="card-body py-3">
+                                <div class="subheader" data-i18n="verifiedChartsTotal">ตารางที่ยืนยันในระบบ</div>
+                                <div class="h1 mb-0"><strong>{{ verified_chart_total }}</strong></div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <div class="card card-sm bg-azure-lt">
+                              <div class="card-body py-3">
+                                <div class="subheader" data-i18n="officialLinksTotal">ลิงก์ทางการที่รวบรวม</div>
+                                <div class="h1 mb-0"><strong>{{ official_link_total }}</strong></div>
+                              </div>
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -408,8 +420,49 @@
                                 <div class="card card-sm h-100 source-research-result">
                                   <div class="card-body">
                                     <h4 class="h4 mb-2" data-i18n="officialPagesTitle">หน้าตารางทางการที่ตรวจดู</h4>
-                                    <p class="text-secondary mb-2" data-i18n="{{ brand_research[brand.id].detail_key }}">รายละเอียดการค้นคว้า</p>
+                                    <p class="text-secondary small mb-2" data-i18n="{{ brand_research[brand.id].detail_key }}">รายละเอียดการค้นคว้า</p>
+                                    {% if brand_catalog[brand.id] %}
+                                    <h5 class="h5 mb-2" data-i18n="officialCatalogTitle">ลิงก์ทางการตามหมวด</h5>
+                                    <div class="table-responsive official-catalog-table mb-3">
+                                      <table class="table table-sm table-vcenter card-table">
+                                        <thead>
+                                          <tr>
+                                            <th data-i18n="catalogColumnCategory">หมวด</th>
+                                            <th data-i18n="regionLabel">ภูมิภาค</th>
+                                            <th data-i18n="catalogColumnStatus">สถานะ</th>
+                                            <th></th>
+                                          </tr>
+                                        </thead>
+                                        <tbody>
+                                          {% for link in brand_catalog[brand.id] %}
+                                          <tr>
+                                            <td>
+                                              <span data-i18n="{{ link.category }}">{{ link.category }}</span>
+                                              ·
+                                              <span data-i18n="{{ link.gender }}">{{ link.gender }}</span>
+                                            </td>
+                                            <td>{{ link.region }}</td>
+                                            <td>
+                                              {% if link.verified_in_app %}
+                                              <span class="badge bg-green-lt"><span data-i18n="catalogStatusImported">นำเข้าแล้ว</span></span>
+                                              {% else %}
+                                              <span class="badge bg-secondary-lt"><span data-i18n="catalogStatusLinkOnly">ลิงก์อ้างอิง</span></span>
+                                              {% endif %}
+                                            </td>
+                                            <td class="text-end">
+                                              <a href="{{ link.url }}" class="btn btn-sm btn-ghost-secondary" target="_blank" rel="noopener noreferrer">
+                                                <span data-i18n="viewSourceChart">ดูตารางต้นทาง</span>
+                                                <i class="ti ti-external-link"></i>
+                                              </a>
+                                            </td>
+                                          </tr>
+                                          {% endfor %}
+                                        </tbody>
+                                      </table>
+                                    </div>
+                                    {% endif %}
                                     {% if brand_research[brand.id].sources %}
+                                    <h5 class="h5 mb-2" data-i18n="officialSupplementTitle">ลิงก์เพิ่มเติม</h5>
                                     <div class="list-group list-group-flush mb-2">
                                       {% for source in brand_research[brand.id].sources %}
                                       <a class="list-group-item list-group-item-action px-0 d-flex align-items-center justify-content-between" href="{{ source.url }}" target="_blank" rel="noopener noreferrer">
@@ -418,7 +471,7 @@
                                       </a>
                                       {% endfor %}
                                     </div>
-                                    {% else %}
+                                    {% elif not brand_catalog[brand.id] %}
                                     <p class="text-secondary small" data-i18n="researchNoOfficialLinks">ยังไม่มีลิงก์ทางการที่บันทึกสำหรับแบรนด์นี้</p>
                                     {% endif %}
                                     {% if chart_sources[brand.id] %}

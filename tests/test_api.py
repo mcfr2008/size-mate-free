@@ -3,7 +3,8 @@ from fastapi.testclient import TestClient
 from app.database import SessionLocal
 from app.main import app
 from app.models import SizeChart
-from app.seed import seed_database
+from app.brand_source_catalog import catalog_link_count
+from app.seed import BRAND_NAMES, seed_database
 
 
 def setup_module():
@@ -13,6 +14,11 @@ def setup_module():
 
 
 client = TestClient(app)
+
+
+def test_every_brand_has_minimum_official_catalog_links():
+    for name, _, _ in BRAND_NAMES:
+        assert catalog_link_count(name) >= 7, name
 
 
 def test_home_page():
@@ -39,6 +45,10 @@ def test_home_page_shows_research_progress_separately_from_app_charts():
     assert "https://www.zara.com/th/en/help-center/SizeGuide" in response.text
     assert 'id="brand-source-filter"' in response.text
     assert "coverage-matrix" in response.text
+    assert 'data-i18n="officialCatalogTitle"' in response.text
+    assert "official-catalog-table" in response.text
+    assert "https://www.nike.com/size-fit/mens-tops-alpha" in response.text
+    assert 'data-i18n="officialLinksTotal"' in response.text
     assert 'data-i18n="researchZaraDetail"' in response.text
     assert 'data-i18n="researchLevisDetail"' in response.text
     assert response.text.count('data-brand-source="') == 10

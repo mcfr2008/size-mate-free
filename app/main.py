@@ -8,6 +8,7 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy import case, select
 from sqlalchemy.orm import Session
 
+from app.brand_source_catalog import catalog_entries
 from app.database import Base, engine, get_db
 from app.models import Brand, SizeChart, SizeChartRow, SizeMeasurement
 from app.schemas import FeedbackRequest, RecommendationRequest
@@ -100,14 +101,9 @@ BRAND_RESEARCH = {
         "detail_key": "researchNikeDetail",
         "sources": [
             {
-                "label_key": "researchNikeUsSource",
-                "label_th": "ตารางเสื้อผู้หญิง — US",
-                "url": "https://www.nike.com/size-fit/womens-tops-alpha",
-            },
-            {
-                "label_key": "researchNikeUkSource",
-                "label_th": "ตารางเสื้อผู้หญิง — UK",
-                "url": "https://www.nike.com/gb/size-fit/womens-tops-alpha",
+                "label_key": "researchNikeHubSource",
+                "label_th": "ศูนย์รวมตารางไซต์ Nike",
+                "url": "https://www.nike.com/size-fit",
             },
         ],
     },
@@ -151,9 +147,19 @@ BRAND_RESEARCH = {
         "detail_key": "researchUniqloDetail",
         "sources": [
             {
-                "label_key": "researchUniqloSource",
-                "label_th": "วิธีเลือกไซต์ — ตารางอยู่ที่หน้าสินค้า",
+                "label_key": "researchUniqloThFaqSource",
+                "label_th": "วิธีดูตารางไซต์ — ไทย",
+                "url": "https://faq-th.uniqlo.com/articles/en_US/Knowledge/How-to-check-compare-the-size-chart",
+            },
+            {
+                "label_key": "researchUniqloUsFaqSource",
+                "label_th": "วิธีเลือกไซต์ — US",
                 "url": "https://faq-us.uniqlo.com/articles/en_US/FAQ/How-can-I-figure-out-my-size",
+            },
+            {
+                "label_key": "researchUniqloMeasurementSource",
+                "label_th": "ไกด์ความยาวตามส่วนสูง — ไทย",
+                "url": "https://www.uniqlo.com/th/en/special-feature/measurement",
             },
         ],
     },
@@ -297,6 +303,21 @@ def home(request: Request, db: Session = Depends(get_db)):
             }
         )
 
+    brand_catalog = {}
+    official_link_total = 0
+    for brand in brands:
+        verified_keys = {(source["category"], source["gender"]) for source in chart_sources[brand.id]}
+        catalog_rows = []
+        for entry in catalog_entries(brand.name):
+            catalog_rows.append(
+                {
+                    **entry,
+                    "verified_in_app": (entry["category"], entry["gender"]) in verified_keys,
+                }
+            )
+        brand_catalog[brand.id] = catalog_rows
+        official_link_total += len(catalog_rows)
+
     return templates.TemplateResponse(
         request=request,
         name="index.html",
@@ -309,6 +330,8 @@ def home(request: Request, db: Session = Depends(get_db)):
             "research_counts": research_counts,
             "sample_brand_ids": sample_brand_ids,
             "verified_chart_total": verified_chart_total,
+            "brand_catalog": brand_catalog,
+            "official_link_total": official_link_total,
         },
     )
 
