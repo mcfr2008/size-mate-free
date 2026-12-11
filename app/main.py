@@ -177,6 +177,11 @@ BRAND_RESEARCH = {
                 "label_th": "ตารางรองเท้า — US",
                 "url": "https://www.newbalance.com/size-guide.html",
             },
+            {
+                "label_key": "researchNewBalanceEsApparelSource",
+                "label_th": "ตารางเสื้อผ้า — สเปน (เซนติเมตร)",
+                "url": "https://www.newbalance.com/es/customercare-sizeguide-apparel.html",
+            },
         ],
     },
     "ASICS": {

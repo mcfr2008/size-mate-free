@@ -542,6 +542,44 @@ def _asics_nz_charts() -> list[OfficialChart]:
     ]
 
 
+def _new_balance_apparel() -> list[OfficialChart]:
+    """Centimeter columns from New Balance Spain official apparel guide (inches table on same page)."""
+    url = "https://www.newbalance.com/es/customercare-sizeguide-apparel.html"
+    men = (
+        _body("XS", (84, 89), (69, 74), (81, 86)),
+        _body("S", (89, 97), (74, 79), (86, 94)),
+        _body("M", (97, 104), (79, 86), (94, 102)),
+        _body("L", (104, 112), (86, 94), (102, 109)),
+        _body("XL", (112, 122), (94, 104), (109, 117)),
+        _body("2XL", (122, 135), (104, 117), (117, 127)),
+        _body("3XL", (135, 145), (117, 127), (127, 137)),
+    )
+    women = (
+        _body("XXS", (71, 76), (56, 61), (79, 84)),
+        _body("XS", (76, 81), (61, 66), (84, 89)),
+        _body("S", (81, 89), (66, 71), (89, 97)),
+        _body("M", (89, 94), (71, 79), (97, 102)),
+        _body("L", (94, 102), (79, 86), (102, 109)),
+        _body("XL", (102, 112), (86, 97), (109, 119)),
+        _body("2XL", (112, 119), (97, 107), (119, 127)),
+    )
+    men_pants = tuple(
+        (label, tuple(measure for measure in measures if measure[0] != "chest"))
+        for label, measures in men
+    )
+    women_pants = tuple(
+        (label, tuple(measure for measure in measures if measure[0] != "chest"))
+        for label, measures in women
+    )
+    return [
+        OfficialChart("New Balance", "tops", "men", "ES", url, men),
+        OfficialChart("New Balance", "pants", "men", "ES", url, men_pants),
+        OfficialChart("New Balance", "tops", "women", "ES", url, women),
+        OfficialChart("New Balance", "pants", "women", "ES", url, women_pants),
+        OfficialChart("New Balance", "dress", "women", "ES", url, women),
+    ]
+
+
 def _new_balance_shoes() -> list[OfficialChart]:
     url = "https://www.newbalance.com/size-guide.html"
     men_rows = []
@@ -743,6 +781,7 @@ def official_charts() -> tuple[OfficialChart, ...]:
         )),
         OfficialChart("Puma", "dress", "women", "AU", puma_url, puma_women),
         *_puma_shoes(),
+        *_new_balance_apparel(),
         *_new_balance_shoes(),
         OfficialChart("ASICS", "pants", "men", "US", "https://www.asics.com/us/en-us/aligned-size-charts/", asics_men_pants),
         OfficialChart("ASICS", "pants", "women", "US", "https://www.asics.com/us/en-us/aligned-size-charts/", asics_women_pants),
