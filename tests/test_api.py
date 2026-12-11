@@ -16,6 +16,37 @@ def setup_module():
 client = TestClient(app)
 
 
+def test_home_template_tolerates_missing_catalog_context():
+    from jinja2 import Environment, FileSystemLoader
+
+    env = Environment(loader=FileSystemLoader("app/templates"))
+    template = env.get_template("index.html")
+
+    class Brand:
+        id = 1
+        name = "Nike"
+
+    html = template.render(
+        brands=[Brand()],
+        chart_sources={1: []},
+        brand_research={
+            1: {
+                "status": "partial",
+                "status_key": "researchPartialStatus",
+                "detail_key": "researchNikeDetail",
+                "sources": [],
+            }
+        },
+        brand_coverage=[],
+        coverage_slots=[],
+        research_counts={"partial": 1, "checked": 0, "pending": 0},
+        sample_brand_ids=set(),
+        verified_chart_total=0,
+    )
+
+    assert "แหล่งอ้างอิงข้อมูล" in html
+
+
 def test_every_brand_has_minimum_official_catalog_links():
     for name, _, _ in BRAND_NAMES:
         assert catalog_link_count(name) >= 7, name
