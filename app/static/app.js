@@ -1,7 +1,7 @@
 const translations = {
   th: {
     documentTitle: "SizeMate — เลือกไซต์เสื้อผ้าและรองเท้า",
-    pagePretitle: "คู่มือแนะนำไซต์",
+    skipToForm: "ข้ามไปกรอกสัดส่วน",
     pageTitle: "เลือกไซต์ให้พอดีกับคุณ",
     pageSubtitle: "กรอกสัดส่วนของคุณ เพื่อดูไซต์แนะนำจากตารางของแต่ละแบรนด์",
     productTypes: "เสื้อผ้าและรองเท้า",
@@ -41,6 +41,8 @@ const translations = {
     measurementPrivacy: "ข้อมูลที่กรอกใช้คำนวณคำแนะนำไซต์",
     recommendButton: "ดูไซต์ที่แนะนำ",
     resultHeading: "ไซต์ที่แนะนำ",
+    resultEmpty: "กรอกสัดส่วน แล้วกดดูไซต์ที่แนะนำ ผลจะอยู่บนใบนี้",
+    resultPending: "กำลังเทียบกับตารางไซต์",
     beforeBuying: "ก่อนเลือกซื้อ",
     sizeNote: "ไซต์อาจต่างกันตามแบรนด์และประเทศ ควรตรวจตารางไซต์ของสินค้าก่อนสั่งซื้อ",
     sourcesByBrand: "แหล่งอ้างอิงข้อมูล",
@@ -109,7 +111,7 @@ const translations = {
   },
   en: {
     documentTitle: "SizeMate — Clothing and Shoe Size Finder",
-    pagePretitle: "Size guide",
+    skipToForm: "Skip to measurements",
     pageTitle: "Find the right fit for you",
     pageSubtitle: "Enter your measurements to see size recommendations from each brand's chart.",
     productTypes: "Clothing and shoes",
@@ -149,6 +151,8 @@ const translations = {
     measurementPrivacy: "Your measurements are used to calculate size recommendations.",
     recommendButton: "Get size recommendations",
     resultHeading: "Recommended size",
+    resultEmpty: "Enter your measurements, then ask for a size. The result stays on this slip.",
+    resultPending: "Comparing your measurements with the size chart",
     beforeBuying: "Before you buy",
     sizeNote: "Sizing varies by brand and country. Check the item's size chart before ordering.",
     sourcesByBrand: "Data sources",
@@ -270,6 +274,8 @@ function applyLanguage() {
       else showConverter();
     } else if (lastRecommendation) {
       renderResult(lastRecommendation, false);
+    } else {
+      showEmptyResult();
     }
   }
 }
@@ -320,20 +326,28 @@ function updateSelectedBrandLogo() {
 brandSelect.addEventListener("change", updateSelectedBrandLogo);
 
 function setCategory(category) {
-  tabs.forEach(tab => tab.classList.toggle("active", tab.dataset.category === category));
+  tabs.forEach(tab => {
+    const active = tab.dataset.category === category;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", String(active));
+  });
   const isShoes = category === "shoes";
   const isConvert = category === "convert";
   converterMode = isConvert;
   categoryInput.value = isShoes ? "shoes" : document.querySelector("#clothing-category").value;
-  bodyFields.hidden = isShoes;
+  bodyFields.hidden = isShoes || isConvert;
   shoeFields.hidden = !isShoes;
-  fitField.hidden = isShoes;
-  clothingCategoryField.hidden = isShoes;
+  fitField.hidden = isShoes || isConvert;
+  clothingCategoryField.hidden = isShoes || isConvert;
   formCard.hidden = isConvert;
-  resultCard.classList.toggle("hidden", !isConvert);
+  resultCard.classList.remove("hidden");
   if (isConvert) {
     lastConversion = null;
     showConverter();
+  } else if (lastRecommendation) {
+    renderResult(lastRecommendation, false);
+  } else {
+    showEmptyResult();
   }
 }
 
@@ -362,7 +376,9 @@ unit.addEventListener("change", () => {
 
 document.querySelector("#recommend-form").addEventListener("submit", async event => {
   event.preventDefault();
-  const data = new FormData(event.currentTarget);
+  const form = event.currentTarget;
+  const submit = form.querySelector("[type=submit]");
+  const data = new FormData(form);
   const measurements = {};
   for (const [key, value] of data.entries()) {
     if (["height", "chest", "waist", "hip", "foot_length"].includes(key) && value !== "") {
@@ -377,16 +393,31 @@ document.querySelector("#recommend-form").addEventListener("submit", async event
     category: data.get("category") === "shoes" ? "shoes" : data.get("category-choice"),
     fit_preference: data.get("fit_preference"),
   };
-  const response = await fetch("/api/v1/recommend", {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify(payload),
-  });
-  const result = await response.json();
-  converterMode = false;
-  lastRecommendation = response.ok ? result : {error: result.detail};
-  renderResult(lastRecommendation);
+  submit.disabled = true;
+  submit.setAttribute("aria-busy", "true");
+  resultCard.classList.remove("hidden");
+  document.querySelector("#result-content").innerHTML = `<p class="ticket-pending">${escapeHtml(t("resultPending"))}</p>`;
+  try {
+    const response = await fetch("/api/v1/recommend", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(payload),
+    });
+    const result = await response.json();
+    converterMode = false;
+    lastRecommendation = response.ok ? result : {error: result.detail};
+    renderResult(lastRecommendation);
+  } finally {
+    submit.disabled = false;
+    submit.removeAttribute("aria-busy");
+  }
 });
+
+function showEmptyResult() {
+  resultTitle.textContent = t("resultHeading");
+  resultCard.classList.remove("hidden");
+  document.querySelector("#result-content").innerHTML = `<p class="ticket-empty">${escapeHtml(t("resultEmpty"))}</p>`;
+}
 
 function localizedError(error) {
   const errorKeys = {
@@ -416,11 +447,13 @@ function renderResult(result, shouldScroll = true) {
     content.innerHTML = `<div class="alert alert-danger mb-0"><h2 class="h3">${escapeHtml(t("errorHeading"))}</h2><p class="mb-0">${escapeHtml(localizedError(result.error))}</p></div>`;
     return;
   }
-  const rows = result.recommendations.map(item => {
+  const best = result.recommendations[0];
+  const bestSize = !best || best.size === "Unknown" ? t("sizeUnavailable") : best.size;
+  const bestConfidence = best?.confidence ?? 0;
+  const rows = result.recommendations.slice(1).map(item => {
     const size = item.size === "Unknown" ? t("sizeUnavailable") : item.size;
     return `<div class="size-row"><strong>${escapeHtml(size)}</strong><span class="confidence">${item.confidence}%</span></div>`;
   }).join("");
-  const bestConfidence = result.recommendations[0]?.confidence ?? 0;
   const conversionLabels = {
     "US Men": t("usMen"),
     "US Women": t("usWomen"),
@@ -449,12 +482,13 @@ function renderResult(result, shouldScroll = true) {
     : `<span class="brand-logo-frame result-brand-logo" aria-hidden="true"><span class="brand-logo-fallback">${brandInitial}</span></span>`;
 
   content.innerHTML = `
-    <div class="result-brand-heading">${brandLogo}<h2 class="h2">${escapeHtml(result.brand)}</h2></div>
+    <div class="result-brand-heading">${brandLogo}<p class="result-brand-name">${escapeHtml(result.brand)}</p></div>
     ${note ? `<div class="note">${escapeHtml(note)}</div>` : ""}
-    ${isSample ? `<div class="alert alert-warning text-dark">${escapeHtml(t("sampleWarning"))}</div>` : ""}
-    <p class="text-secondary mb-2">${escapeHtml(t("closestScore"))}: <strong>${bestConfidence}%</strong></p>
-    <div class="size-list">${rows}</div>
-    ${conversions ? `<h3 class="h4 mt-4 mb-2">${escapeHtml(t("equivalentSizes"))}</h3><div class="conversion">${conversions}</div>` : ""}
+    ${isSample ? `<div class="alert alert-warning">${escapeHtml(t("sampleWarning"))}</div>` : ""}
+    <p class="size-hero"><span class="size-hero-value">${escapeHtml(bestSize)}</span></p>
+    <p class="size-hero-meta"><span>${escapeHtml(t("closestScore"))}</span><strong class="confidence">${bestConfidence}%</strong></p>
+    ${rows ? `<div class="size-list">${rows}</div>` : ""}
+    ${conversions ? `<h3 class="block-title">${escapeHtml(t("equivalentSizes"))}</h3><div class="conversion">${conversions}</div>` : ""}
     <p class="source">${escapeHtml(t("sourceHeading"))}: ${escapeHtml(sourceType)} · ${escapeHtml(t("regionLabel"))} ${escapeHtml(result.chart_source.region)}<br>
       ${escapeHtml(t("effectiveDate"))} ${escapeHtml(updatedDate)}
       ${sourceUrl && !isSample ? `<br><a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("openSource"))}</a>` : ""}</p>
@@ -468,8 +502,7 @@ function showConverter() {
   resultTitle.textContent = t("converterHeading");
   resultCard.classList.remove("hidden");
   document.querySelector("#result-content").innerHTML = `
-    <h2 class="h2">${escapeHtml(t("converterHeading"))}</h2>
-    <p>${escapeHtml(t("converterIntro"))}</p>
+    <p class="converter-intro">${escapeHtml(t("converterIntro"))}</p>
     <label class="form-label" for="convert-foot">${escapeHtml(t("converterInput"))}</label>
     <input class="form-control mb-3" id="convert-foot" type="number" min="10" max="40" step="0.1" value="${escapeHtml(converterFootLength)}">
     <button class="btn btn-primary" id="convert-button" type="button"><i class="ti ti-arrows-exchange icon me-1"></i>${escapeHtml(t("convertButton"))}</button>
@@ -500,7 +533,7 @@ function renderConversion(result) {
   };
   resultTitle.textContent = t("converterHeading");
   document.querySelector("#result-content").innerHTML = `
-    <h2 class="h2">${escapeHtml(t("convertedHeading"))}</h2>
+    <p class="block-title">${escapeHtml(t("convertedHeading"))}</p>
     <div class="conversion">${Object.entries(result).map(([key, value]) =>
       `<div><small>${escapeHtml(conversionLabels[key] || key)}</small><br><strong>${escapeHtml(value)}</strong></div>`
     ).join("")}</div>
