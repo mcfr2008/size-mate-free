@@ -194,6 +194,11 @@ BRAND_RESEARCH = {
                 "label_th": "คู่มือไซซ์ — UK (ไม่ระบุหน่วย)",
                 "url": "https://www.asics.com/gb/en-gb/customer-service/size-fit-guide/",
             },
+            {
+                "label_key": "researchAsicsNzSource",
+                "label_th": "คู่มือไซซ์ — NZ (เซนติเมตร)",
+                "url": "https://www.asics.com/nz/en-nz/size-guide",
+            },
         ],
     },
     "Uniqlo": {
