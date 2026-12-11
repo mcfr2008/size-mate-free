@@ -253,7 +253,7 @@
                         <div class="card card-sm bg-green-lt">
                           <div class="card-body py-3">
                             <div class="subheader" data-i18n="sourcesKpiBrands">แบรนด์ที่แนะนำได้</div>
-                            <div class="h2 mb-0">{{ brands_with_import }}/{{ brands|length }}</div>
+                            <div class="h2 mb-0">{{ brands_with_import | default(0) }}/{{ brands|length }}</div>
                           </div>
                         </div>
                       </div>
@@ -277,7 +277,7 @@
                         <div class="card card-sm">
                           <div class="card-body py-3">
                             <div class="subheader" data-i18n="coverageSlotTotal">หมวดมาตรฐาน</div>
-                            <div class="h2 mb-0">{{ coverage_slot_total }}</div>
+                            <div class="h2 mb-0">{{ coverage_slot_total | default(7) }}</div>
                           </div>
                         </div>
                       </div>
@@ -304,9 +304,10 @@
 
                     <div class="accordion sources-accordion" id="brand-sources">
                       {% for brand in brands %}
-                      {% set cov = coverage_by_brand[brand.id] %}
+                      {% set cov = coverage_by_brand.get(brand.id, {'verified_count': 0}) if coverage_by_brand is defined else {'verified_count': 0} %}
+                      {% set slot_total = coverage_slot_total | default(7) %}
                       {% set grouped_links = brand_catalog_grouped[brand.id] if brand_catalog_grouped is defined and brand.id in brand_catalog_grouped else [] %}
-                      {% set progress_pct = ((cov.verified_count / coverage_slot_total) * 100) | round if coverage_slot_total else 0 %}
+                      {% set progress_pct = ((cov.verified_count / slot_total) * 100) | round if slot_total else 0 %}
                       <div
                         class="accordion-item sources-brand-item"
                         data-brand-source="{{ brand.name | lower }}"
@@ -326,7 +327,7 @@
                             <span class="sources-brand-summary flex-grow-1 min-width-0">
                               <span class="d-flex flex-wrap align-items-center gap-2">
                                 <span class="fw-semibold">{{ brand.name }}</span>
-                                <span class="text-secondary small">{{ cov.verified_count }}/{{ coverage_slot_total }} <span data-i18n="sourcesSlotsLabel">หมวดในระบบ</span></span>
+                                <span class="text-secondary small">{{ cov.verified_count }}/{{ slot_total }} <span data-i18n="sourcesSlotsLabel">หมวดในระบบ</span></span>
                               </span>
                               <span class="progress progress-sm sources-progress mt-1" role="presentation">
                                 <span class="progress-bar bg-green" style="width: {{ progress_pct }}%"></span>
