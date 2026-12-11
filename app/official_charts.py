@@ -1,0 +1,320 @@
+"""Official body and foot charts with stated units and source URLs.
+
+Only measurements copied from an official chart are included. Sample ranges
+and tables that do not state a unit stay out of this list.
+"""
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class OfficialChart:
+    brand: str
+    category: str
+    gender: str
+    region: str
+    source_url: str
+    rows: tuple[tuple[str, tuple[tuple[str, float, float], ...]], ...]
+
+
+def _label(value: float) -> str:
+    return str(int(value)) if float(value).is_integer() else str(value)
+
+
+def _inches(low: float, high: float) -> tuple[float, float]:
+    return (round(low * 2.54, 2), round(high * 2.54, 2))
+
+
+def _inches_point(value: float) -> tuple[float, float]:
+    converted = round(value * 2.54, 2)
+    return (converted, converted)
+
+
+def _body(label: str, chest: tuple[float, float] | None, waist: tuple[float, float], hip: tuple[float, float]) -> tuple:
+    measures = []
+    if chest is not None:
+        measures.append(("chest", chest[0], chest[1]))
+    measures.append(("waist", waist[0], waist[1]))
+    measures.append(("hip", hip[0], hip[1]))
+    return (label, tuple(measures))
+
+
+def _point(label: str, centimeters: float) -> tuple:
+    return (label, (("foot_length", centimeters, centimeters),))
+
+
+def _adidas_shoes() -> list[OfficialChart]:
+    heel = (
+        22.1, 22.5, 22.9, 23.3, 23.8, 24.2, 24.6, 25.0, 25.5, 25.9,
+        26.3, 26.7, 27.1, 27.6, 28.0, 28.4, 28.8, 29.3, 29.7, 30.1,
+        30.5, 31.0, 31.4, 31.8, 32.6, 33.5, 34.3, 35.2,
+    )
+    men = (
+        4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5,
+        11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 16, 17, 18, 19, 20,
+    )
+    women = (
+        5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5,
+        11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5,
+    )
+    url = "https://www.adidas.com/us/help/size_charts/men-shoes"
+    return [
+        OfficialChart(
+            "Adidas", "shoes", "men", "US", url,
+            tuple(_point(f"US {_label(size)}", cm) for size, cm in zip(men, heel)),
+        ),
+        OfficialChart(
+            "Adidas", "shoes", "women", "US", url,
+            tuple(_point(f"US {_label(size)}", cm) for size, cm in zip(women, heel)),
+        ),
+    ]
+
+
+def _levis_charts() -> list[OfficialChart]:
+    url = "https://www.levi.com/US/en_US/info/sizeguide"
+    men_tops = (
+        _body("XS", _inches(32, 34), _inches(26, 28), _inches(32, 34)),
+        _body("S", _inches(35, 37), _inches(29, 31), _inches(35, 37)),
+        _body("M", _inches(38, 40), _inches(32, 34), _inches(38, 40)),
+        _body("L", _inches(41, 43), _inches(35, 37), _inches(41, 43)),
+        _body("XL", _inches(44, 46), _inches(38, 40), _inches(44, 46)),
+    )
+    men_pants = tuple(
+        (str(size), (("waist", *_inches(waist_lo, waist_hi)), ("hip", *_inches(seat_lo, seat_hi))))
+        for size, waist_lo, waist_hi, seat_lo, seat_hi in (
+            (28, 28.5, 29, 34.5, 35),
+            (29, 29.5, 30, 35.5, 36),
+            (30, 30.5, 31, 36.5, 37),
+            (31, 31.5, 32, 37.5, 38),
+            (32, 32.5, 33, 38.5, 39),
+            (33, 33.5, 34, 39.5, 40),
+            (34, 34.5, 35, 40.5, 41),
+            (36, 36.5, 37.5, 42.5, 43.5),
+            (38, 38.5, 39.5, 44.5, 45.5),
+        )
+    )
+    women_tops = (
+        _body("XS", _inches(31, 32), _inches(24.5, 25.5), _inches(33, 34)),
+        _body("S", _inches(33, 34), _inches(26.5, 27.5), _inches(35, 36)),
+        _body("M", _inches(35, 36), _inches(28.75, 29.75), _inches(37, 38)),
+        _body("L", _inches(37.5, 38.5), _inches(31.25, 32.25), _inches(39.5, 40.5)),
+        _body("XL", _inches(40, 41), _inches(34.25, 35.25), _inches(42, 43)),
+    )
+    women_pants = tuple(
+        (jean, (("waist", *_inches_point(waist)), ("hip", *_inches_point(hip))))
+        for jean, waist, hip in (
+            ("24", 25.25, 34),
+            ("25", 26.25, 35),
+            ("26", 27.25, 36),
+            ("27", 28.25, 37),
+            ("28", 29.25, 38),
+            ("29", 30.25, 39),
+            ("30", 31.25, 40),
+            ("31", 32.25, 41),
+            ("32", 33.25, 42),
+            ("33", 34.25, 43),
+            ("34", 35.25, 44),
+        )
+    )
+    return [
+        OfficialChart("Levi's", "tops", "men", "US", url, men_tops),
+        OfficialChart("Levi's", "pants", "men", "US", url, men_pants),
+        OfficialChart("Levi's", "tops", "women", "US", url, women_tops),
+        OfficialChart("Levi's", "pants", "women", "US", url, women_pants),
+    ]
+
+
+def _new_balance_shoes() -> list[OfficialChart]:
+    url = "https://www.newbalance.com/size-guide.html"
+    men_rows = []
+    women_rows = []
+    size = 2.5
+    while size <= 20:
+        centimeters = round(size + 18, 1)
+        men_rows.append(_point(f"US {_label(size)}", centimeters))
+        women_rows.append(_point(f"US {_label(size + 1.5)}", centimeters))
+        size = round(size + 0.5, 1)
+    return [
+        OfficialChart("New Balance", "shoes", "men", "US", url, tuple(men_rows)),
+        OfficialChart("New Balance", "shoes", "women", "US", url, tuple(women_rows)),
+    ]
+
+
+def _hm_women() -> tuple[tuple, ...]:
+    letters = (
+        "XXS", "XS", "S", "S", "M", "M", "L", "L", "XL", "XL", "XXL", "XXL", "3XL", "3XL",
+    )
+    eur = (32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58)
+    chest = (
+        (74, 78), (78, 82), (82, 86), (86, 90), (90, 94), (94, 98), (98, 102),
+        (102, 107), (107, 113), (113, 119), (119, 125), (125, 131), (131, 137), (137, 143),
+    )
+    waist = (
+        (58, 62), (62, 66), (66, 70), (70, 74), (74, 78), (78, 82.5), (82.5, 87.5),
+        (87.5, 93), (93, 99), (99, 105), (105, 111), (111, 117.5), (117.5, 124.5), (124.5, 131.5),
+    )
+    hip = (
+        (79, 83), (83, 87), (87, 91), (91, 94.5), (94.5, 97.5), (97.5, 100.5), (100.5, 103.5),
+        (103.5, 107.5), (107.5, 112.5), (112.5, 117.5), (117.5, 122.5), (122.5, 128), (128, 134), (134, 140),
+    )
+    return tuple(
+        _body(f"EUR {size} ({letter})", chest_range, waist_range, hip_range)
+        for size, letter, chest_range, waist_range, hip_range in zip(eur, letters, chest, waist, hip)
+    )
+
+
+def official_charts() -> tuple[OfficialChart, ...]:
+    nike_women_tops = (
+        _body("XXS", (70, 76), (54, 60), (78, 84)),
+        _body("XS", (76, 83), (60, 67), (84, 91)),
+        _body("S", (83, 90), (67, 74), (91, 98)),
+        _body("M", (90, 97), (74, 81), (98, 105)),
+        _body("L", (97, 104), (81, 88), (105, 112)),
+        _body("XL", (104, 114), (88, 98), (112, 120)),
+        _body("XXL", (114, 124), (98, 108), (120, 128)),
+        _body("0X", (112, 119), (101.5, 108.5), (122.5, 129.5)),
+        _body("1X", (119, 126), (108.5, 115.5), (129.5, 136.5)),
+        _body("2X", (126, 133), (115.5, 124), (136.5, 145)),
+        _body("3X", (133, 140), (124, 134), (145, 155)),
+        _body("4X", (140, 147), (134, 144), (155, 165)),
+    )
+    adidas_men_tops = (
+        _body("XS", (83, 86), (71, 74), (82, 85)),
+        _body("S", (87, 92), (75, 80), (86, 91)),
+        _body("M", (93, 100), (81, 88), (92, 99)),
+        _body("L", (101, 108), (89, 96), (100, 107)),
+        _body("XL", (109, 118), (97, 106), (108, 116)),
+        _body("2XL", (119, 130), (107, 119), (117, 125)),
+        _body("3XL", (131, 142), (120, 132), (126, 135)),
+    )
+    adidas_women_tops = (
+        _body("2XS", (73, 76), (57, 60), (82, 85)),
+        _body("XS", (77, 82), (61, 66), (86, 91)),
+        _body("S", (83, 88), (67, 72), (92, 97)),
+        _body("M", (89, 94), (73, 78), (98, 103)),
+        _body("L", (95, 101), (79, 85), (104, 110)),
+        _body("XL", (102, 109), (86, 94), (111, 117)),
+        _body("2XL", (110, 118), (95, 104), (118, 125)),
+    )
+    adidas_men_pants = (
+        _body("26 (XS)", None, (71.5, 74), (82.5, 85)),
+        _body("28 (XS-S)", None, (74.5, 77), (85.5, 88)),
+        _body("30 (S)", None, (77.5, 80), (88.5, 91)),
+        _body("32 (S-M)", None, (80.5, 84), (91.5, 95)),
+        _body("34 (M)", None, (84.5, 88), (95.5, 99)),
+        _body("36 (M-L)", None, (88.5, 92), (99.5, 103)),
+        _body("38 (L)", None, (92.5, 96), (103.5, 107)),
+        _body("40 (L-XL)", None, (96.5, 101), (107.5, 111.5)),
+        _body("42 (XL)", None, (101.5, 106), (112, 116)),
+        _body("44 (XL-2XL)", None, (106.5, 112.5), (116.5, 120.5)),
+        _body("46 (2XL)", None, (113, 119), (121, 125)),
+        _body("48 (2XL-3XL)", None, (119.5, 125.5), (125.5, 130)),
+        _body("50 (3XL)", None, (126, 132), (130.5, 135)),
+    )
+    adidas_women_pants = (
+        _body("2XS", None, (57, 60), (82, 85)),
+        _body("XS", None, (61, 66), (86, 91)),
+        _body("S", None, (67, 72), (92, 97)),
+        _body("M", None, (73, 78), (98, 103)),
+        _body("L", None, (79, 85), (104, 110)),
+        _body("XL", None, (86, 94), (111, 117)),
+        _body("2XL", None, (95, 104), (118, 125)),
+    )
+    puma_men = (
+        _body("XXS", (73, 80), (60, 67), (72, 79)),
+        _body("XS", (81, 88), (68, 75), (80, 87)),
+        _body("S", (89, 96), (76, 83), (88, 95)),
+        _body("M", (97, 104), (84, 91), (96, 103)),
+        _body("L", (105, 113), (92, 100), (104, 112)),
+        _body("XL", (114, 123), (101, 110), (113, 122)),
+        _body("2XL", (124, 133), (111, 121), (123, 132)),
+        _body("3XL", (134, 143), (122, 132), (133, 142)),
+        _body("4XL", (144, 153), (133, 143), (143, 152)),
+    )
+    puma_women = (
+        _body("XXS", (75, 79), (59, 63), (83, 87)),
+        _body("XS", (80, 84), (64, 68), (88, 92)),
+        _body("S", (85, 90), (69, 74), (93, 98)),
+        _body("M", (91, 98), (75, 82), (99, 106)),
+        _body("L", (99, 106), (83, 90), (107, 114)),
+        _body("XL", (107, 114), (91, 99), (115, 122)),
+        _body("2XL", (115, 122), (100, 108), (123, 130)),
+        _body("3XL", (123, 130), (109, 117), (131, 138)),
+    )
+    hm_men_tops = (
+        _body("XS", (78, 86), (66, 74), (85.5, 91.5)),
+        _body("S", (86, 94), (74, 82), (91.5, 97.5)),
+        _body("M", (94, 102), (82, 90), (97.5, 103.5)),
+        _body("L", (102, 110), (90, 98.5), (103.5, 109.5)),
+        _body("XL", (110, 118), (98.5, 107.5), (109.5, 115.5)),
+        _body("XXL", (118, 126), (107.5, 116.5), (115.5, 121.5)),
+        _body("3XL", (126, 134), (116.5, 125.5), (121.5, 127.5)),
+    )
+    hm_men_pants = tuple(
+        (label, tuple(measure for measure in measures if measure[0] != "chest"))
+        for label, measures in hm_men_tops
+    )
+    hm_men_shoes = (
+        _point("UK 5 / EUR 38", 24.3),
+        _point("UK 6 / EUR 39", 25.0),
+        _point("UK 6.5 / EUR 40", 25.6),
+        _point("UK 7.5 / EUR 41", 26.3),
+        _point("UK 8 / EUR 42", 26.9),
+        _point("UK 9 / EUR 43", 27.6),
+        _point("UK 9.5 / EUR 44", 28.3),
+        _point("UK 10.5 / EUR 45", 29.0),
+        _point("UK 11 / EUR 46", 29.5),
+        _point("UK 12 / EUR 47", 30.0),
+    )
+    asics_men_pants = (
+        _body("XS", None, (67.31, 74.93), (78.74, 87.63)),
+        _body("S", None, (74.93, 82.55), (87.63, 95.25)),
+        _body("M", None, (82.55, 91.44), (95.25, 102.87)),
+        _body("L", None, (91.44, 100.33), (102.87, 110.49)),
+        _body("XL", None, (100.33, 110.49), (110.49, 119.38)),
+        _body("2XL", None, (110.49, 123.19), (119.38, 128.27)),
+        _body("3XL", None, (123.19, 134.62), (128.27, 138.43)),
+    )
+    asics_women_pants = (
+        _body("2XS", None, (52.07, 58.42), (76.20, 82.55)),
+        _body("XS", None, (58.42, 64.77), (82.55, 88.90)),
+        _body("S", None, (64.77, 72.39), (88.90, 96.52)),
+        _body("M", None, (72.39, 78.74), (96.52, 102.87)),
+        _body("L", None, (78.74, 87.63), (102.87, 110.49)),
+        _body("XL", None, (87.63, 96.52), (110.49, 119.38)),
+        _body("2XL", None, (96.52, 106.68), (119.38, 127.00)),
+    )
+    puma_url = "https://au.puma.com/au/en/help/size-guide"
+    hm_women_url = "https://id.hm.com/en/pages/size-guide-women"
+    hm_men_url = "https://ae.hm.com/en/fragments/pdp/size-guide/size-guide-men"
+    charts = [
+        OfficialChart("Nike", "tops", "women", "US", "https://www.nike.com/size-fit/womens-tops-alpha", nike_women_tops),
+        OfficialChart("Adidas", "tops", "men", "US", "https://www.adidas.com/us/help/size_charts/men-shirts_tops", adidas_men_tops),
+        OfficialChart("Adidas", "tops", "women", "US", "https://www.adidas.com/us/help/size_charts/women-shirts_tops", adidas_women_tops),
+        OfficialChart("Adidas", "pants", "men", "US", "https://www.adidas.com/us/help/size_charts/men-pants_shorts", adidas_men_pants),
+        OfficialChart("Adidas", "pants", "women", "US", "https://www.adidas.com/us/help/size_charts/women-pants_shorts", adidas_women_pants),
+        *_adidas_shoes(),
+        OfficialChart("H&M", "tops", "women", "ID", hm_women_url, _hm_women()),
+        OfficialChart("H&M", "pants", "women", "ID", hm_women_url, tuple(
+            (label, tuple(measure for measure in measures if measure[0] != "chest"))
+            for label, measures in _hm_women()
+        )),
+        OfficialChart("H&M", "tops", "men", "AE", hm_men_url, hm_men_tops),
+        OfficialChart("H&M", "pants", "men", "AE", hm_men_url, hm_men_pants),
+        OfficialChart("H&M", "shoes", "men", "AE", hm_men_url, hm_men_shoes),
+        OfficialChart("Puma", "tops", "men", "AU", puma_url, puma_men),
+        OfficialChart("Puma", "pants", "men", "AU", puma_url, tuple(
+            (label, tuple(measure for measure in measures if measure[0] != "chest"))
+            for label, measures in puma_men
+        )),
+        OfficialChart("Puma", "tops", "women", "AU", puma_url, puma_women),
+        OfficialChart("Puma", "pants", "women", "AU", puma_url, tuple(
+            (label, tuple(measure for measure in measures if measure[0] != "chest"))
+            for label, measures in puma_women
+        )),
+        *_new_balance_shoes(),
+        OfficialChart("ASICS", "pants", "men", "US", "https://www.asics.com/us/en-us/aligned-size-charts/", asics_men_pants),
+        OfficialChart("ASICS", "pants", "women", "US", "https://www.asics.com/us/en-us/aligned-size-charts/", asics_women_pants),
+        *_levis_charts(),
+    ]
+    return tuple(charts)
