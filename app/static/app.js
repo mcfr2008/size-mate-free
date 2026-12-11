@@ -1,6 +1,7 @@
 const translations = {
   th: {
     documentTitle: "SizeMate — เลือกไซต์เสื้อผ้าและรองเท้า",
+    skipToForm: "ข้ามไปกรอกสัดส่วน",
     pagePretitle: "คู่มือแนะนำไซต์",
     pageTitle: "เลือกไซต์ให้พอดีกับคุณ",
     pageSubtitle: "กรอกสัดส่วนของคุณ เพื่อดูไซต์แนะนำจากตารางของแต่ละแบรนด์",
@@ -41,12 +42,29 @@ const translations = {
     measurementPrivacy: "ข้อมูลที่กรอกใช้คำนวณคำแนะนำไซต์",
     recommendButton: "ดูไซต์ที่แนะนำ",
     resultHeading: "ไซต์ที่แนะนำ",
+    resultEmpty: "กรอกสัดส่วน แล้วกดดูไซต์ที่แนะนำ ผลจะอยู่บนใบนี้",
+    resultPending: "กำลังเทียบกับตารางไซต์",
     beforeBuying: "ก่อนเลือกซื้อ",
     sizeNote: "ไซต์อาจต่างกันตามแบรนด์และประเทศ ควรตรวจตารางไซต์ของสินค้าก่อนสั่งซื้อ",
     sourcesByBrand: "แหล่งอ้างอิงข้อมูล",
     sourcesIntro: "แหล่งข้อมูลแยกตามแบรนด์ หมวดสินค้า และภูมิภาค",
+    sourcesFilterLabel: "ค้นหาแบรนด์",
+    sourcesFilterPlaceholder: "พิมพ์ชื่อแบรนด์ เช่น Nike",
+    verifiedChartsTotal: "ตารางที่ยืนยันในระบบ",
+    coverageTableTitle: "ภาพรวมตารางที่นำเข้าแล้ว",
+    coverageLegendVerified: "ยืนยันแล้ว",
+    coverageLegendMissing: "ยังไม่มีในระบบ",
+    coverageTopsMen: "เสื้อ · ชาย",
+    coverageTopsWomen: "เสื้อ · หญิง",
+    coveragePantsMen: "กางเกง · ชาย",
+    coveragePantsWomen: "กางเกง · หญิง",
+    coverageDressWomen: "เดรส · หญิง",
+    coverageShoesMen: "รองเท้า · ชาย",
+    coverageShoesWomen: "รองเท้า · หญิง",
+    inAppChartsTitle: "ตารางใน SizeMate",
+    officialPagesTitle: "หน้าตารางทางการที่ตรวจดู",
     researchOverviewTitle: "ความคืบหน้าการตรวจสอบ",
-    researchOverviewBody: "ยังไม่มีแบรนด์ใดยืนยันข้อมูลครบทุกหมวดที่ SizeMate รองรับ ข้อมูลในระบบยังเป็นตัวอย่างและไม่ใช้แนะนำไซต์",
+    researchOverviewBody: "ตารางที่ยืนยันจากเว็บทางการถูกใช้แนะนำไซต์แล้ว แบรนด์ที่ยังไม่มีตารางร่างกายจะไม่ถูกแนะนำ และข้อมูลตัวอย่างจะไม่ถูกใช้",
     researchPartialCount: "พบข้อมูลบางหมวด",
     researchCheckedCount: "ตรวจแล้ว แต่ยังยืนยันตารางไม่ได้",
     researchPendingCount: "ยังไม่มีผลยืนยัน",
@@ -54,11 +72,20 @@ const translations = {
     researchCheckedStatus: "ตรวจแล้ว · ยังยืนยันไม่ได้",
     researchPendingStatus: "ยังไม่มีผลยืนยัน",
     researchEvidenceTitle: "ผลการค้นคว้า",
-    researchNikeDetail: "ยืนยันได้เฉพาะตารางเสื้อผู้หญิง US และ UK; หมวดอื่นยังไม่ยืนยันในรอบนี้",
-    researchNewBalanceDetail: "พบตารางรองเท้า Men’s/Unisex ที่ระบุความยาวเท้าเป็น cm; ตารางเสื้อผ้าไม่ระบุหน่วย จึงยังไม่นำมาใช้; ไม่พบตารางเดรสเฉพาะ",
-    researchAsicsDetail: "พบตารางกางเกง US ที่ระบุหน่วยนิ้ว และตารางเสื้อผ้า UK ที่ไม่ระบุหน่วย; ไม่พบตารางเดรสหรือรองเท้า Unisex",
+    researchNikeDetail: "ตารางเสื้อผู้หญิง US ถูกใช้แนะนำไซต์แล้ว ตาราง UK เป็นตัวเลขเดียวกัน หมวดผู้ชาย กางเกง เดรส และรองเท้ายังไม่มีตารางทางการที่ยืนยันได้",
+    researchNewBalanceDetail: "ตารางรองเท้าที่ระบุความยาวเท้าเป็นเซนติเมตรถูกใช้แนะนำไซต์แล้ว โดยแยกป้ายไซต์ผู้ชายและผู้หญิง ตารางเสื้อผ้าไม่ระบุหน่วยจึงไม่ถูกใช้",
+    researchAsicsDetail: "ตารางกางเกง US ที่แปลงจากนิ้วเป็นเซนติเมตรถูกใช้แนะนำไซต์แล้ว ตาราง UK ไม่ระบุหน่วยจึงไม่ถูกใช้",
+    researchAdidasDetail: "ตารางเสื้อ กางเกง และรองเท้าผู้ชายและผู้หญิงจาก adidas US ถูกใช้แนะนำไซต์แล้ว ยังไม่มีตารางเดรส",
+    researchHmDetail: "ตารางเสื้อและกางเกงผู้หญิง รวมถึงเสื้อ กางเกง และรองเท้าผู้ชาย ที่ระบุเซนติเมตรถูกใช้แนะนำไซต์แล้ว ยังไม่มีตารางเดรสและความยาวเท้าผู้หญิง",
+    researchPumaDetail: "ตารางสัดส่วนเสื้อและกางเกงผู้ชายและผู้หญิงจาก PUMA Australia ถูกใช้แนะนำไซต์แล้ว คอลัมน์ความยาวรองเท้าไม่ได้ระบุว่าเป็นความยาวเท้า จึงยังไม่ถูกใช้",
+    researchUniqloDetail: "หน้าช่วยเหลือทางการบอกให้เทียบตารางในหน้าสินค้าแต่ละชิ้น จึงยังไม่มีตารางร่างกายกลางสำหรับแนะนำไซต์",
+    researchZaraDetail: "มีหน้าช่วยเหลือตารางไซต์ทางการของ Zara แต่ระบบยังเข้าถึงตารางวัดร่างกายแยกหมวดไม่ได้จึงยังไม่นำเข้า ควรเปิดลิงก์ด้านล่างและเทียบกับหน้าสินค้าก่อนสั่งซื้อ",
+    researchCosDetail: "COS มีหน้าตารางไซต์ทางการตามภูมิภาค แต่บางตลาด redirect หรือบล็อก bot ทำให้ยังยืนยันตัวเลขในระบบไม่ครบ",
+    researchLevisDetail: "ตารางเสื้อและกางเกงผู้ชายและผู้หญิงจาก Levi's US (แปลงนิ้วเป็นเซนติเมตร) ถูกใช้แนะนำไซต์แล้ว ยังไม่มีเดรสและรองเท้า",
     researchCheckedDetail: "ตรวจหน้าเว็บทางการแล้ว แต่ยังเข้าถึงหรือยืนยันตารางขนาดที่ตรงหมวดไม่ได้ จึงยังไม่นับเป็นข้อมูลยืนยัน",
     researchPendingDetail: "ยังไม่มีบันทึกที่ยืนยันตารางจากแหล่งทางการสำหรับแบรนด์นี้",
+    researchNoOfficialLinks: "ยังไม่มีลิงก์ทางการที่บันทึกสำหรับแบรนด์นี้",
+    researchDataImported: "ตารางที่ยืนยันแล้วด้านบนถูกใช้แนะนำไซต์ หมวดที่ยังไม่มีตารางทางการจะไม่ถูกแนะนำ",
     researchDataNotImported: "ผลค้นคว้ายังไม่ถูกนำเข้าเป็นข้อมูลสำหรับการแนะนำไซต์ ตารางที่มีในระบบยังเป็นข้อมูลตัวอย่าง",
     researchNikeUsSource: "ตารางเสื้อผู้หญิง — US",
     researchNikeUkSource: "ตารางเสื้อผู้หญิง — UK",
@@ -66,6 +93,23 @@ const translations = {
     researchNewBalanceShoesSource: "ตารางรองเท้า — US",
     researchAsicsUsSource: "ตารางไซซ์ — US (หน่วยนิ้ว)",
     researchAsicsUkSource: "คู่มือไซซ์ — UK (ไม่ระบุหน่วย)",
+    researchAdidasMenTopsSource: "เสื้อผู้ชาย — US",
+    researchAdidasWomenTopsSource: "เสื้อผู้หญิง — US",
+    researchAdidasMenPantsSource: "กางเกงผู้ชาย — US",
+    researchAdidasWomenPantsSource: "กางเกงผู้หญิง — US",
+    researchAdidasMenShoesSource: "รองเท้าผู้ชาย — US",
+    researchAdidasWomenShoesSource: "รองเท้าผู้หญิง — US",
+    researchAdidasHubSource: "ศูนย์รวมตารางไซต์ — US",
+    researchZaraUsSource: "ศูนย์ช่วยเหลือตารางไซต์ — US",
+    researchZaraThSource: "ศูนย์ช่วยเหลือตารางไซต์ — ไทย",
+    researchCosUkSource: "ตารางไซต์ — UK",
+    researchCosUsSource: "ตารางไซต์ — US",
+    researchLevisUsSource: "ตารางไซต์เสื้อผ้าและกางเกง — US",
+    researchLevisHelpSource: "คู่มือไซต์สินค้า — Levi's Help",
+    researchHmWomenSource: "ตารางผู้หญิง — H&M",
+    researchHmMenSource: "ตารางผู้ชาย — H&M",
+    researchPumaSource: "ตารางสัดส่วนเสื้อผ้า — PUMA Australia",
+    researchUniqloSource: "วิธีเลือกไซต์ — ตารางอยู่ที่หน้าสินค้า",
     appDataStatusLabel: "สถานะข้อมูลในระบบ",
     appChartVerified: "มีตารางที่ยืนยันแล้ว",
     appChartSample: "ข้อมูลตัวอย่าง · ไม่ใช้แนะนำไซต์",
@@ -76,7 +120,10 @@ const translations = {
     footerText: "SizeMate · ช่วยให้เลือกไซต์ได้มั่นใจขึ้น",
     brandLogoDisclaimer: "โลโก้และเครื่องหมายการค้าเป็นของเจ้าของแต่ละแบรนด์ ใช้เพื่อระบุตัวตนเท่านั้น ไม่ได้เป็นการรับรอง",
     converterHeading: "แปลงไซต์รองเท้า",
-    converterIntro: "กรอกความยาวเท้าเป็นเซนติเมตร เพื่อดูไซต์เทียบในแต่ละภูมิภาค",
+    converterIntro: "เลือกภูมิภาคและไซต์ต้นทาง ผลเทียบจะแสดงในการ์ดด้านขวา",
+    convertRegionLabel: "ภูมิภาคต้นทาง",
+    convertSizeLabel: "ไซต์ต้นทาง",
+    convertPrivacy: "การเทียบนี้ใช้ค่ามาตรฐานทั่วไป และค่าของแต่ละแบรนด์อาจต่างออกไป",
     converterInput: "ความยาวเท้า (cm)",
     convertButton: "แปลงไซต์",
     convertedHeading: "ไซต์รองเท้าเทียบเท่า",
@@ -109,6 +156,7 @@ const translations = {
   },
   en: {
     documentTitle: "SizeMate — Clothing and Shoe Size Finder",
+    skipToForm: "Skip to measurements",
     pagePretitle: "Size guide",
     pageTitle: "Find the right fit for you",
     pageSubtitle: "Enter your measurements to see size recommendations from each brand's chart.",
@@ -149,12 +197,29 @@ const translations = {
     measurementPrivacy: "Your measurements are used to calculate size recommendations.",
     recommendButton: "Get size recommendations",
     resultHeading: "Recommended size",
+    resultEmpty: "Enter your measurements, then ask for a size. The result stays on this slip.",
+    resultPending: "Comparing your measurements with the size chart",
     beforeBuying: "Before you buy",
     sizeNote: "Sizing varies by brand and country. Check the item's size chart before ordering.",
     sourcesByBrand: "Data sources",
     sourcesIntro: "Sources are listed by brand, product category, and region.",
+    sourcesFilterLabel: "Search brands",
+    sourcesFilterPlaceholder: "Type a brand name, e.g. Nike",
+    verifiedChartsTotal: "Verified charts in SizeMate",
+    coverageTableTitle: "Imported chart coverage",
+    coverageLegendVerified: "Verified",
+    coverageLegendMissing: "Not in app",
+    coverageTopsMen: "Tops · men",
+    coverageTopsWomen: "Tops · women",
+    coveragePantsMen: "Pants · men",
+    coveragePantsWomen: "Pants · women",
+    coverageDressWomen: "Dress · women",
+    coverageShoesMen: "Shoes · men",
+    coverageShoesWomen: "Shoes · women",
+    inAppChartsTitle: "Charts in SizeMate",
+    officialPagesTitle: "Official pages reviewed",
     researchOverviewTitle: "Research progress",
-    researchOverviewBody: "No brand has verified charts for every category supported by SizeMate. The app still contains sample data, which is not used for recommendations.",
+    researchOverviewBody: "Verified charts from official sites are used for recommendations. Brands without a body chart are not recommended, and sample data is not used.",
     researchPartialCount: "Partial findings",
     researchCheckedCount: "Checked; charts not verified",
     researchPendingCount: "No verified findings yet",
@@ -162,11 +227,20 @@ const translations = {
     researchCheckedStatus: "Checked; not verified",
     researchPendingStatus: "No verified findings",
     researchEvidenceTitle: "Research findings",
-    researchNikeDetail: "Only the US and UK women's tops charts were verified; other categories remain unverified in this review.",
-    researchNewBalanceDetail: "A men's/unisex footwear guide specifies foot length in cm. The apparel chart does not state its units, so it is not used; no dedicated dress chart was verified.",
-    researchAsicsDetail: "The US bottoms chart specifies inches. The UK apparel chart does not state its units; no dedicated dress or unisex footwear chart was verified.",
+    researchNikeDetail: "The US women's tops chart is used for recommendations. The UK chart has the same numbers. Men's tops, pants, dresses, and shoes still have no verified official chart.",
+    researchNewBalanceDetail: "The footwear chart that states foot length in centimeters is used, with separate men's and women's labels. The apparel chart does not state its units, so it is not used.",
+    researchAsicsDetail: "The US pants chart, converted from inches to centimeters, is used. The UK chart does not state its units, so it is not used.",
+    researchAdidasDetail: "Adidas US tops, pants, and shoe charts for men and women are used. No dress chart was verified.",
+    researchHmDetail: "Women's tops and pants, plus men's tops, pants, and shoes with centimeter measurements, are used. No dress chart or women's foot-length chart was verified.",
+    researchPumaDetail: "PUMA Australia body measurements for men's and women's tops and pants are used. The shoe length column does not say whether it is foot length, so it is not used.",
+    researchUniqloDetail: "The official help page says to compare the chart on each product page, so there is no single body chart to recommend from.",
+    researchZaraDetail: "Zara publishes an official size-guide help path, but this app could not verify category-level body tables for import. Use the links below and check the product page before ordering.",
+    researchCosDetail: "COS provides regional official size-guide pages, but some markets redirect or block automated access, so numeric charts are not fully verified in SizeMate yet.",
+    researchLevisDetail: "Levi's US tops and pants for men and women (inches converted to cm) are used for recommendations. Dresses and footwear are not imported yet.",
     researchCheckedDetail: "Official pages were checked, but a size chart for the relevant categories could not be accessed or verified, so these are not counted as verified findings.",
     researchPendingDetail: "There is no recorded finding that verifies a size chart from an official source for this brand.",
+    researchNoOfficialLinks: "No official links have been recorded for this brand yet.",
+    researchDataImported: "The verified charts above are used for recommendations. Categories without an official chart are not recommended.",
     researchDataNotImported: "These findings have not been imported into size recommendations. The charts currently in the app remain sample data.",
     researchNikeUsSource: "Women's tops chart — US",
     researchNikeUkSource: "Women's tops chart — UK",
@@ -174,6 +248,23 @@ const translations = {
     researchNewBalanceShoesSource: "Footwear guide — US",
     researchAsicsUsSource: "Size charts — US (inches)",
     researchAsicsUkSource: "Size guide — UK (units unspecified)",
+    researchAdidasMenTopsSource: "Men's tops — US",
+    researchAdidasWomenTopsSource: "Women's tops — US",
+    researchAdidasMenPantsSource: "Men's pants — US",
+    researchAdidasWomenPantsSource: "Women's pants — US",
+    researchAdidasMenShoesSource: "Men's shoes — US",
+    researchAdidasWomenShoesSource: "Women's shoes — US",
+    researchAdidasHubSource: "Size chart hub — US",
+    researchZaraUsSource: "Size guide help center — US",
+    researchZaraThSource: "Size guide help center — Thailand",
+    researchCosUkSource: "Size guide — UK",
+    researchCosUsSource: "Size guide — US",
+    researchLevisUsSource: "Apparel size chart — US",
+    researchLevisHelpSource: "Product size guide — Levi's Help",
+    researchHmWomenSource: "Women's size guide — H&M",
+    researchHmMenSource: "Men's size guide — H&M",
+    researchPumaSource: "Apparel body measurements — PUMA Australia",
+    researchUniqloSource: "How to choose a size — chart is on the product page",
     appDataStatusLabel: "Data currently in the app",
     appChartVerified: "Verified chart available",
     appChartSample: "Sample data · not used for recommendations",
@@ -184,7 +275,10 @@ const translations = {
     footerText: "SizeMate · Find a fit that feels right",
     brandLogoDisclaimer: "Brand logos and trademarks belong to their owners and are shown for identification only; no endorsement is implied.",
     converterHeading: "Convert shoe sizes",
-    converterIntro: "Enter your foot length in centimeters to compare sizes across regions.",
+    converterIntro: "Choose the source region and size. The equivalents appear on the card to the right.",
+    convertRegionLabel: "Source region",
+    convertSizeLabel: "Starting size",
+    convertPrivacy: "This comparison uses a general standard. A brand's own chart may differ.",
     converterInput: "Foot length (cm)",
     convertButton: "Convert sizes",
     convertedHeading: "Equivalent shoe sizes",
@@ -230,6 +324,13 @@ const selectedBrandInitial = document.querySelector("#selected-brand-initial");
 const resultCard = document.querySelector("#result");
 const formCard = document.querySelector("#form-card");
 const resultTitle = document.querySelector("#result-title");
+const unitField = document.querySelector("#unit-field");
+const brandField = document.querySelector("#brand-field");
+const convertFields = document.querySelector("#convert-fields");
+const convertRegionField = document.querySelector("#convert-region-field");
+const submitLabel = document.querySelector("#submit-label");
+const formNote = document.querySelector("#form-note");
+let lastConversionMeta = null;
 let selectedUnit = unit.value;
 let language = localStorage.getItem("sizemate-language") === "en" ? "en" : "th";
 let converterMode = false;
@@ -259,6 +360,9 @@ function applyLanguage() {
   document.querySelectorAll("[data-i18n-aria]").forEach(element => {
     element.setAttribute("aria-label", t(element.dataset.i18nAria));
   });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+    element.setAttribute("placeholder", t(element.dataset.i18nPlaceholder));
+  });
   document.querySelectorAll("[data-language]").forEach(button => {
     const active = button.dataset.language === language;
     button.setAttribute("aria-pressed", String(active));
@@ -270,6 +374,8 @@ function applyLanguage() {
       else showConverter();
     } else if (lastRecommendation) {
       renderResult(lastRecommendation, false);
+    } else {
+      showEmptyResult();
     }
   }
 }
@@ -320,20 +426,35 @@ function updateSelectedBrandLogo() {
 brandSelect.addEventListener("change", updateSelectedBrandLogo);
 
 function setCategory(category) {
-  tabs.forEach(tab => tab.classList.toggle("active", tab.dataset.category === category));
+  tabs.forEach(tab => {
+    const active = tab.dataset.category === category;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", String(active));
+  });
   const isShoes = category === "shoes";
   const isConvert = category === "convert";
   converterMode = isConvert;
   categoryInput.value = isShoes ? "shoes" : document.querySelector("#clothing-category").value;
-  bodyFields.hidden = isShoes;
+  bodyFields.hidden = isShoes || isConvert;
   shoeFields.hidden = !isShoes;
-  fitField.hidden = isShoes;
-  clothingCategoryField.hidden = isShoes;
-  formCard.hidden = isConvert;
-  resultCard.classList.toggle("hidden", !isConvert);
+  fitField.hidden = isShoes || isConvert;
+  clothingCategoryField.hidden = isShoes || isConvert;
+  unitField.hidden = isConvert;
+  convertRegionField.hidden = !isConvert;
+  brandField.hidden = isConvert;
+  convertFields.hidden = !isConvert;
+  formCard.hidden = false;
+  submitLabel.dataset.i18n = isConvert ? "convertButton" : "recommendButton";
+  submitLabel.textContent = t(submitLabel.dataset.i18n);
+  formNote.dataset.i18n = isConvert ? "convertPrivacy" : "measurementPrivacy";
+  formNote.textContent = t(formNote.dataset.i18n);
+  resultCard.classList.remove("hidden");
   if (isConvert) {
-    lastConversion = null;
     showConverter();
+  } else if (lastRecommendation) {
+    renderResult(lastRecommendation, false);
+  } else {
+    showEmptyResult();
   }
 }
 
@@ -362,7 +483,13 @@ unit.addEventListener("change", () => {
 
 document.querySelector("#recommend-form").addEventListener("submit", async event => {
   event.preventDefault();
-  const data = new FormData(event.currentTarget);
+  const form = event.currentTarget;
+  const submit = form.querySelector("[type=submit]");
+  if (converterMode) {
+    await submitConversion(submit);
+    return;
+  }
+  const data = new FormData(form);
   const measurements = {};
   for (const [key, value] of data.entries()) {
     if (["height", "chest", "waist", "hip", "foot_length"].includes(key) && value !== "") {
@@ -377,16 +504,31 @@ document.querySelector("#recommend-form").addEventListener("submit", async event
     category: data.get("category") === "shoes" ? "shoes" : data.get("category-choice"),
     fit_preference: data.get("fit_preference"),
   };
-  const response = await fetch("/api/v1/recommend", {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify(payload),
-  });
-  const result = await response.json();
-  converterMode = false;
-  lastRecommendation = response.ok ? result : {error: result.detail};
-  renderResult(lastRecommendation);
+  submit.disabled = true;
+  submit.setAttribute("aria-busy", "true");
+  resultCard.classList.remove("hidden");
+  document.querySelector("#result-content").innerHTML = `<div class="empty"><div class="empty-icon"><i class="ti ti-loader-2"></i></div><p class="empty-title">${escapeHtml(t("resultPending"))}</p></div>`;
+  try {
+    const response = await fetch("/api/v1/recommend", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(payload),
+    });
+    const result = await response.json();
+    converterMode = false;
+    lastRecommendation = response.ok ? result : {error: result.detail};
+    renderResult(lastRecommendation);
+  } finally {
+    submit.disabled = false;
+    submit.removeAttribute("aria-busy");
+  }
 });
+
+function showEmptyResult() {
+  resultTitle.textContent = t("resultHeading");
+  resultCard.classList.remove("hidden");
+  document.querySelector("#result-content").innerHTML = `<div class="empty"><div class="empty-icon"><i class="ti ti-ruler-measure"></i></div><p class="empty-title">${escapeHtml(t("resultEmpty"))}</p></div>`;
+}
 
 function localizedError(error) {
   const errorKeys = {
@@ -416,11 +558,13 @@ function renderResult(result, shouldScroll = true) {
     content.innerHTML = `<div class="alert alert-danger mb-0"><h2 class="h3">${escapeHtml(t("errorHeading"))}</h2><p class="mb-0">${escapeHtml(localizedError(result.error))}</p></div>`;
     return;
   }
-  const rows = result.recommendations.map(item => {
+  const best = result.recommendations[0];
+  const bestSize = !best || best.size === "Unknown" ? t("sizeUnavailable") : best.size;
+  const bestConfidence = best?.confidence ?? 0;
+  const rows = result.recommendations.slice(1).map(item => {
     const size = item.size === "Unknown" ? t("sizeUnavailable") : item.size;
-    return `<div class="size-row"><strong>${escapeHtml(size)}</strong><span class="confidence">${item.confidence}%</span></div>`;
+    return `<div class="list-group-item d-flex align-items-center justify-content-between"><strong>${escapeHtml(size)}</strong><span class="text-primary fw-bold">${item.confidence}%</span></div>`;
   }).join("");
-  const bestConfidence = result.recommendations[0]?.confidence ?? 0;
   const conversionLabels = {
     "US Men": t("usMen"),
     "US Women": t("usWomen"),
@@ -428,7 +572,7 @@ function renderResult(result, shouldScroll = true) {
     Mondopoint: t("mondopoint"),
   };
   const conversions = Object.entries(result.conversions || {}).map(([key, value]) =>
-    `<div><small>${escapeHtml(conversionLabels[key] || key)}</small><br><strong>${escapeHtml(value)}</strong></div>`
+    `<div class="datagrid-item"><div class="datagrid-title">${escapeHtml(conversionLabels[key] || key)}</div><div class="datagrid-content">${escapeHtml(value)}</div></div>`
   ).join("");
   const sourceUrl = result.chart_source.url || "";
   const isSample = sourceUrl.includes("example.com");
@@ -449,13 +593,19 @@ function renderResult(result, shouldScroll = true) {
     : `<span class="brand-logo-frame result-brand-logo" aria-hidden="true"><span class="brand-logo-fallback">${brandInitial}</span></span>`;
 
   content.innerHTML = `
-    <div class="result-brand-heading">${brandLogo}<h2 class="h2">${escapeHtml(result.brand)}</h2></div>
-    ${note ? `<div class="note">${escapeHtml(note)}</div>` : ""}
-    ${isSample ? `<div class="alert alert-warning text-dark">${escapeHtml(t("sampleWarning"))}</div>` : ""}
-    <p class="text-secondary mb-2">${escapeHtml(t("closestScore"))}: <strong>${bestConfidence}%</strong></p>
-    <div class="size-list">${rows}</div>
-    ${conversions ? `<h3 class="h4 mt-4 mb-2">${escapeHtml(t("equivalentSizes"))}</h3><div class="conversion">${conversions}</div>` : ""}
-    <p class="source">${escapeHtml(t("sourceHeading"))}: ${escapeHtml(sourceType)} · ${escapeHtml(t("regionLabel"))} ${escapeHtml(result.chart_source.region)}<br>
+    <div class="d-flex align-items-center gap-2 mb-3">${brandLogo}<div class="h3 mb-0">${escapeHtml(result.brand)}</div></div>
+    ${note ? `<div class="alert alert-info">${escapeHtml(note)}</div>` : ""}
+    ${isSample ? `<div class="alert alert-warning">${escapeHtml(t("sampleWarning"))}</div>` : ""}
+    <div class="d-flex align-items-end justify-content-between gap-3 mb-3">
+      <div class="display-4 mb-0">${escapeHtml(bestSize)}</div>
+      <div class="text-end">
+        <div class="text-secondary">${escapeHtml(t("closestScore"))}</div>
+        <div class="h2 mb-0 text-primary">${bestConfidence}%</div>
+      </div>
+    </div>
+    ${rows ? `<div class="list-group list-group-flush">${rows}</div>` : ""}
+    ${conversions ? `<h3 class="h4 mt-3">${escapeHtml(t("equivalentSizes"))}</h3><div class="datagrid">${conversions}</div>` : ""}
+    <p class="text-secondary small mt-3 mb-0">${escapeHtml(t("sourceHeading"))}: ${escapeHtml(sourceType)} · ${escapeHtml(t("regionLabel"))} ${escapeHtml(result.chart_source.region)}<br>
       ${escapeHtml(t("effectiveDate"))} ${escapeHtml(updatedDate)}
       ${sourceUrl && !isSample ? `<br><a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("openSource"))}</a>` : ""}</p>
   `;
@@ -467,28 +617,38 @@ function showConverter() {
   converterMode = true;
   resultTitle.textContent = t("converterHeading");
   resultCard.classList.remove("hidden");
-  document.querySelector("#result-content").innerHTML = `
-    <h2 class="h2">${escapeHtml(t("converterHeading"))}</h2>
-    <p>${escapeHtml(t("converterIntro"))}</p>
-    <label class="form-label" for="convert-foot">${escapeHtml(t("converterInput"))}</label>
-    <input class="form-control mb-3" id="convert-foot" type="number" min="10" max="40" step="0.1" value="${escapeHtml(converterFootLength)}">
-    <button class="btn btn-primary" id="convert-button" type="button"><i class="ti ti-arrows-exchange icon me-1"></i>${escapeHtml(t("convertButton"))}</button>
-  `;
-  document.querySelector("#convert-foot").addEventListener("input", event => {
-    converterFootLength = event.currentTarget.value;
-  });
-  document.querySelector("#convert-button").addEventListener("click", async () => {
-    const cm = converterFootLength;
-    const response = await fetch(`/api/v1/convert?category=shoes&from=JP&size=${encodeURIComponent(cm)}`);
+  if (lastConversion) {
+    renderConversion(lastConversion);
+    return;
+  }
+  document.querySelector("#result-content").innerHTML = `<div class="empty"><div class="empty-icon"><i class="ti ti-arrows-exchange"></i></div><p class="empty-title">${escapeHtml(t("converterIntro"))}</p></div>`;
+}
+
+async function submitConversion(submit) {
+  const region = document.querySelector("#convert-region").value;
+  const size = document.querySelector("#convert-size").value;
+  const gender = document.querySelector("#gender").value;
+  submit.disabled = true;
+  submit.setAttribute("aria-busy", "true");
+  resultTitle.textContent = t("converterHeading");
+  document.querySelector("#result-content").innerHTML = `<div class="empty"><div class="empty-icon"><i class="ti ti-loader-2"></i></div><p class="empty-title">${escapeHtml(t("resultPending"))}</p></div>`;
+  try {
+    const response = await fetch(`/api/v1/convert?category=shoes&from=${encodeURIComponent(region)}&size=${encodeURIComponent(size)}&gender=${encodeURIComponent(gender)}`);
     const result = await response.json();
     if (!response.ok) {
+      lastConversion = null;
+      lastConversionMeta = null;
       document.querySelector("#result-content").innerHTML =
         `<div class="alert alert-danger mb-0">${escapeHtml(localizedError(result.detail))}</div>`;
       return;
     }
     lastConversion = result;
+    lastConversionMeta = {region, size, gender};
     renderConversion(result);
-  });
+  } finally {
+    submit.disabled = false;
+    submit.removeAttribute("aria-busy");
+  }
 }
 
 function renderConversion(result) {
@@ -498,13 +658,17 @@ function renderConversion(result) {
     "JP/CM": t("jpCm"),
     Mondopoint: t("mondopoint"),
   };
+  const meta = lastConversionMeta || {};
+  const rows = Object.entries(result).map(([key, value]) =>
+    `<div class="list-group-item d-flex align-items-center justify-content-between"><span class="text-secondary">${escapeHtml(conversionLabels[key] || key)}</span><strong>${escapeHtml(value)}</strong></div>`
+  ).join("");
   resultTitle.textContent = t("converterHeading");
   document.querySelector("#result-content").innerHTML = `
-    <h2 class="h2">${escapeHtml(t("convertedHeading"))}</h2>
-    <div class="conversion">${Object.entries(result).map(([key, value]) =>
-      `<div><small>${escapeHtml(conversionLabels[key] || key)}</small><br><strong>${escapeHtml(value)}</strong></div>`
-    ).join("")}</div>
-    <p class="source">${escapeHtml(t("conversionDisclaimer"))}</p>
+    <div class="text-secondary">${escapeHtml(meta.region || "")}${meta.gender ? ` · ${escapeHtml(t(meta.gender))}` : ""}</div>
+    <div class="display-4 mb-3">${escapeHtml(meta.size || "")}</div>
+    <h3 class="h4">${escapeHtml(t("equivalentSizes"))}</h3>
+    <div class="list-group list-group-flush">${rows}</div>
+    <p class="text-secondary small mt-3 mb-0">${escapeHtml(t("conversionDisclaimer"))}</p>
   `;
 }
 
@@ -516,6 +680,21 @@ function escapeHtml(value) {
     '"': "&quot;",
     "'": "&#39;",
   })[character]);
+}
+
+const brandSourceFilter = document.querySelector("#brand-source-filter");
+if (brandSourceFilter) {
+  brandSourceFilter.addEventListener("input", () => {
+    const query = brandSourceFilter.value.trim().toLowerCase();
+    document.querySelectorAll("[data-brand-source]").forEach(item => {
+      const visible = !query || item.dataset.brandSource.includes(query);
+      item.classList.toggle("d-none", !visible);
+    });
+    document.querySelectorAll("[data-brand-row]").forEach(row => {
+      const visible = !query || row.dataset.brandRow.includes(query);
+      row.classList.toggle("d-none", !visible);
+    });
+  });
 }
 
 bindBrandLogoFallbacks();

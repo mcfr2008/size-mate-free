@@ -5,7 +5,7 @@ from fastapi import Depends, FastAPI, File, HTTPException, Query, Request, Uploa
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from sqlalchemy import select
+from sqlalchemy import case, select
 from sqlalchemy.orm import Session
 
 from app.database import Base, engine, get_db
@@ -23,6 +23,77 @@ app.mount("/static", StaticFiles(directory="app/static"), name="static")
 templates = Jinja2Templates(directory="app/templates")
 
 BRAND_RESEARCH = {
+    "Adidas": {
+        "status": "partial",
+        "status_key": "researchPartialStatus",
+        "detail_key": "researchAdidasDetail",
+        "sources": [
+            {
+                "label_key": "researchAdidasMenTopsSource",
+                "label_th": "เสื้อผู้ชาย — US",
+                "url": "https://www.adidas.com/us/help/size_charts/men-shirts_tops",
+            },
+            {
+                "label_key": "researchAdidasWomenTopsSource",
+                "label_th": "เสื้อผู้หญิง — US",
+                "url": "https://www.adidas.com/us/help/size_charts/women-shirts_tops",
+            },
+            {
+                "label_key": "researchAdidasMenPantsSource",
+                "label_th": "กางเกงผู้ชาย — US",
+                "url": "https://www.adidas.com/us/help/size_charts/men-pants_shorts",
+            },
+            {
+                "label_key": "researchAdidasWomenPantsSource",
+                "label_th": "กางเกงผู้หญิง — US",
+                "url": "https://www.adidas.com/us/help/size_charts/women-pants_shorts",
+            },
+            {
+                "label_key": "researchAdidasMenShoesSource",
+                "label_th": "รองเท้าผู้ชาย — US",
+                "url": "https://www.adidas.com/us/help/size_charts/men-shoes",
+            },
+            {
+                "label_key": "researchAdidasWomenShoesSource",
+                "label_th": "รองเท้าผู้หญิง — US",
+                "url": "https://www.adidas.com/us/help/size_charts/women-shoes",
+            },
+            {
+                "label_key": "researchAdidasHubSource",
+                "label_th": "ศูนย์รวมตารางไซต์ — US",
+                "url": "https://www.adidas.com/us/help/size_charts",
+            },
+        ],
+    },
+    "H&M": {
+        "status": "partial",
+        "status_key": "researchPartialStatus",
+        "detail_key": "researchHmDetail",
+        "sources": [
+            {
+                "label_key": "researchHmWomenSource",
+                "label_th": "ตารางผู้หญิง — H&M",
+                "url": "https://id.hm.com/en/pages/size-guide-women",
+            },
+            {
+                "label_key": "researchHmMenSource",
+                "label_th": "ตารางผู้ชาย — H&M",
+                "url": "https://ae.hm.com/en/fragments/pdp/size-guide/size-guide-men",
+            },
+        ],
+    },
+    "Puma": {
+        "status": "partial",
+        "status_key": "researchPartialStatus",
+        "detail_key": "researchPumaDetail",
+        "sources": [
+            {
+                "label_key": "researchPumaSource",
+                "label_th": "ตารางสัดส่วนเสื้อผ้า — PUMA Australia",
+                "url": "https://au.puma.com/au/en/help/size-guide",
+            },
+        ],
+    },
     "Nike": {
         "status": "partial",
         "status_key": "researchPartialStatus",
@@ -77,44 +148,65 @@ BRAND_RESEARCH = {
     "Uniqlo": {
         "status": "checked",
         "status_key": "researchCheckedStatus",
-        "detail_key": "researchCheckedDetail",
-        "sources": [],
-    },
-    "Adidas": {
-        "status": "checked",
-        "status_key": "researchCheckedStatus",
-        "detail_key": "researchCheckedDetail",
-        "sources": [],
+        "detail_key": "researchUniqloDetail",
+        "sources": [
+            {
+                "label_key": "researchUniqloSource",
+                "label_th": "วิธีเลือกไซต์ — ตารางอยู่ที่หน้าสินค้า",
+                "url": "https://faq-us.uniqlo.com/articles/en_US/FAQ/How-can-I-figure-out-my-size",
+            },
+        ],
     },
     "Zara": {
         "status": "checked",
         "status_key": "researchCheckedStatus",
-        "detail_key": "researchCheckedDetail",
-        "sources": [],
-    },
-    "H&M": {
-        "status": "checked",
-        "status_key": "researchCheckedStatus",
-        "detail_key": "researchCheckedDetail",
-        "sources": [],
+        "detail_key": "researchZaraDetail",
+        "sources": [
+            {
+                "label_key": "researchZaraUsSource",
+                "label_th": "ศูนย์ช่วยเหลือตารางไซต์ — US",
+                "url": "https://www.zara.com/us/en/help-center/SizeGuide",
+            },
+            {
+                "label_key": "researchZaraThSource",
+                "label_th": "ศูนย์ช่วยเหลือตารางไซต์ — ไทย",
+                "url": "https://www.zara.com/th/en/help-center/SizeGuide",
+            },
+        ],
     },
     "COS": {
         "status": "checked",
         "status_key": "researchCheckedStatus",
-        "detail_key": "researchCheckedDetail",
-        "sources": [],
+        "detail_key": "researchCosDetail",
+        "sources": [
+            {
+                "label_key": "researchCosUkSource",
+                "label_th": "ตารางไซต์ — UK",
+                "url": "https://www.cos.com/en_gbp/customer-service/size-guide.html",
+            },
+            {
+                "label_key": "researchCosUsSource",
+                "label_th": "ตารางไซต์ — US",
+                "url": "https://www.cos.com/en_usd/customer-service/size-guide.html",
+            },
+        ],
     },
     "Levi's": {
-        "status": "pending",
-        "status_key": "researchPendingStatus",
-        "detail_key": "researchPendingDetail",
-        "sources": [],
-    },
-    "Puma": {
-        "status": "pending",
-        "status_key": "researchPendingStatus",
-        "detail_key": "researchPendingDetail",
-        "sources": [],
+        "status": "partial",
+        "status_key": "researchPartialStatus",
+        "detail_key": "researchLevisDetail",
+        "sources": [
+            {
+                "label_key": "researchLevisUsSource",
+                "label_th": "ตารางไซต์เสื้อผ้าและกางเกง — US",
+                "url": "https://www.levi.com/US/en_US/info/sizeguide",
+            },
+            {
+                "label_key": "researchLevisHelpSource",
+                "label_th": "คู่มือไซต์สินค้า — Levi's Help",
+                "url": "https://help.levi.com/hc/en-us/articles/360025097092-Levi-s-Product-Size-Guide",
+            },
+        ],
     },
 }
 
@@ -124,6 +216,16 @@ DEFAULT_BRAND_RESEARCH = {
     "detail_key": "researchPendingDetail",
     "sources": [],
 }
+
+COVERAGE_SLOTS = (
+    ("tops", "men", "coverageTopsMen"),
+    ("tops", "women", "coverageTopsWomen"),
+    ("pants", "men", "coveragePantsMen"),
+    ("pants", "women", "coveragePantsWomen"),
+    ("dress", "women", "coverageDressWomen"),
+    ("shoes", "men", "coverageShoesMen"),
+    ("shoes", "women", "coverageShoesWomen"),
+)
 
 
 @app.on_event("startup")
@@ -173,6 +275,28 @@ def home(request: Request, db: Session = Depends(get_db)):
             }
         )
 
+    brand_coverage = []
+    verified_chart_total = 0
+    for brand in brands:
+        verified_keys = {(source["category"], source["gender"]) for source in chart_sources[brand.id]}
+        slots = []
+        verified_count = 0
+        for category, gender, label_key in COVERAGE_SLOTS:
+            verified = (category, gender) in verified_keys
+            if verified:
+                verified_count += 1
+            slots.append({"label_key": label_key, "verified": verified})
+        verified_chart_total += len(chart_sources[brand.id])
+        brand_coverage.append(
+            {
+                "brand": brand,
+                "slots": slots,
+                "verified_count": verified_count,
+                "research": brand_research[brand.id],
+                "has_sample": brand.id in sample_brand_ids,
+            }
+        )
+
     return templates.TemplateResponse(
         request=request,
         name="index.html",
@@ -180,8 +304,11 @@ def home(request: Request, db: Session = Depends(get_db)):
             "brands": brands,
             "chart_sources": chart_sources,
             "brand_research": brand_research,
+            "brand_coverage": brand_coverage,
+            "coverage_slots": COVERAGE_SLOTS,
             "research_counts": research_counts,
             "sample_brand_ids": sample_brand_ids,
+            "verified_chart_total": verified_chart_total,
         },
     )
 
@@ -252,14 +379,19 @@ def recommend(payload: RecommendationRequest, db: Session = Depends(get_db)):
         if height is not None and (height < 50 or height > 250):
             raise HTTPException(status_code=422, detail="Height must be between 50 and 250 cm")
 
+    gender_rank = case((SizeChart.gender == payload.gender, 2), (SizeChart.gender == "unisex", 1), else_=0)
+    allowed_genders = [payload.gender, "unisex"]
+    if payload.gender == "unisex":
+        allowed_genders.append("men")
     chart = (
         db.query(SizeChart)
         .filter(
             SizeChart.brand_id == payload.brand_id,
             SizeChart.category == payload.category,
             SizeChart.status == "verified",
+            SizeChart.gender.in_(allowed_genders),
         )
-        .order_by(SizeChart.priority.desc())
+        .order_by(gender_rank.desc(), SizeChart.priority.desc())
         .first()
     )
     if not chart:
