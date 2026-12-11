@@ -542,6 +542,80 @@ def _asics_nz_charts() -> list[OfficialChart]:
     ]
 
 
+def _measure_row(label: str, *measures: tuple[str, float, float]) -> tuple:
+    return (label, measures)
+
+
+def _waist_span(rows: tuple[tuple[int, float], ...]) -> tuple[tuple, ...]:
+    """Turn official bottom waist point sizes into ranges between adjacent sizes."""
+    spans: list[tuple] = []
+    for index, (size_label, waist_cm) in enumerate(rows):
+        if index == 0:
+            low = waist_cm - (rows[index + 1][1] - waist_cm) / 2
+        else:
+            low = (rows[index - 1][1] + waist_cm) / 2
+        if index == len(rows) - 1:
+            high = waist_cm + (waist_cm - rows[index - 1][1]) / 2
+        else:
+            high = (waist_cm + rows[index + 1][1]) / 2
+        spans.append(_measure_row(str(size_label), ("waist", round(low, 2), round(high, 2))))
+    return tuple(spans)
+
+
+def _uniqlo_jp_charts() -> list[OfficialChart]:
+    men_url = "https://www.uniqlo.com/jp/ja/size/dimension_men.html"
+    women_url = "https://www.uniqlo.com/jp/ja/size/dimension_women.html"
+    men_tops = (
+        _measure_row("XS", ("chest", 78, 84), ("waist", 66, 72)),
+        _measure_row("S", ("chest", 80, 88), ("waist", 68, 76)),
+        _measure_row("M", ("chest", 88, 96), ("waist", 76, 84)),
+        _measure_row("L", ("chest", 96, 104), ("waist", 84, 92)),
+        _measure_row("XL", ("chest", 104, 112), ("waist", 92, 100)),
+        _measure_row("XXL", ("chest", 112, 120), ("waist", 100, 108)),
+        _measure_row("3XL", ("chest", 120, 128), ("waist", 108, 116)),
+    )
+    women_body = (
+        _body("XS", (73, 79), (57, 63), (80, 86)),
+        _body("S", (77, 83), (61, 67), (84, 90)),
+        _body("M", (81, 87), (65, 71), (88, 94)),
+        _body("L", (85, 91), (69, 75), (92, 98)),
+        _body("XL", (91, 97), (75, 81), (98, 104)),
+        _body("XXL", (97, 103), (81, 87), (104, 110)),
+        _body("3XL", (103, 109), (87, 93), (110, 116)),
+    )
+    women_pants = tuple(
+        (label, tuple(measure for measure in measures if measure[0] != "chest"))
+        for label, measures in women_body
+    )
+    men_waist_points = (
+        (27, 68.5),
+        (28, 71.0),
+        (29, 73.5),
+        (30, 76.0),
+        (31, 78.5),
+        (32, 81.5),
+        (33, 84.0),
+        (34, 86.5),
+        (35, 89.0),
+        (36, 91.5),
+        (37, 94.0),
+        (38, 96.5),
+        (40, 101.5),
+        (42, 106.5),
+        (44, 112.0),
+        (46, 117.0),
+        (48, 122.0),
+    )
+    men_pants = _waist_span(men_waist_points)
+    return [
+        OfficialChart("Uniqlo", "tops", "men", "JP", men_url, men_tops),
+        OfficialChart("Uniqlo", "pants", "men", "JP", men_url, men_pants),
+        OfficialChart("Uniqlo", "tops", "women", "JP", women_url, women_body),
+        OfficialChart("Uniqlo", "pants", "women", "JP", women_url, women_pants),
+        OfficialChart("Uniqlo", "dress", "women", "JP", women_url, women_body),
+    ]
+
+
 def _new_balance_apparel() -> list[OfficialChart]:
     """Centimeter columns from New Balance Spain official apparel guide (inches table on same page)."""
     url = "https://www.newbalance.com/es/customercare-sizeguide-apparel.html"
@@ -787,5 +861,6 @@ def official_charts() -> tuple[OfficialChart, ...]:
         OfficialChart("ASICS", "pants", "women", "US", "https://www.asics.com/us/en-us/aligned-size-charts/", asics_women_pants),
         *_asics_nz_charts(),
         *_levis_charts(),
+        *_uniqlo_jp_charts(),
     ]
     return tuple(charts)
