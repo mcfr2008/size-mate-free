@@ -148,7 +148,7 @@ BRAND_RESEARCH = {
             {
                 "label_key": "researchNikeWomenDressSource",
                 "label_th": "เดรสผู้หญิง — US",
-                "url": "https://www.nike.com/size-fit/womens-dresses",
+                "url": "https://www.nike.com/size-fit/womens-skirt-dress",
             },
             {
                 "label_key": "researchNikeMenShoesSource",

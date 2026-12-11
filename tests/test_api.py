@@ -206,6 +206,27 @@ def test_recommend_uses_official_chart_for_matching_gender():
         "category": "shoes",
         "fit_preference": "regular",
     })
+    dress = client.post("/api/v1/recommend", json={
+        "gender": "women",
+        "unit": "cm",
+        "measurements": {"chest": 88, "waist": 74, "hip": 98},
+        "brand_id": _brand_id("Nike"),
+        "category": "dress",
+        "fit_preference": "regular",
+    })
+    assert dress.status_code == 200
+    assert dress.json()["chart_source"]["url"] == "https://www.nike.com/size-fit/womens-skirt-dress"
+
+    puma_shoes = client.post("/api/v1/recommend", json={
+        "gender": "men",
+        "unit": "cm",
+        "measurements": {"foot_length": 27},
+        "brand_id": _brand_id("Puma"),
+        "category": "shoes",
+        "fit_preference": "regular",
+    })
+    assert puma_shoes.status_code == 200
+
     assert shoes.status_code == 200
     assert shoes.json()["recommendations"][0]["size"] == "US 7.5"
     assert shoes.json()["chart_source"]["url"] == "https://www.adidas.com/us/help/size_charts/men-shoes"
