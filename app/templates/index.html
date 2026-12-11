@@ -265,7 +265,7 @@
                             <div class="card card-sm bg-azure-lt">
                               <div class="card-body py-3">
                                 <div class="subheader" data-i18n="officialLinksTotal">ลิงก์ทางการที่รวบรวม</div>
-                                <div class="h1 mb-0"><strong>{{ official_link_total }}</strong></div>
+                                <div class="h1 mb-0"><strong>{{ official_link_total | default(0) }}</strong></div>
                               </div>
                             </div>
                           </div>
@@ -421,7 +421,8 @@
                                   <div class="card-body">
                                     <h4 class="h4 mb-2" data-i18n="officialPagesTitle">หน้าตารางทางการที่ตรวจดู</h4>
                                     <p class="text-secondary small mb-2" data-i18n="{{ brand_research[brand.id].detail_key }}">รายละเอียดการค้นคว้า</p>
-                                    {% if brand_catalog[brand.id] %}
+                                    {% set catalog_links = brand_catalog[brand.id] if brand_catalog is defined and brand.id in brand_catalog else [] %}
+                                    {% if catalog_links %}
                                     <h5 class="h5 mb-2" data-i18n="officialCatalogTitle">ลิงก์ทางการตามหมวด</h5>
                                     <div class="table-responsive official-catalog-table mb-3">
                                       <table class="table table-sm table-vcenter card-table">
@@ -434,7 +435,7 @@
                                           </tr>
                                         </thead>
                                         <tbody>
-                                          {% for link in brand_catalog[brand.id] %}
+                                          {% for link in catalog_links %}
                                           <tr>
                                             <td>
                                               <span data-i18n="{{ link.category }}">{{ link.category }}</span>
@@ -471,7 +472,7 @@
                                       </a>
                                       {% endfor %}
                                     </div>
-                                    {% elif not brand_catalog[brand.id] %}
+                                    {% elif not catalog_links %}
                                     <p class="text-secondary small" data-i18n="researchNoOfficialLinks">ยังไม่มีลิงก์ทางการที่บันทึกสำหรับแบรนด์นี้</p>
                                     {% endif %}
                                     {% if chart_sources[brand.id] %}
