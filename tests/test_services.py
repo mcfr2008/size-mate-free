@@ -1,0 +1,25 @@
+from app.services.recommender import Range, recommend_size
+from app.services.units import to_cm
+from app.services.converter import convert_shoe_size
+
+
+def test_inch_to_cm():
+    assert round(to_cm(39.37, "inch"), 1) == 100.0
+
+
+def test_recommend_returns_confidence():
+    chart = [
+        {"size_label": "M", "measures": {"chest": Range(92, 98), "waist": Range(78, 84)}},
+        {"size_label": "L", "measures": {"chest": Range(98, 104), "waist": Range(84, 90)}},
+    ]
+    result = recommend_size({"chest": 97, "waist": 85}, chart, "tops")
+    assert result[0]["size"] in ("M", "L")
+    assert result[0]["confidence"] >= 80
+
+
+def test_shoe_conversion_uses_realistic_region_sizes():
+    converted = convert_shoe_size(250)
+    assert converted["US Men"] == "7.5"
+    assert converted["US Women"] == "9"
+    assert converted["EU"] == "40"
+    assert converted["JP/CM"] == "25.0"

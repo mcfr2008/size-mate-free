@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="th" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>SizeMate — เลือกไซต์เสื้อผ้าและรองเท้า</title>
+    <link rel="stylesheet" href="/static/vendor/ibm-plex-sans-thai/ibm-plex-sans-thai.css">
+    <link rel="stylesheet" href="/static/vendor/tabler/css/tabler.min.css">
+    <link rel="stylesheet" href="/static/vendor/tabler-icons/tabler-icons.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="page">
+      <header class="navbar navbar-expand-md navbar-light d-print-none">
+        <div class="container-xl">
+          <a class="navbar-brand pe-0 gap-2" href="/">
+            <span class="avatar avatar-sm bg-primary text-primary-fg" aria-hidden="true">
+              <i class="ti ti-ruler-measure icon"></i>
+            </span>
+            <span class="brand-name">SizeMate</span>
+          </a>
+          <div class="navbar-nav flex-row order-md-last language-switch" role="group" aria-label="Language / ภาษา">
+            <button type="button" data-language="th" aria-pressed="true">ไทย</button>
+            <button type="button" data-language="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-wrapper">
+        <main class="d-flex flex-column flex-fill">
+          <section class="page-header d-print-none">
+            <div class="container-xl">
+              <div class="row align-items-center g-3">
+                <div class="col">
+                  <div class="page-pretitle" data-i18n="pagePretitle">คู่มือแนะนำไซต์</div>
+                  <h1 class="page-title" data-i18n="pageTitle">เลือกไซต์ให้พอดีกับคุณ</h1>
+                  <div class="text-secondary mt-1" data-i18n="pageSubtitle">กรอกสัดส่วนของคุณ เพื่อดูไซต์แนะนำจากตารางของแต่ละแบรนด์</div>
+                </div>
+                <div class="col-auto d-none d-sm-block">
+                  <span class="badge bg-blue-lt"><i class="ti ti-ruler-measure icon me-1"></i><span data-i18n="productTypes">เสื้อผ้าและรองเท้า</span></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="page-body">
+            <div class="container-xl">
+              <div class="row row-deck row-cards align-items-start">
+              <div class="col-12 col-lg-8">
+                <div class="card" id="form-card">
+                  <div class="card-header">
+                    <ul class="nav nav-tabs card-header-tabs" id="category-tabs" aria-label="เลือกประเภทสินค้า" data-i18n-aria="categoryTabsLabel">
+                      <li class="nav-item">
+                        <button class="nav-link active" type="button" data-category="clothing">
+                          <i class="ti ti-shirt icon me-1"></i><span data-i18n="clothingTab">เสื้อผ้า</span>
+                        </button>
+                      </li>
+                      <li class="nav-item">
+                        <button class="nav-link" type="button" data-category="shoes">
+                          <i class="ti ti-shoe icon me-1"></i><span data-i18n="shoesTab">รองเท้า</span>
+                        </button>
+                      </li>
+                      <li class="nav-item">
+                        <button class="nav-link" type="button" data-category="convert">
+                          <i class="ti ti-arrows-exchange icon me-1"></i><span data-i18n="convertTab">แปลงไซต์รองเท้า</span>
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="card-body">
+                    <form id="recommend-form">
+                      <input type="hidden" name="category" id="category" value="tops">
+                      <div class="row g-3">
+                        <div class="col-12" id="clothing-category-field">
+                          <label class="form-label" data-i18n="clothingCategoryLabel">ประเภทเสื้อผ้า</label>
+                          <select class="form-select" name="category-choice" id="clothing-category">
+                            <option value="tops" data-i18n="tops">เสื้อท่อนบน</option>
+                            <option value="pants" data-i18n="pants">กางเกง</option>
+                            <option value="dress" data-i18n="dress">เดรส</option>
+                          </select>
+                        </div>
+                        <div class="col-6">
+                          <label class="form-label" data-i18n="wearerGroupLabel">กลุ่มผู้สวมใส่</label>
+                          <select class="form-select" name="gender">
+                            <option value="men" data-i18n="men">ผู้ชาย</option>
+                            <option value="women" data-i18n="women">ผู้หญิง</option>
+                            <option value="unisex" data-i18n="unisex">ไม่จำกัดเพศ</option>
+                            <option value="kids" data-i18n="kids">เด็ก</option>
+                          </select>
+                        </div>
+                        <div class="col-6">
+                          <label class="form-label" data-i18n="unitLabel">หน่วยวัด</label>
+                          <select class="form-select" name="unit" id="unit">
+                            <option value="cm" data-i18n="centimeters">เซนติเมตร (cm)</option>
+                            <option value="inch" data-i18n="inches">นิ้ว (in)</option>
+                            <option value="mm" data-i18n="millimeters">มิลลิเมตร (mm)</option>
+                          </select>
+                        </div>
+                        <div class="col-12">
+                          <label class="form-label" for="brand" data-i18n="brandLabel">แบรนด์</label>
+                          <div class="brand-select-control">
+                            <span class="brand-select-logo brand-logo-frame" aria-hidden="true">
+                              <img class="brand-logo-image" id="selected-brand-logo" alt="" hidden>
+                              <span class="brand-logo-fallback" id="selected-brand-initial"></span>
+                            </span>
+                            <select class="form-select" name="brand_id" id="brand">
+                              {% for brand in brands %}
+                              <option value="{{ brand.id }}" data-logo-url="{{ brand.logo_url or '' }}" data-brand-initial="{{ brand.name[0] | upper }}">{{ brand.name }} · {{ brand.origin_region }}</option>
+                              {% endfor %}
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="form-section mt-4" id="body-fields">
+                        <div class="section-heading">
+                          <div>
+                            <h2 class="h3 mb-1" data-i18n="bodyMeasurements">สัดส่วนของคุณ</h2>
+                            <div class="text-secondary small" data-i18n="optionalMeasurements">ไม่จำเป็นต้องกรอกทุกช่อง ระบบจะใช้เฉพาะข้อมูลที่กรอก</div>
+                          </div>
+                          <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#measure-guide">
+                            <i class="ti ti-ruler icon me-1"></i><span data-i18n="howToMeasure">วิธีวัด</span>
+                          </button>
+                        </div>
+                        <div class="collapse mb-3" id="measure-guide">
+                          <div class="alert alert-info mb-0">
+                            <span data-i18n="measureGuide">วัดรอบอก รอบเอว และรอบสะโพก โดยให้สายวัดแนบลำตัวแต่ไม่รัดแน่น</span>
+                          </div>
+                        </div>
+                        <div class="row g-3">
+                          <div class="col-6">
+                            <label class="form-label"><span data-i18n="heightLabel">ส่วนสูง</span> <span class="text-secondary unit-label">(cm)</span></label>
+                            <input class="form-control" name="height" data-measure="height" data-min-cm="50" data-max-cm="250" type="number" min="50" max="250" step="0.1" value="175" placeholder="เช่น 175">
+                          </div>
+                          <div class="col-6">
+                            <label class="form-label"><span data-i18n="chestLabel">รอบอก</span> <span class="text-secondary unit-label">(cm)</span></label>
+                            <input class="form-control" name="chest" data-measure="chest" type="number" step="0.1" value="97" placeholder="เช่น 97">
+                          </div>
+                          <div class="col-6">
+                            <label class="form-label"><span data-i18n="waistLabel">รอบเอว</span> <span class="text-secondary unit-label">(cm)</span></label>
+                            <input class="form-control" name="waist" data-measure="waist" type="number" step="0.1" value="85" placeholder="เช่น 85">
+                          </div>
+                          <div class="col-12">
+                            <label class="form-label"><span data-i18n="hipLabel">รอบสะโพก</span> <span class="text-secondary unit-label">(cm)</span></label>
+                            <input class="form-control" name="hip" data-measure="hip" type="number" step="0.1" value="95" placeholder="เช่น 95">
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="form-section mt-4" id="shoe-fields" hidden>
+                        <div class="section-heading">
+                          <div>
+                            <h2 class="h3 mb-1" data-i18n="footMeasurements">ขนาดเท้า</h2>
+                            <div class="text-secondary small" data-i18n="footMeasureGuide">ยืนบนพื้นราบ แล้ววัดจากส้นเท้าถึงปลายนิ้วที่ยาวที่สุด</div>
+                          </div>
+                        </div>
+                        <div class="row g-3">
+                          <div class="col-6">
+                            <label class="form-label"><span data-i18n="footLengthLabel">ความยาวเท้า</span> <span class="text-secondary unit-label">(cm)</span></label>
+                            <input class="form-control" name="foot_length" data-measure="foot_length" data-min-cm="10" data-max-cm="40" type="number" min="10" max="40" step="0.1" value="25" placeholder="เช่น 25">
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="mt-3" id="fit-field">
+                        <label class="form-label" data-i18n="fitPreferenceLabel">ความพอดีที่ต้องการ</label>
+                        <select class="form-select" name="fit_preference">
+                          <option value="regular" data-i18n="regularFit">พอดี</option>
+                          <option value="slim" data-i18n="slimFit">กระชับ</option>
+                          <option value="loose" data-i18n="looseFit">หลวมสบาย</option>
+                        </select>
+                      </div>
+
+                      <div class="form-footer mt-4">
+                        <span class="text-secondary small"><i class="ti ti-ruler icon me-1"></i><span data-i18n="measurementPrivacy">ข้อมูลที่กรอกใช้คำนวณคำแนะนำไซต์</span></span>
+                        <button class="btn btn-primary" type="submit">
+                          <i class="ti ti-sparkles icon me-1"></i><span data-i18n="recommendButton">ดูไซต์ที่แนะนำ</span>
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="col-12 col-lg-4 d-flex flex-column">
+                <section class="card result-card hidden" id="result" aria-live="polite">
+                  <div class="card-header">
+                    <h2 class="card-title mb-0" id="result-title" data-i18n="resultHeading">ไซต์ที่แนะนำ</h2>
+                  </div>
+                  <div class="card-body" id="result-content"></div>
+                </section>
+
+                <section class="card guidance-card">
+                  <div class="card-body">
+                    <div class="d-flex align-items-start gap-3">
+                      <span class="avatar bg-azure-lt text-azure"><i class="ti ti-bulb icon"></i></span>
+                      <div>
+                        <h2 class="h3 mb-1" data-i18n="beforeBuying">ก่อนเลือกซื้อ</h2>
+                        <p class="text-secondary mb-0" data-i18n="sizeNote">ไซต์อาจต่างกันตามแบรนด์และประเทศ ควรตรวจตารางไซต์ของสินค้าก่อนสั่งซื้อ</p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+              </aside>
+              </div>
+
+              <section class="card source-panel mt-4">
+                <div class="card-header source-panel-header">
+                  <span class="avatar bg-blue-lt text-blue" aria-hidden="true"><i class="ti ti-link icon"></i></span>
+                  <div>
+                    <h2 class="card-title mb-0" data-i18n="sourcesByBrand">แหล่งอ้างอิงข้อมูล</h2>
+                    <p class="text-secondary small mb-0" data-i18n="sourcesIntro">แหล่งข้อมูลแยกตามแบรนด์ หมวดสินค้า และภูมิภาค</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="source-research-overview" role="note">
+                    <div class="source-research-overview-copy">
+                      <h3 class="h4 mb-1" data-i18n="researchOverviewTitle">ความคืบหน้าการตรวจสอบ</h3>
+                      <p class="text-secondary small mb-0" data-i18n="researchOverviewBody">ยังไม่มีแบรนด์ใดยืนยันข้อมูลครบทุกหมวดที่ SizeMate รองรับ ข้อมูลในระบบยังเป็นตัวอย่างและไม่ใช้แนะนำไซต์</p>
+                    </div>
+                    <div class="source-research-counts">
+                      <span class="source-research-count source-research-status-partial">
+                        <strong>{{ research_counts.partial }}</strong>
+                        <span data-i18n="researchPartialCount">พบข้อมูลบางหมวด</span>
+                      </span>
+                      <span class="source-research-count source-research-status-checked">
+                        <strong>{{ research_counts.checked }}</strong>
+                        <span data-i18n="researchCheckedCount">ตรวจแล้ว แต่ยังยืนยันตารางไม่ได้</span>
+                      </span>
+                      <span class="source-research-count source-research-status-pending">
+                        <strong>{{ research_counts.pending }}</strong>
+                        <span data-i18n="researchPendingCount">ยังไม่มีผลยืนยัน</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="source-card-grid">
+                    {% for brand in brands %}
+                    <details class="source-brand-card">
+                      <summary class="source-brand-summary">
+                        <span class="source-brand-identity">
+                          <span class="brand-logo-frame" aria-hidden="true">
+                            {% if brand.logo_url %}
+                            <img class="brand-logo-image" src="{{ brand.logo_url }}" alt="" loading="lazy" decoding="async">
+                            <span class="brand-logo-fallback" hidden>{{ brand.name[0] | upper }}</span>
+                            {% else %}
+                            <span class="brand-logo-fallback">{{ brand.name[0] | upper }}</span>
+                            {% endif %}
+                          </span>
+                          <span class="source-brand-name">{{ brand.name }}</span>
+                        </span>
+                        <span class="source-brand-status">
+                          <span class="source-status source-research-status source-research-status-{{ brand_research[brand.id].status }}">
+                            {% if brand_research[brand.id].status == "partial" %}
+                            <i class="ti ti-check" aria-hidden="true"></i>
+                            {% elif brand_research[brand.id].status == "checked" %}
+                            <i class="ti ti-alert-circle" aria-hidden="true"></i>
+                            {% else %}
+                            <i class="ti ti-clock" aria-hidden="true"></i>
+                            {% endif %}
+                            <span data-i18n="{{ brand_research[brand.id].status_key }}">
+                              {% if brand_research[brand.id].status == "partial" %}พบข้อมูลบางหมวด
+                              {% elif brand_research[brand.id].status == "checked" %}ตรวจแล้ว · ยังยืนยันไม่ได้
+                              {% else %}ยังไม่มีผลยืนยัน{% endif %}
+                            </span>
+                          </span>
+                        </span>
+                        <i class="ti ti-chevron-down source-chevron" aria-hidden="true"></i>
+                      </summary>
+                      <div class="source-brand-content">
+                      <div class="source-data-status">
+                        <span class="source-data-status-label" data-i18n="appDataStatusLabel">สถานะข้อมูลในระบบ</span>
+                        {% if chart_sources[brand.id] %}
+                        <span class="source-status source-status-verified">
+                          <i class="ti ti-circle-check" aria-hidden="true"></i>
+                          <span data-i18n="appChartVerified">มีตารางที่ยืนยันแล้ว</span>
+                        </span>
+                        {% elif brand.id in sample_brand_ids %}
+                        <span class="source-status source-status-sample">
+                          <i class="ti ti-alert-circle" aria-hidden="true"></i>
+                          <span data-i18n="appChartSample">ข้อมูลตัวอย่าง · ไม่ใช้แนะนำไซต์</span>
+                        </span>
+                        {% else %}
+                        <span class="source-status source-status-unverified">
+                          <i class="ti ti-info-circle" aria-hidden="true"></i>
+                          <span data-i18n="appChartMissing">ยังไม่มีตารางที่ยืนยัน</span>
+                        </span>
+                        {% endif %}
+                      </div>
+                      {% if chart_sources[brand.id] %}
+                      <ul class="source-chart-list">
+                        {% for source in chart_sources[brand.id] %}
+                        <li>
+                          <div class="source-chart-meta">
+                            <span data-i18n="{{ source.category }}">{{ source.category }}</span>
+                            <span>·</span>
+                            <span data-i18n="{{ source.gender }}">{{ source.gender }}</span>
+                            <span>·</span>
+                            <span>{{ source.region }}</span>
+                            <span class="source-type" data-i18n="{{ source.source_type }}">แหล่งข้อมูล</span>
+                          </div>
+                          <a class="source-link" href="{{ source.url }}" target="_blank" rel="noopener noreferrer">
+                            <span data-i18n="viewSourceChart">ดูตารางต้นทาง</span>
+                            <i class="ti ti-external-link" aria-hidden="true"></i>
+                          </a>
+                        </li>
+                        {% endfor %}
+                      </ul>
+                      {% if brand.id in sample_brand_ids %}
+                      <p class="source-card-note" data-i18n="partialSampleNote">หมวดอื่นยังเป็นข้อมูลตัวอย่าง และไม่ได้อ้างอิงจากลิงก์ด้านบน</p>
+                      {% endif %}
+                      {% endif %}
+                      <div class="source-research-result">
+                        <h3 class="h5 mb-2" data-i18n="researchEvidenceTitle">ผลการค้นคว้า</h3>
+                        <p class="source-card-note mb-0" data-i18n="{{ brand_research[brand.id].detail_key }}">
+                          {% if brand_research[brand.id].status == "partial" and brand.name == "Nike" %}
+                          ยืนยันได้เฉพาะตารางเสื้อผู้หญิง US และ UK; หมวดอื่นยังไม่ยืนยันในรอบนี้
+                          {% elif brand_research[brand.id].status == "partial" and brand.name == "New Balance" %}
+                          พบตารางรองเท้า Men’s/Unisex ที่ระบุความยาวเท้าเป็น cm; ตารางเสื้อผ้าไม่ระบุหน่วย และไม่พบตารางเดรสเฉพาะ
+                          {% elif brand_research[brand.id].status == "partial" and brand.name == "ASICS" %}
+                          พบตารางกางเกง US ที่ระบุหน่วยนิ้ว และตารางเสื้อผ้า UK ที่ไม่ระบุหน่วย; ไม่พบตารางเดรสหรือรองเท้า Unisex
+                          {% elif brand_research[brand.id].status == "checked" %}
+                          ตรวจหน้าเว็บทางการแล้ว แต่ยังเข้าถึงหรือยืนยันตารางขนาดที่ตรงหมวดไม่ได้
+                          {% else %}
+                          ยังไม่มีบันทึกที่ยืนยันตารางจากแหล่งทางการสำหรับแบรนด์นี้
+                          {% endif %}
+                        </p>
+                        {% if brand_research[brand.id].sources %}
+                        <ul class="source-research-links">
+                          {% for source in brand_research[brand.id].sources %}
+                          <li>
+                            <a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">
+                              <span data-i18n="{{ source.label_key }}">{{ source.label_th }}</span>
+                              <i class="ti ti-external-link" aria-hidden="true"></i>
+                            </a>
+                          </li>
+                          {% endfor %}
+                        </ul>
+                        {% endif %}
+                        <p class="source-research-data-note" data-i18n="researchDataNotImported">
+                          ผลค้นคว้ายังไม่ถูกนำเข้าเป็นข้อมูลสำหรับการแนะนำไซต์ ตารางที่มีในระบบยังเป็นข้อมูลตัวอย่าง
+                        </p>
+                      </div>
+                      </div>
+                    </details>
+                    {% endfor %}
+                  </div>
+                  <div class="source-disclaimer">
+                    <i class="ti ti-info-circle" aria-hidden="true"></i>
+                    <span data-i18n="sourceLinkDisclaimer">ลิงก์ตารางที่ใช้แนะนำไซต์จะแสดงเมื่อยืนยันแล้ว ส่วนลิงก์ในผลค้นคว้าเป็นแหล่งที่ตรวจดู</span>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </main>
+        <footer class="footer footer-transparent d-print-none">
+          <div class="container-xl text-secondary small">
+            <span data-i18n="footerText">SizeMate · ช่วยให้เลือกไซต์ได้มั่นใจขึ้น</span>
+            <span class="brand-legal-note" data-i18n="brandLogoDisclaimer">โลโก้เป็นของแบรนด์นั้น ๆ ใช้เพื่อระบุตัวตนเท่านั้น</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <script src="/static/vendor/tabler/js/tabler.min.js" defer></script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
