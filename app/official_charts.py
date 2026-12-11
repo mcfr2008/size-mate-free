@@ -116,11 +116,78 @@ def _levis_charts() -> list[OfficialChart]:
             ("34", 35.25, 44),
         )
     )
+    women_dress = (
+        _body("XXS", _inches_point(31), _inches_point(24.25), _inches_point(34)),
+        _body("XS", _inches_point(33), _inches_point(26.25), _inches_point(36)),
+        _body("S", _inches_point(35), _inches_point(28.25), _inches_point(38)),
+        _body("M", _inches_point(37), _inches_point(30.25), _inches_point(40)),
+        _body("L", _inches_point(39.5), _inches_point(32.75), _inches_point(42.5)),
+        _body("XL", _inches_point(42.5), _inches_point(35.75), _inches_point(45.5)),
+        _body("XXL", _inches_point(45.5), _inches_point(38.75), _inches_point(48.5)),
+    )
+    men_shoe_pairs = (
+        (5, 23),
+        (5.5, 23.5),
+        (6, 24),
+        (6.5, 24.5),
+        (7, 25),
+        (7.5, 25.5),
+        (8, 26),
+        (8.5, 26.5),
+        (9, 27),
+        (9.5, 27.5),
+        (10, 28),
+        (10.5, 28.5),
+        (11, 29),
+        (11.5, 29.5),
+        (12, 30),
+        (12.5, 30.5),
+        (13, 31),
+        (13.5, 31.5),
+        (14, 32),
+        (15, 32.5),
+        (16, 33),
+    )
+    women_shoe_pairs = (
+        (5, 22),
+        (5.5, 22.5),
+        (6, 23),
+        (6.5, 23.5),
+        (7, 24),
+        (7.5, 24.5),
+        (8, 25),
+        (8.5, 25.5),
+        (9, 26),
+        (9.5, 26.5),
+        (10, 27),
+        (10.5, 27.5),
+        (11, 28),
+        (11.5, 28.5),
+        (12, 29),
+        (13, 29.5),
+    )
     return [
         OfficialChart("Levi's", "tops", "men", "US", url, men_tops),
         OfficialChart("Levi's", "pants", "men", "US", url, men_pants),
         OfficialChart("Levi's", "tops", "women", "US", url, women_tops),
         OfficialChart("Levi's", "pants", "women", "US", url, women_pants),
+        OfficialChart("Levi's", "dress", "women", "US", url, women_dress),
+        OfficialChart(
+            "Levi's",
+            "shoes",
+            "men",
+            "US",
+            url,
+            tuple(_point(f"US {_label(us_size)}", cm) for us_size, cm in men_shoe_pairs),
+        ),
+        OfficialChart(
+            "Levi's",
+            "shoes",
+            "women",
+            "US",
+            url,
+            tuple(_point(f"US {_label(us_size)}", cm) for us_size, cm in women_shoe_pairs),
+        ),
     ]
 
 
@@ -565,6 +632,7 @@ def official_charts() -> tuple[OfficialChart, ...]:
             (label, tuple(measure for measure in measures if measure[0] != "chest"))
             for label, measures in puma_women
         )),
+        OfficialChart("Puma", "dress", "women", "AU", puma_url, puma_women),
         *_puma_shoes(),
         *_new_balance_shoes(),
         OfficialChart("ASICS", "pants", "men", "US", "https://www.asics.com/us/en-us/aligned-size-charts/", asics_men_pants),
