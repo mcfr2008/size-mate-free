@@ -26,17 +26,23 @@ def test_home_page_shows_research_progress_separately_from_app_charts():
 
     assert response.status_code == 200
     assert 'data-i18n="researchOverviewTitle"' in response.text
+    assert "<strong>7</strong>" in response.text
     assert "<strong>3</strong>" in response.text
-    assert "<strong>5</strong>" in response.text
-    assert "<strong>2</strong>" in response.text
-    assert "ข้อมูลในระบบยังเป็นตัวอย่างและไม่ใช้แนะนำไซต์" in response.text
+    assert "<strong>0</strong>" in response.text
+    assert "ตารางที่ยืนยันจากเว็บทางการถูกใช้แนะนำไซต์แล้ว" in response.text
     assert 'data-i18n="appDataStatusLabel"' in response.text
     assert "ข้อมูลตัวอย่าง · ไม่ใช้แนะนำไซต์" in response.text
     assert "https://www.nike.com/size-fit/womens-tops-alpha" in response.text
     assert "https://www.newbalance.com/size-guide.html" in response.text
     assert "https://www.asics.com/us/en-us/aligned-size-charts/" in response.text
-    assert "ยังไม่มีบันทึกที่ยืนยันตารางจากแหล่งทางการสำหรับแบรนด์นี้" in response.text
-    assert response.text.count('class="source-research-result"') == 10
+    assert "https://www.levi.com/US/en_US/info/sizeguide" in response.text
+    assert "https://www.zara.com/th/en/help-center/SizeGuide" in response.text
+    assert 'id="brand-source-filter"' in response.text
+    assert "coverage-matrix" in response.text
+    assert 'data-i18n="researchZaraDetail"' in response.text
+    assert 'data-i18n="researchLevisDetail"' in response.text
+    assert response.text.count('data-brand-source="') == 10
+    assert response.text.count('data-i18n="officialPagesTitle"') == 10
 
 
 def test_brand_logos_are_served_from_local_assets():
@@ -87,17 +93,59 @@ def test_home_page_links_only_verified_chart_sources():
         db.close()
 
 
+def _brand_id(name: str) -> int:
+    brands = client.get("/api/v1/brands").json()
+    return next(brand["id"] for brand in brands if brand["name"] == name)
+
+
 def test_recommend_api_does_not_use_sample_chart():
     response = client.post("/api/v1/recommend", json={
         "gender": "men",
         "unit": "cm",
         "measurements": {"height": 175, "chest": 97, "waist": 85},
-        "brand_id": 1,
+        "brand_id": _brand_id("Uniqlo"),
         "category": "tops",
         "fit_preference": "regular",
     })
     assert response.status_code == 404
     assert response.json()["detail"] == "Verified chart not found"
+
+
+def test_recommend_uses_official_chart_for_matching_gender():
+    women = client.post("/api/v1/recommend", json={
+        "gender": "women",
+        "unit": "cm",
+        "measurements": {"height": 165, "chest": 85, "waist": 70},
+        "brand_id": _brand_id("Nike"),
+        "category": "tops",
+        "fit_preference": "regular",
+    })
+    assert women.status_code == 200
+    body = women.json()
+    assert body["recommendations"][0]["size"] == "S"
+    assert body["chart_source"]["url"] == "https://www.nike.com/size-fit/womens-tops-alpha"
+
+    men = client.post("/api/v1/recommend", json={
+        "gender": "men",
+        "unit": "cm",
+        "measurements": {"height": 175, "chest": 96, "waist": 84},
+        "brand_id": _brand_id("Nike"),
+        "category": "tops",
+        "fit_preference": "regular",
+    })
+    assert men.status_code == 404
+
+    shoes = client.post("/api/v1/recommend", json={
+        "gender": "men",
+        "unit": "cm",
+        "measurements": {"foot_length": 25},
+        "brand_id": _brand_id("Adidas"),
+        "category": "shoes",
+        "fit_preference": "regular",
+    })
+    assert shoes.status_code == 200
+    assert shoes.json()["recommendations"][0]["size"] == "US 7.5"
+    assert shoes.json()["chart_source"]["url"] == "https://www.adidas.com/us/help/size_charts/men-shoes"
 
 
 def test_shoe_converter():

@@ -3,6 +3,7 @@ from datetime import date
 from sqlalchemy.orm import Session
 
 from app.models import Brand, SizeChart, SizeChartRow, SizeMeasurement, SizeConversion
+from app.official_charts import official_charts
 
 
 BRAND_NAMES = [
@@ -51,6 +52,7 @@ def seed_database(db: Session) -> None:
             synchronize_session=False,
         )
         db.commit()
+        upsert_official_charts(db)
         return
 
     for name, region, fit_note in BRAND_NAMES:
@@ -136,4 +138,59 @@ def seed_database(db: Session) -> None:
     for values in shoe_sizes:
         db.add(SizeConversion(category="shoes", gender="unisex", base_key=values[0], us=values[1], uk=values[2], eu=values[3], jp=values[4], kr=values[5], cn=values[6]))
 
+    db.commit()
+    upsert_official_charts(db)
+
+
+def upsert_official_charts(db: Session) -> None:
+    brands = {brand.name: brand for brand in db.query(Brand).all()}
+    for spec in official_charts():
+        brand = brands.get(spec.brand)
+        if brand is None:
+            continue
+        chart = (
+            db.query(SizeChart)
+            .filter(
+                SizeChart.brand_id == brand.id,
+                SizeChart.category == spec.category,
+                SizeChart.gender == spec.gender,
+                SizeChart.region == spec.region,
+                SizeChart.source_url == spec.source_url,
+            )
+            .first()
+        )
+        if chart is None:
+            chart = SizeChart(
+                brand=brand,
+                category=spec.category,
+                gender=spec.gender,
+                region=spec.region,
+                measurement_type="body",
+                source_type="official",
+                source_url=spec.source_url,
+                effective_date=date(2026, 12, 11),
+                version=1,
+                status="verified",
+                priority=100,
+            )
+            db.add(chart)
+            db.flush()
+        else:
+            chart.measurement_type = "body"
+            chart.source_type = "official"
+            chart.status = "verified"
+            chart.priority = 100
+            chart.effective_date = date(2026, 12, 11)
+            existing_rows = db.query(SizeChartRow).filter(SizeChartRow.size_chart_id == chart.id).all()
+            for row in existing_rows:
+                db.query(SizeMeasurement).filter(SizeMeasurement.row_id == row.id).delete()
+                db.delete(row)
+            db.flush()
+
+        for sort_order, (label, measures) in enumerate(spec.rows):
+            row = SizeChartRow(size_chart_id=chart.id, size_label=label, sort_order=sort_order)
+            db.add(row)
+            db.flush()
+            for key, low, high in measures:
+                db.add(SizeMeasurement(row_id=row.id, measure_key=key, min_value=low, max_value=high))
     db.commit()
