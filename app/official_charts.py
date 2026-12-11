@@ -124,6 +124,165 @@ def _levis_charts() -> list[OfficialChart]:
     ]
 
 
+def _nike_inch_body(
+    spec: tuple[tuple[str, float, float, float, float, float, float], ...],
+    *,
+    include_chest: bool,
+) -> tuple[tuple, ...]:
+    rows = []
+    for label, chest_lo, chest_hi, waist_lo, waist_hi, hip_lo, hip_hi in spec:
+        chest = _inches(chest_lo, chest_hi) if include_chest else None
+        rows.append(_body(label, chest, _inches(waist_lo, waist_hi), _inches(hip_lo, hip_hi)))
+    return tuple(rows)
+
+
+def _nike_shoe_chart(gender: str, region: str, url: str, pairs: tuple[tuple[float, float], ...]) -> OfficialChart:
+    rows = tuple(_point(f"US {_label(us_size)}", cm) for us_size, cm in pairs)
+    return OfficialChart("Nike", "shoes", gender, region, url, rows)
+
+
+def _nike_extra_charts() -> list[OfficialChart]:
+  men_tops_url = "https://www.nike.com/size-fit/mens-tops-alpha"
+  men_pants_url = "https://www.nike.com/size-fit/mens-bottoms-alpha"
+  women_pants_url = "https://www.nike.com/size-fit/womens-bottoms-alpha"
+  men_shoes_url = "https://www.nike.com/size-fit/mens-footwear"
+  women_shoes_url = "https://www.nike.com/size-fit/womens-footwear"
+
+  men_tops = _nike_inch_body(
+    (
+      ("XXS", 28.1, 31.5, 22.5, 25.5, 28.5, 31.5),
+      ("XS", 31.5, 35, 25.5, 29, 31.5, 35),
+      ("S", 35, 37.5, 29, 32, 35, 37.5),
+      ("M", 37.5, 41, 32, 35, 37.5, 41),
+      ("L", 41, 44, 35, 38, 41, 44),
+      ("XL", 44, 48.5, 38, 43, 44, 47),
+      ("XXL", 48.5, 53.5, 43, 47.5, 47, 50.5),
+      ("3XL", 53.5, 58, 47.5, 52.5, 50.5, 53.5),
+      ("4XL", 58, 63, 52.5, 57, 53.5, 58.5),
+    ),
+    include_chest=True,
+  )
+  men_pants = _nike_inch_body(
+    (
+      ("XXS", 0, 0, 22.5, 25.5, 28.5, 31.5),
+      ("XS", 0, 0, 25.5, 29, 31.5, 35),
+      ("S", 0, 0, 29, 32, 35, 37.5),
+      ("M", 0, 0, 32, 35, 37.5, 41),
+      ("L", 0, 0, 35, 38, 41, 44),
+      ("XL", 0, 0, 38, 43, 44, 47),
+      ("XXL", 0, 0, 43, 47.5, 47, 50.5),
+      ("3XL", 0, 0, 47.5, 52.5, 50.5, 53.5),
+      ("4XL", 0, 0, 52.5, 57, 53.5, 58.5),
+    ),
+    include_chest=False,
+  )
+  women_pants = _nike_inch_body(
+    (
+      ("XXS", 0, 0, 21.25, 23.5, 30.5, 33),
+      ("XS", 0, 0, 23.5, 26, 33, 35.5),
+      ("S", 0, 0, 26, 29, 35.5, 38.5),
+      ("M", 0, 0, 29, 31.5, 38.5, 41),
+      ("L", 0, 0, 31.5, 34.5, 41, 44),
+      ("XL", 0, 0, 34.5, 38.5, 44, 47),
+      ("XXL", 0, 0, 38.5, 42.5, 47, 50),
+      ("0X", 0, 0, 40, 43, 48, 51),
+      ("1X", 0, 0, 43, 45.5, 51, 54),
+      ("2X", 0, 0, 45.5, 49, 54, 57),
+      ("3X", 0, 0, 49, 53, 57, 61),
+      ("4X", 0, 0, 53, 57, 61, 65),
+    ),
+    include_chest=False,
+  )
+  men_shoe_pairs = (
+    (3.5, 22.5),
+    (4, 23),
+    (4.5, 23.5),
+    (5, 23.5),
+    (5.5, 24),
+    (6, 24),
+    (6.5, 24.5),
+    (7, 25),
+    (7.5, 25.5),
+    (8, 26),
+    (8.5, 26.5),
+    (9, 27),
+    (9.5, 27.5),
+    (10, 28),
+    (10.5, 28.5),
+    (11, 29),
+    (11.5, 29.5),
+    (12, 30),
+    (12.5, 30.5),
+    (13, 31),
+    (13.5, 31.5),
+    (14, 32),
+    (14.5, 32.5),
+    (15, 33),
+    (15.5, 33.5),
+    (16, 34),
+    (16.5, 34.5),
+    (17, 35),
+    (17.5, 35.5),
+    (18, 36),
+    (18.5, 36.5),
+    (19, 37),
+    (19.5, 37.5),
+    (20, 38),
+    (20.5, 38.5),
+    (21, 39),
+    (21.5, 39.5),
+    (22, 40),
+  )
+  women_shoe_pairs = (
+    (3.5, 21),
+    (4, 21),
+    (4.5, 21.5),
+    (5, 22),
+    (5.5, 22.5),
+    (6, 23),
+    (6.5, 23.5),
+    (7, 24),
+    (7.5, 24.5),
+    (8, 25),
+    (8.5, 25.5),
+    (9, 26),
+    (9.5, 26.5),
+    (10, 27),
+    (10.5, 27.5),
+    (11, 28),
+    (11.5, 28.5),
+    (12, 29),
+    (12.5, 29.5),
+    (13, 30),
+    (13.5, 30.5),
+    (14, 31),
+    (14.5, 31.5),
+    (15, 32),
+    (15.5, 32.5),
+    (16, 33),
+    (16.5, 33.5),
+    (17, 34),
+    (17.5, 34.5),
+    (18, 35),
+    (18.5, 35.5),
+    (19, 36),
+    (19.5, 36.5),
+    (20, 37),
+    (20.5, 37.5),
+    (21, 38),
+    (21.5, 38.5),
+    (22, 39),
+    (22.5, 39.5),
+  )
+  return [
+    OfficialChart("Nike", "tops", "men", "US", men_tops_url, men_tops),
+    OfficialChart("Nike", "pants", "men", "US", men_pants_url, men_pants),
+    OfficialChart("Nike", "pants", "women", "US", women_pants_url, women_pants),
+    _nike_shoe_chart("men", "US", men_shoes_url, men_shoe_pairs),
+    _nike_shoe_chart("women", "US", women_shoes_url, women_shoe_pairs),
+  ]
+
+
 def _new_balance_shoes() -> list[OfficialChart]:
     url = "https://www.newbalance.com/size-guide.html"
     men_rows = []
@@ -289,6 +448,7 @@ def official_charts() -> tuple[OfficialChart, ...]:
     hm_men_url = "https://ae.hm.com/en/fragments/pdp/size-guide/size-guide-men"
     charts = [
         OfficialChart("Nike", "tops", "women", "US", "https://www.nike.com/size-fit/womens-tops-alpha", nike_women_tops),
+        *_nike_extra_charts(),
         OfficialChart("Adidas", "tops", "men", "US", "https://www.adidas.com/us/help/size_charts/men-shirts_tops", adidas_men_tops),
         OfficialChart("Adidas", "tops", "women", "US", "https://www.adidas.com/us/help/size_charts/women-shirts_tops", adidas_women_tops),
         OfficialChart("Adidas", "pants", "men", "US", "https://www.adidas.com/us/help/size_charts/men-pants_shorts", adidas_men_pants),

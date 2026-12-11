@@ -194,7 +194,9 @@ def test_recommend_uses_official_chart_for_matching_gender():
         "category": "tops",
         "fit_preference": "regular",
     })
-    assert men.status_code == 404
+    assert men.status_code == 200
+    assert men.json()["recommendations"][0]["size"] == "M"
+    assert men.json()["chart_source"]["url"] == "https://www.nike.com/size-fit/mens-tops-alpha"
 
     shoes = client.post("/api/v1/recommend", json={
         "gender": "men",
