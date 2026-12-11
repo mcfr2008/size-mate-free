@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 from app.database import SessionLocal
 from app.main import app
 from app.models import SizeChart
-from app.brand_source_catalog import catalog_link_count
+from app.brand_source_catalog import CATALOG_SLOTS, catalog_link_count, catalog_slot_keys
 from app.seed import BRAND_NAMES, seed_database
 
 
@@ -68,6 +68,12 @@ def test_home_template_tolerates_missing_catalog_context():
 def test_every_brand_has_minimum_official_catalog_links():
     for name, _, _ in BRAND_NAMES:
         assert catalog_link_count(name) >= 7, name
+
+
+def test_every_brand_covers_all_catalog_slots():
+    required = set(CATALOG_SLOTS)
+    for name, _, _ in BRAND_NAMES:
+        assert catalog_slot_keys(name) == required, name
 
 
 def test_home_page():

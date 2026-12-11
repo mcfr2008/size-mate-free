@@ -299,6 +299,7 @@ def official_charts() -> tuple[OfficialChart, ...]:
             (label, tuple(measure for measure in measures if measure[0] != "chest"))
             for label, measures in _hm_women()
         )),
+        OfficialChart("H&M", "dress", "women", "ID", hm_women_url, _hm_women()),
         OfficialChart("H&M", "tops", "men", "AE", hm_men_url, hm_men_tops),
         OfficialChart("H&M", "pants", "men", "AE", hm_men_url, hm_men_pants),
         OfficialChart("H&M", "shoes", "men", "AE", hm_men_url, hm_men_shoes),
