@@ -239,10 +239,9 @@
 
               <div class="col-12">
                 <div class="card sources-card">
-                  <div class="card-header py-2">
                     <button
                       type="button"
-                      class="sources-panel-toggle btn w-100 d-flex align-items-center justify-content-between gap-3 text-reset text-start border-0 bg-transparent shadow-none p-0"
+                      class="sources-panel-toggle accordion-button collapsed w-100 shadow-none border-0"
                       data-bs-toggle="collapse"
                       data-bs-target="#data-sources-panel"
                       aria-expanded="false"
@@ -250,18 +249,17 @@
                       id="data-sources-toggle"
                       data-i18n-aria="sourcesToggleLabel"
                     >
-                      <span class="min-width-0">
-                        <span class="d-flex flex-wrap align-items-center gap-2">
-                          <span class="h4 mb-0 text-secondary fw-semibold" data-i18n="sourcesByBrand">แหล่งอ้างอิงข้อมูล</span>
-                          <span class="badge bg-secondary-lt text-secondary fw-normal">{{ brands_with_import | default(0) }}/{{ brands|length }} <span data-i18n="sourcesKpiBrandsShort">แบรนด์</span></span>
-                        </span>
-                        <span class="d-block text-secondary small mt-1" data-i18n="sourcesIntroCollapsed">แตะเพื่อดูลิงก์ทางการและหมวดที่นำเข้าในระบบ</span>
+                      <span class="avatar avatar-sm bg-azure-lt text-azure flex-shrink-0" aria-hidden="true">
+                        <i class="ti ti-world-download"></i>
                       </span>
-                      <span class="sources-chevron flex-shrink-0" aria-hidden="true"><i class="ti ti-chevron-down icon"></i></span>
+                      <span class="flex-grow-1 min-width-0 text-start">
+                        <span class="d-block fw-semibold text-body" data-i18n="sourcesByBrand">แหล่งอ้างอิงข้อมูล</span>
+                        <span class="d-block small text-secondary fw-normal text-truncate" data-i18n="sourcesIntroCollapsed">ลิงก์ทางการและหมวดที่นำเข้าในระบบ</span>
+                      </span>
+                      <span class="badge bg-secondary-lt text-secondary fw-normal flex-shrink-0">{{ brands_with_import | default(0) }}/{{ brands|length }}</span>
                     </button>
-                  </div>
                   <div class="collapse" id="data-sources-panel">
-                  <div class="card-body sources-panel" id="data-sources">
+                  <div class="card-body sources-panel pt-3" id="data-sources">
                     <p class="text-secondary mb-3" data-i18n="sourcesLead">สรุปว่าแบรนด์ไหนใช้แนะนำไซต์ใน SizeMate ได้แล้ว และลิงก์ทางการไหนให้เปิดตรวจก่อนซื้อ</p>
 
                     <div class="row g-2 mb-4 sources-kpi">

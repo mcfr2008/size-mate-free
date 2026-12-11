@@ -88,48 +88,50 @@ body {
   }
 }
 
-.sources-card > .card-header {
-  background: transparent;
-}
-
-.sources-card:not(:has(#data-sources-panel.show)) > .card-header {
-  border-bottom: 0;
-}
-
-.sources-panel-toggle:focus-visible {
-  outline: 2px solid var(--tblr-primary);
-  outline-offset: 2px;
-  border-radius: var(--tblr-border-radius);
-}
-
-.sources-chevron {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid var(--tblr-border-color);
-  border-radius: var(--tblr-border-radius);
-  color: var(--tblr-secondary);
+.sources-card {
+  border: 1px dashed var(--tblr-border-color);
   background: var(--tblr-bg-surface-secondary);
-  transition: transform 0.2s ease, background-color 0.15s ease;
+  overflow: hidden;
 }
 
-.sources-chevron .icon {
-  width: 1rem;
-  height: 1rem;
+.sources-panel-toggle.accordion-button {
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  font-weight: inherit;
+  color: inherit;
+  background-color: transparent;
 }
 
-.sources-panel-toggle:hover .sources-chevron {
-  background: var(--tblr-bg-surface-tertiary);
+.sources-panel-toggle.accordion-button:not(.collapsed) {
+  background-color: var(--tblr-bg-surface);
+  border-bottom: 1px solid var(--tblr-border-color);
+  border-radius: calc(var(--tblr-border-radius) - 1px) calc(var(--tblr-border-radius) - 1px) 0 0;
 }
 
-.sources-panel-toggle[aria-expanded="true"] .sources-chevron {
-  transform: rotate(180deg);
+.sources-card:not(:has(#data-sources-panel.show)) .sources-panel-toggle.accordion-button {
+  border-radius: calc(var(--tblr-border-radius) - 1px);
+}
+
+.sources-panel-toggle.accordion-button::after {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-left: 0.25rem;
+  background-size: 0.75rem;
+  flex-shrink: 0;
+  opacity: 0.65;
+}
+
+.sources-panel-toggle.accordion-button:focus {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.sources-panel-toggle.accordion-button:focus-visible {
+  box-shadow: 0 0 0 0.2rem rgba(var(--tblr-primary-rgb), 0.25);
 }
 
 #data-sources-panel.show .sources-panel {
-  border-top: 1px solid var(--tblr-border-color);
+  background: var(--tblr-bg-surface);
 }
 
 .sources-panel .sources-kpi .h2 {
