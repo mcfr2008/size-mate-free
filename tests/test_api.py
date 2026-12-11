@@ -287,6 +287,29 @@ def test_recommend_uses_official_chart_for_matching_gender():
     })
     assert asics_dress.status_code == 200
 
+    nb_tops = client.post("/api/v1/recommend", json={
+        "gender": "men",
+        "unit": "cm",
+        "measurements": {"chest": 100, "waist": 82},
+        "brand_id": _brand_id("New Balance"),
+        "category": "tops",
+        "fit_preference": "regular",
+    })
+    assert nb_tops.status_code == 200
+    assert nb_tops.json()["chart_source"]["url"] == (
+        "https://www.newbalance.com/es/customercare-sizeguide-apparel.html"
+    )
+
+    nb_dress = client.post("/api/v1/recommend", json={
+        "gender": "women",
+        "unit": "cm",
+        "measurements": {"chest": 90, "waist": 74, "hip": 100},
+        "brand_id": _brand_id("New Balance"),
+        "category": "dress",
+        "fit_preference": "regular",
+    })
+    assert nb_dress.status_code == 200
+
     assert shoes.status_code == 200
     assert shoes.json()["recommendations"][0]["size"] == "US 7.5"
     assert shoes.json()["chart_source"]["url"] == "https://www.adidas.com/us/help/size_charts/men-shoes"
