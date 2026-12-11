@@ -242,119 +242,80 @@
                   <div class="card-header">
                     <div>
                       <h3 class="card-title" data-i18n="sourcesByBrand">แหล่งอ้างอิงข้อมูล</h3>
-                      <p class="card-subtitle text-secondary" data-i18n="sourcesIntro">แหล่งข้อมูลแยกตามแบรนด์ หมวดสินค้า และภูมิภาค</p>
+                      <p class="card-subtitle text-secondary" data-i18n="sourcesIntro">เช็คแบรนด์ · หมวดที่ใช้แนะนำไซต์ · ลิงก์ต้นทาง</p>
                     </div>
                   </div>
-                  <div class="card-body">
-                    <div class="row g-3 align-items-end mb-3">
-                      <div class="col-lg-8">
-                        <h4 class="h4 mb-1" data-i18n="researchOverviewTitle">ความคืบหน้าการตรวจสอบ</h4>
-                        <p class="text-secondary mb-0" data-i18n="researchOverviewBody">ตารางที่ยืนยันจากเว็บทางการถูกใช้แนะนำไซต์แล้ว แบรนด์ที่ยังไม่มีตารางร่างกายจะไม่ถูกแนะนำ และข้อมูลตัวอย่างจะไม่ถูกใช้</p>
-                      </div>
-                      <div class="col-lg-4">
-                        <div class="row g-2">
-                          <div class="col-6">
-                            <div class="card card-sm bg-primary-lt">
-                              <div class="card-body py-3">
-                                <div class="subheader" data-i18n="verifiedChartsTotal">ตารางที่ยืนยันในระบบ</div>
-                                <div class="h1 mb-0"><strong>{{ verified_chart_total }}</strong></div>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="col-6">
-                            <div class="card card-sm bg-azure-lt">
-                              <div class="card-body py-3">
-                                <div class="subheader" data-i18n="officialLinksTotal">ลิงก์ทางการที่รวบรวม</div>
-                                <div class="h1 mb-0"><strong>{{ official_link_total | default(0) }}</strong></div>
-                              </div>
-                            </div>
+                  <div class="card-body sources-panel" id="data-sources">
+                    <p class="text-secondary mb-3" data-i18n="sourcesLead">สรุปว่าแบรนด์ไหนใช้แนะนำไซต์ใน SizeMate ได้แล้ว และลิงก์ทางการไหนให้เปิดตรวจก่อนซื้อ</p>
+
+                    <div class="row g-2 mb-4 sources-kpi">
+                      <div class="col-6 col-md-3">
+                        <div class="card card-sm bg-green-lt">
+                          <div class="card-body py-3">
+                            <div class="subheader" data-i18n="sourcesKpiBrands">แบรนด์ที่แนะนำได้</div>
+                            <div class="h2 mb-0">{{ brands_with_import }}/{{ brands|length }}</div>
                           </div>
                         </div>
                       </div>
-                    </div>
-                    <div class="row row-cards mb-3">
-                      <div class="col-md-4">
-                        <div class="card card-sm">
-                          <div class="card-body">
-                            <div class="subheader" data-i18n="researchPartialCount">พบข้อมูลบางหมวด</div>
-                            <div class="h1 mb-0"><strong>{{ research_counts.partial }}</strong></div>
+                      <div class="col-6 col-md-3">
+                        <div class="card card-sm bg-primary-lt">
+                          <div class="card-body py-3">
+                            <div class="subheader" data-i18n="verifiedChartsTotal">ตารางในระบบ</div>
+                            <div class="h2 mb-0">{{ verified_chart_total }}</div>
                           </div>
                         </div>
                       </div>
-                      <div class="col-md-4">
-                        <div class="card card-sm">
-                          <div class="card-body">
-                            <div class="subheader" data-i18n="researchCheckedCount">ตรวจแล้ว แต่ยังยืนยันตารางไม่ได้</div>
-                            <div class="h1 mb-0"><strong>{{ research_counts.checked }}</strong></div>
+                      <div class="col-6 col-md-3">
+                        <div class="card card-sm bg-azure-lt">
+                          <div class="card-body py-3">
+                            <div class="subheader" data-i18n="officialLinksTotal">ลิงก์ทางการ</div>
+                            <div class="h2 mb-0">{{ official_link_total | default(0) }}</div>
                           </div>
                         </div>
                       </div>
-                      <div class="col-md-4">
+                      <div class="col-6 col-md-3">
                         <div class="card card-sm">
-                          <div class="card-body">
-                            <div class="subheader" data-i18n="researchPendingCount">ยังไม่มีผลยืนยัน</div>
-                            <div class="h1 mb-0"><strong>{{ research_counts.pending }}</strong></div>
+                          <div class="card-body py-3">
+                            <div class="subheader" data-i18n="coverageSlotTotal">หมวดมาตรฐาน</div>
+                            <div class="h2 mb-0">{{ coverage_slot_total }}</div>
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    <div class="mb-3">
-                      <h4 class="h4 mb-2" data-i18n="coverageTableTitle">ภาพรวมตารางที่นำเข้าแล้ว</h4>
-                      <div class="table-responsive coverage-matrix">
-                        <table class="table table-sm table-vcenter">
-                          <thead>
-                            <tr>
-                              <th data-i18n="brandLabel">แบรนด์</th>
-                              {% for category, gender, label_key in coverage_slots %}
-                              <th class="text-center"><span class="coverage-slot-label" data-i18n="{{ label_key }}">{{ label_key }}</span></th>
-                              {% endfor %}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {% for row in brand_coverage %}
-                            <tr data-brand-row="{{ row.brand.name | lower }}">
-                              <td>
-                                <span class="fw-semibold">{{ row.brand.name }}</span>
-                                <span class="badge {% if row.research.status == 'partial' %}bg-blue-lt{% elif row.research.status == 'checked' %}bg-secondary-lt{% else %}bg-yellow-lt{% endif %} ms-1">
-                                  <span data-i18n="{{ row.research.status_key }}">สถานะ</span>
-                                </span>
-                              </td>
-                              {% for slot in row.slots %}
-                              <td class="text-center">
-                                {% if slot.verified %}
-                                <span class="coverage-dot coverage-dot--on" title="verified"><i class="ti ti-check"></i></span>
-                                <span class="visually-hidden" data-i18n="coverageLegendVerified">ยืนยันแล้ว</span>
-                                {% else %}
-                                <span class="coverage-dot coverage-dot--off" aria-hidden="true">—</span>
-                                {% endif %}
-                              </td>
-                              {% endfor %}
-                            </tr>
-                            {% endfor %}
-                          </tbody>
-                        </table>
-                      </div>
-                      <div class="d-flex flex-wrap gap-3 small text-secondary">
-                        <span><span class="coverage-dot coverage-dot--on coverage-dot--legend"><i class="ti ti-check"></i></span> <span data-i18n="coverageLegendVerified">ยืนยันแล้ว</span></span>
-                        <span><span class="coverage-dot coverage-dot--off coverage-dot--legend">—</span> <span data-i18n="coverageLegendMissing">ยังไม่มีในระบบ</span></span>
-                      </div>
+                    <div class="sources-legend mb-4">
+                      <span class="badge bg-green-lt me-1" data-i18n="catalogStatusImported">ใช้แนะนำไซต์</span>
+                      <span class="text-secondary small me-3" data-i18n="sourcesLegendImported">= นำเข้าและใช้คำนวณใน SizeMate แล้ว</span>
+                      <span class="badge bg-secondary-lt me-1" data-i18n="catalogStatusLinkOnly">ลิงก์อ้างอิง</span>
+                      <span class="text-secondary small" data-i18n="sourcesLegendLink">= เปิดตรวจที่เว็บแบรนด์เอง</span>
                     </div>
 
-                    <div class="mb-3">
-                      <label class="form-label" for="brand-source-filter" data-i18n="sourcesFilterLabel">ค้นหาแบรนด์</label>
-                      <div class="input-icon">
+                    <div class="sources-toolbar d-flex flex-wrap gap-2 align-items-center mb-3">
+                      <div class="input-icon sources-search flex-grow-1">
                         <span class="input-icon-addon"><i class="ti ti-search"></i></span>
-                        <input id="brand-source-filter" class="form-control" type="search" autocomplete="off" data-i18n-placeholder="sourcesFilterPlaceholder" placeholder="พิมพ์ชื่อแบรนด์">
+                        <input id="brand-source-filter" class="form-control" type="search" autocomplete="off" data-i18n-placeholder="sourcesFilterPlaceholder" placeholder="ค้นหาแบรนด์">
+                      </div>
+                      <div class="btn-group" role="group" aria-label="Filter brands by data status" id="source-filter-chips">
+                        <button type="button" class="btn btn-outline-primary active" data-source-filter="all" data-i18n="sourcesFilterAll">ทั้งหมด</button>
+                        <button type="button" class="btn btn-outline-primary" data-source-filter="imported" data-i18n="sourcesFilterImported">แนะนำได้</button>
+                        <button type="button" class="btn btn-outline-primary" data-source-filter="links" data-i18n="sourcesFilterLinks">ลิงก์อย่างเดียว</button>
                       </div>
                     </div>
 
-                    <div class="accordion" id="brand-sources">
+                    <div class="accordion sources-accordion" id="brand-sources">
                       {% for brand in brands %}
-                      <div class="accordion-item" data-brand-source="{{ brand.name | lower }}">
+                      {% set cov = coverage_by_brand[brand.id] %}
+                      {% set grouped_links = brand_catalog_grouped[brand.id] if brand_catalog_grouped is defined and brand.id in brand_catalog_grouped else [] %}
+                      {% set progress_pct = ((cov.verified_count / coverage_slot_total) * 100) | round if coverage_slot_total else 0 %}
+                      <div
+                        class="accordion-item sources-brand-item"
+                        data-brand-source="{{ brand.name | lower }}"
+                        data-brand-row="{{ brand.name | lower }}"
+                        data-has-imported="{{ 'true' if cov.verified_count > 0 else 'false' }}"
+                      >
                         <h3 class="accordion-header">
-                          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#brand-panel-{{ brand.id }}">
-                            <span class="brand-logo-frame me-2" aria-hidden="true">
+                          <button class="accordion-button collapsed sources-brand-trigger" type="button" data-bs-toggle="collapse" data-bs-target="#brand-panel-{{ brand.id }}" aria-expanded="false">
+                            <span class="brand-logo-frame me-2 flex-shrink-0" aria-hidden="true">
                               {% if brand.logo_url %}
                               <img class="brand-logo-image" src="{{ brand.logo_url }}" alt="" loading="lazy" decoding="async">
                               <span class="brand-logo-fallback" hidden>{{ brand.name[0] | upper }}</span>
@@ -362,130 +323,110 @@
                               <span class="brand-logo-fallback">{{ brand.name[0] | upper }}</span>
                               {% endif %}
                             </span>
-                            <span class="me-auto">{{ brand.name }}</span>
-                            <span class="badge {% if brand_research[brand.id].status == 'partial' %}bg-blue-lt{% elif brand_research[brand.id].status == 'checked' %}bg-secondary-lt{% else %}bg-yellow-lt{% endif %} ms-2">
-                              <span data-i18n="{{ brand_research[brand.id].status_key }}">
-                                {% if brand_research[brand.id].status == "partial" %}พบข้อมูลบางหมวด
-                                {% elif brand_research[brand.id].status == "checked" %}ตรวจแล้ว · ยังยืนยันไม่ได้
-                                {% else %}ยังไม่มีผลยืนยัน{% endif %}
+                            <span class="sources-brand-summary flex-grow-1 min-width-0">
+                              <span class="d-flex flex-wrap align-items-center gap-2">
+                                <span class="fw-semibold">{{ brand.name }}</span>
+                                <span class="text-secondary small">{{ cov.verified_count }}/{{ coverage_slot_total }} <span data-i18n="sourcesSlotsLabel">หมวดในระบบ</span></span>
+                              </span>
+                              <span class="progress progress-sm sources-progress mt-1" role="presentation">
+                                <span class="progress-bar bg-green" style="width: {{ progress_pct }}%"></span>
                               </span>
                             </span>
                           </button>
                         </h3>
                         <div id="brand-panel-{{ brand.id }}" class="accordion-collapse collapse" data-bs-parent="#brand-sources">
-                          <div class="accordion-body">
-                            <div class="row g-3">
-                              <div class="col-lg-6">
-                                <div class="card card-sm h-100">
-                                  <div class="card-body">
-                                    <h4 class="h4 mb-2" data-i18n="inAppChartsTitle">ตารางใน SizeMate</h4>
-                                    <div class="mb-2">
-                                      <span class="text-secondary me-2" data-i18n="appDataStatusLabel">สถานะข้อมูลในระบบ</span>
-                                      {% if chart_sources[brand.id] %}
-                                      <span class="badge bg-green-lt"><span data-i18n="appChartVerified">มีตารางที่ยืนยันแล้ว</span></span>
-                                      {% elif brand.id in sample_brand_ids %}
-                                      <span class="badge bg-yellow-lt"><span data-i18n="appChartSample">ข้อมูลตัวอย่าง · ไม่ใช้แนะนำไซต์</span></span>
-                                      {% else %}
-                                      <span class="badge bg-secondary-lt"><span data-i18n="appChartMissing">ยังไม่มีตารางที่ยืนยัน</span></span>
-                                      {% endif %}
-                                    </div>
-                                    {% if chart_sources[brand.id] %}
-                                    <div class="list-group list-group-flush">
-                                      {% for source in chart_sources[brand.id] %}
-                                      <div class="list-group-item px-0">
+                          <div class="accordion-body pt-2">
+                            <p class="text-secondary small mb-3" data-i18n="{{ brand_research[brand.id].detail_key }}">สรุปการค้นคว้า</p>
+
+                            <ul class="nav nav-tabs mb-3" role="tablist">
+                              <li class="nav-item" role="presentation">
+                                <button class="nav-link {% if chart_sources[brand.id] %}active{% endif %}" type="button" data-bs-toggle="tab" data-bs-target="#brand-imported-{{ brand.id }}" role="tab">
+                                  <i class="ti ti-database me-1"></i><span data-i18n="sourcesTabImported">ใช้แนะนำไซต์</span>
+                                </button>
+                              </li>
+                              <li class="nav-item" role="presentation">
+                                <button class="nav-link {% if not chart_sources[brand.id] %}active{% endif %}" type="button" data-bs-toggle="tab" data-bs-target="#brand-links-{{ brand.id }}" role="tab">
+                                  <i class="ti ti-link me-1"></i><span data-i18n="sourcesTabOfficial">ลิงก์ทางการ</span>
+                                </button>
+                              </li>
+                            </ul>
+
+                            <div class="tab-content">
+                              <div class="tab-pane fade {% if chart_sources[brand.id] %}show active{% endif %}" id="brand-imported-{{ brand.id }}" role="tabpanel">
+                                {% if chart_sources[brand.id] %}
+                                <div class="sources-imported-list">
+                                  {% for source in chart_sources[brand.id] %}
+                                  <div class="card card-sm mb-2">
+                                    <div class="card-body py-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                      <div>
                                         <div class="fw-semibold">
                                           <span data-i18n="{{ source.category }}">{{ source.category }}</span>
                                           · <span data-i18n="{{ source.gender }}">{{ source.gender }}</span>
                                         </div>
-                                        <div class="text-secondary small">
-                                          {{ source.region }} · <span data-i18n="{{ source.source_type }}">แหล่งข้อมูล</span>
-                                        </div>
-                                        <a class="small" href="{{ source.url }}" target="_blank" rel="noopener noreferrer">
-                                          <span data-i18n="viewSourceChart">ดูตารางต้นทาง</span>
-                                          <i class="ti ti-external-link"></i>
-                                        </a>
+                                        <div class="text-secondary small">{{ source.region }} · <span data-i18n="{{ source.source_type }}">ทางการ</span></div>
                                       </div>
-                                      {% endfor %}
-                                    </div>
-                                    {% if brand.id in sample_brand_ids %}
-                                    <p class="text-secondary small mt-2 mb-0" data-i18n="partialSampleNote">หมวดอื่นยังเป็นข้อมูลตัวอย่าง และไม่ได้อ้างอิงจากลิงก์ด้านบน</p>
-                                    {% endif %}
-                                    {% else %}
-                                    <p class="text-secondary mb-0" data-i18n="appChartMissing">ยังไม่มีตารางที่ยืนยัน</p>
-                                    {% endif %}
-                                  </div>
-                                </div>
-                              </div>
-                              <div class="col-lg-6">
-                                <div class="card card-sm h-100 source-research-result">
-                                  <div class="card-body">
-                                    <h4 class="h4 mb-2" data-i18n="officialPagesTitle">หน้าตารางทางการที่ตรวจดู</h4>
-                                    <p class="text-secondary small mb-2" data-i18n="{{ brand_research[brand.id].detail_key }}">รายละเอียดการค้นคว้า</p>
-                                    {% set catalog_links = brand_catalog[brand.id] if brand_catalog is defined and brand.id in brand_catalog else [] %}
-                                    {% if catalog_links %}
-                                    <h5 class="h5 mb-2" data-i18n="officialCatalogTitle">ลิงก์ทางการตามหมวด</h5>
-                                    <div class="table-responsive official-catalog-table mb-3">
-                                      <table class="table table-sm table-vcenter card-table">
-                                        <thead>
-                                          <tr>
-                                            <th data-i18n="catalogColumnCategory">หมวด</th>
-                                            <th data-i18n="regionLabel">ภูมิภาค</th>
-                                            <th data-i18n="catalogColumnStatus">สถานะ</th>
-                                            <th></th>
-                                          </tr>
-                                        </thead>
-                                        <tbody>
-                                          {% for link in catalog_links %}
-                                          <tr>
-                                            <td>
-                                              <span data-i18n="{{ link.category }}">{{ link.category }}</span>
-                                              ·
-                                              <span data-i18n="{{ link.gender }}">{{ link.gender }}</span>
-                                            </td>
-                                            <td>{{ link.region }}</td>
-                                            <td>
-                                              {% if link.verified_in_app %}
-                                              <span class="badge bg-green-lt"><span data-i18n="catalogStatusImported">นำเข้าแล้ว</span></span>
-                                              {% else %}
-                                              <span class="badge bg-secondary-lt"><span data-i18n="catalogStatusLinkOnly">ลิงก์อ้างอิง</span></span>
-                                              {% endif %}
-                                            </td>
-                                            <td class="text-end">
-                                              <a href="{{ link.url }}" class="btn btn-sm btn-ghost-secondary" target="_blank" rel="noopener noreferrer">
-                                                <span data-i18n="viewSourceChart">ดูตารางต้นทาง</span>
-                                                <i class="ti ti-external-link"></i>
-                                              </a>
-                                            </td>
-                                          </tr>
-                                          {% endfor %}
-                                        </tbody>
-                                      </table>
-                                    </div>
-                                    {% endif %}
-                                    {% if brand_research[brand.id].sources %}
-                                    <h5 class="h5 mb-2" data-i18n="officialSupplementTitle">ลิงก์เพิ่มเติม</h5>
-                                    <div class="list-group list-group-flush mb-2">
-                                      {% for source in brand_research[brand.id].sources %}
-                                      <a class="list-group-item list-group-item-action px-0 d-flex align-items-center justify-content-between" href="{{ source.url }}" target="_blank" rel="noopener noreferrer">
-                                        <span data-i18n="{{ source.label_key }}">{{ source.label_th }}</span>
+                                      <a class="btn btn-sm btn-primary" href="{{ source.url }}" target="_blank" rel="noopener noreferrer">
+                                        <span data-i18n="viewSourceChart">ดูตารางต้นทาง</span>
                                         <i class="ti ti-external-link"></i>
                                       </a>
-                                      {% endfor %}
                                     </div>
-                                    {% elif not catalog_links %}
-                                    <p class="text-secondary small" data-i18n="researchNoOfficialLinks">ยังไม่มีลิงก์ทางการที่บันทึกสำหรับแบรนด์นี้</p>
-                                    {% endif %}
-                                    {% if chart_sources[brand.id] %}
-                                    <p class="text-secondary small mb-0" data-i18n="researchDataImported">
-                                      ตารางที่ยืนยันแล้วด้านซ้ายถูกใช้แนะนำไซต์ หมวดที่ยังไม่มีตารางทางการจะไม่ถูกแนะนำ
-                                    </p>
-                                    {% else %}
-                                    <p class="text-secondary small mb-0" data-i18n="researchDataNotImported">
-                                      ผลค้นคว้ายังไม่ถูกนำเข้าเป็นข้อมูลสำหรับการแนะนำไซต์ ตารางที่มีในระบบยังเป็นข้อมูลตัวอย่าง
-                                    </p>
-                                    {% endif %}
                                   </div>
+                                  {% endfor %}
                                 </div>
+                                {% if brand.id in sample_brand_ids %}
+                                <p class="text-secondary small mb-0" data-i18n="partialSampleNote">หมวดอื่นยังเป็นข้อมูลตัวอย่าง และไม่ได้อ้างอิงจากลิงก์ด้านบน</p>
+                                {% endif %}
+                                {% else %}
+                                <div class="empty py-4">
+                                  <p class="empty-title" data-i18n="sourcesImportedEmpty">ยังไม่มีตารางที่นำเข้า — ใช้แท็บลิงก์ทางการเพื่อตรวจเอง</p>
+                                </div>
+                                {% endif %}
+                              </div>
+
+                              <div class="tab-pane fade {% if not chart_sources[brand.id] %}show active{% endif %}" id="brand-links-{{ brand.id }}" role="tabpanel">
+                                {% if grouped_links %}
+                                <div class="sources-slot-list">
+                                  {% for group in grouped_links %}
+                                  <div class="sources-slot-row card card-sm mb-2">
+                                    <div class="card-body py-3">
+                                      <div class="mb-2">
+                                        <span class="fw-semibold">
+                                          <span data-i18n="{{ group.category }}">{{ group.category }}</span>
+                                          · <span data-i18n="{{ group.gender }}">{{ group.gender }}</span>
+                                        </span>
+                                        {% if group.verified_in_app %}
+                                        <span class="badge bg-green-lt ms-1"><span data-i18n="catalogStatusImported">ใช้แนะนำไซต์</span></span>
+                                        {% else %}
+                                        <span class="badge bg-secondary-lt ms-1"><span data-i18n="catalogStatusLinkOnly">ลิงก์อ้างอิง</span></span>
+                                        {% endif %}
+                                      </div>
+                                      <div class="d-flex flex-wrap gap-2">
+                                        {% for link in group.links %}
+                                        <a class="btn btn-sm btn-outline-secondary" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+                                          {{ link.region }}
+                                          <i class="ti ti-external-link ms-1"></i>
+                                        </a>
+                                        {% endfor %}
+                                      </div>
+                                    </div>
+                                  </div>
+                                  {% endfor %}
+                                </div>
+                                {% endif %}
+
+                                {% if brand_research[brand.id].sources %}
+                                <h4 class="h5 mt-3 mb-2" data-i18n="officialSupplementTitle">ลิงก์เพิ่มเติม</h4>
+                                <div class="list-group list-group-flush">
+                                  {% for source in brand_research[brand.id].sources %}
+                                  <a class="list-group-item list-group-item-action px-0 d-flex align-items-center justify-content-between" href="{{ source.url }}" target="_blank" rel="noopener noreferrer">
+                                    <span data-i18n="{{ source.label_key }}">{{ source.label_th }}</span>
+                                    <i class="ti ti-external-link"></i>
+                                  </a>
+                                  {% endfor %}
+                                </div>
+                                {% elif not grouped_links %}
+                                <p class="text-secondary mb-0" data-i18n="researchNoOfficialLinks">ยังไม่มีลิงก์ทางการที่บันทึก</p>
+                                {% endif %}
                               </div>
                             </div>
                           </div>
@@ -493,12 +434,8 @@
                       </div>
                       {% endfor %}
                     </div>
-                    <div class="alert alert-secondary mt-3 mb-0">
-                      <div class="d-flex">
-                        <i class="ti ti-info-circle me-2"></i>
-                        <div data-i18n="sourceLinkDisclaimer">ลิงก์ตารางที่ใช้แนะนำไซต์จะแสดงเมื่อยืนยันแล้ว ส่วนลิงก์ในผลค้นคว้าเป็นแหล่งที่ตรวจดู</div>
-                      </div>
-                    </div>
+
+                    <p class="text-secondary small mt-3 mb-0" data-i18n="sourceLinkDisclaimer">ตารางที่ยืนยันแล้วเท่านั้นที่ใช้แนะนำไซต์ — ลิงก์อื่นเป็นข้อมูลอ้างอิงจากเว็บแบรนด์</p>
                   </div>
                 </div>
               </div>

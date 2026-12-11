@@ -38,10 +38,28 @@ def test_home_template_tolerates_missing_catalog_context():
             }
         },
         brand_coverage=[],
+        coverage_by_brand={
+            1: {
+                "brand": Brand(),
+                "slots": [],
+                "verified_count": 0,
+                "research": {
+                    "status": "partial",
+                    "status_key": "researchPartialStatus",
+                    "detail_key": "researchNikeDetail",
+                    "sources": [],
+                },
+                "has_sample": False,
+            }
+        },
         coverage_slots=[],
+        coverage_slot_total=7,
         research_counts={"partial": 1, "checked": 0, "pending": 0},
         sample_brand_ids=set(),
         verified_chart_total=0,
+        official_link_total=0,
+        brands_with_import=0,
+        brand_catalog_grouped={1: []},
     )
 
     assert "แหล่งอ้างอิงข้อมูล" in html
@@ -62,28 +80,22 @@ def test_home_page_shows_research_progress_separately_from_app_charts():
     response = client.get("/")
 
     assert response.status_code == 200
-    assert 'data-i18n="researchOverviewTitle"' in response.text
-    assert "<strong>7</strong>" in response.text
-    assert "<strong>3</strong>" in response.text
-    assert "<strong>0</strong>" in response.text
-    assert "ตารางที่ยืนยันจากเว็บทางการถูกใช้แนะนำไซต์แล้ว" in response.text
-    assert 'data-i18n="appDataStatusLabel"' in response.text
-    assert "ข้อมูลตัวอย่าง · ไม่ใช้แนะนำไซต์" in response.text
+    assert 'id="data-sources"' in response.text
+    assert 'data-i18n="sourcesLead"' in response.text
+    assert "sources-panel" in response.text
+    assert 'data-i18n="sourcesTabImported"' in response.text
+    assert "sources-slot-list" in response.text
+    assert "7/10" in response.text
+    assert 'data-i18n="partialSampleNote"' in response.text
     assert "https://www.nike.com/size-fit/womens-tops-alpha" in response.text
-    assert "https://www.newbalance.com/size-guide.html" in response.text
-    assert "https://www.asics.com/us/en-us/aligned-size-charts/" in response.text
+    assert "https://www.nike.com/size-fit/mens-tops-alpha" in response.text
     assert "https://www.levi.com/US/en_US/info/sizeguide" in response.text
     assert "https://www.zara.com/th/en/help-center/SizeGuide" in response.text
     assert 'id="brand-source-filter"' in response.text
-    assert "coverage-matrix" in response.text
-    assert 'data-i18n="officialCatalogTitle"' in response.text
-    assert "official-catalog-table" in response.text
-    assert "https://www.nike.com/size-fit/mens-tops-alpha" in response.text
+    assert 'data-source-filter="imported"' in response.text
     assert 'data-i18n="officialLinksTotal"' in response.text
     assert 'data-i18n="researchZaraDetail"' in response.text
-    assert 'data-i18n="researchLevisDetail"' in response.text
-    assert response.text.count('data-brand-source="') == 10
-    assert response.text.count('data-i18n="officialPagesTitle"') == 10
+    assert response.text.count("sources-brand-item") == 10
 
 
 def test_brand_logos_are_served_from_local_assets():

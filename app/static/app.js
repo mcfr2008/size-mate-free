@@ -47,7 +47,19 @@ const translations = {
     beforeBuying: "ก่อนเลือกซื้อ",
     sizeNote: "ไซต์อาจต่างกันตามแบรนด์และประเทศ ควรตรวจตารางไซต์ของสินค้าก่อนสั่งซื้อ",
     sourcesByBrand: "แหล่งอ้างอิงข้อมูล",
-    sourcesIntro: "แหล่งข้อมูลแยกตามแบรนด์ หมวดสินค้า และภูมิภาค",
+    sourcesIntro: "เช็คแบรนด์ · หมวดที่ใช้แนะนำไซต์ · ลิงก์ต้นทาง",
+    sourcesLead: "สรุปว่าแบรนด์ไหนใช้แนะนำไซต์ใน SizeMate ได้แล้ว และลิงก์ทางการไหนให้เปิดตรวจก่อนซื้อ",
+    sourcesKpiBrands: "แบรนด์ที่แนะนำได้",
+    sourcesLegendImported: "= นำเข้าและใช้คำนวณใน SizeMate แล้ว",
+    sourcesLegendLink: "= เปิดตรวจที่เว็บแบรนด์เอง",
+    sourcesFilterAll: "ทั้งหมด",
+    sourcesFilterImported: "แนะนำได้",
+    sourcesFilterLinks: "ลิงก์อย่างเดียว",
+    sourcesSlotsLabel: "หมวดในระบบ",
+    sourcesTabImported: "ใช้แนะนำไซต์",
+    sourcesTabOfficial: "ลิงก์ทางการ",
+    sourcesImportedEmpty: "ยังไม่มีตารางที่นำเข้า — ใช้แท็บลิงก์ทางการเพื่อตรวจเอง",
+    coverageSlotTotal: "หมวดมาตรฐาน",
     sourcesFilterLabel: "ค้นหาแบรนด์",
     sourcesFilterPlaceholder: "พิมพ์ชื่อแบรนด์ เช่น Nike",
     verifiedChartsTotal: "ตารางที่ยืนยันในระบบ",
@@ -124,7 +136,7 @@ const translations = {
     appChartMissing: "ยังไม่มีตารางที่ยืนยัน",
     partialSampleNote: "หมวดอื่นยังเป็นข้อมูลตัวอย่าง และไม่ได้อ้างอิงจากลิงก์ด้านบน",
     viewSourceChart: "ดูตารางต้นทาง",
-    sourceLinkDisclaimer: "ลิงก์ตารางที่ใช้แนะนำไซต์จะแสดงเมื่อยืนยันชาร์ตแล้ว ส่วนลิงก์ในผลค้นคว้าเป็นแหล่งที่ตรวจดู",
+    sourceLinkDisclaimer: "ตารางที่ยืนยันแล้วเท่านั้นที่ใช้แนะนำไซต์ — ลิงก์อื่นเป็นข้อมูลอ้างอิงจากเว็บแบรนด์",
     footerText: "SizeMate · ช่วยให้เลือกไซต์ได้มั่นใจขึ้น",
     brandLogoDisclaimer: "โลโก้และเครื่องหมายการค้าเป็นของเจ้าของแต่ละแบรนด์ ใช้เพื่อระบุตัวตนเท่านั้น ไม่ได้เป็นการรับรอง",
     converterHeading: "แปลงไซต์รองเท้า",
@@ -210,7 +222,19 @@ const translations = {
     beforeBuying: "Before you buy",
     sizeNote: "Sizing varies by brand and country. Check the item's size chart before ordering.",
     sourcesByBrand: "Data sources",
-    sourcesIntro: "Sources are listed by brand, product category, and region.",
+    sourcesIntro: "Check brands, imported slots, and official links",
+    sourcesLead: "See which brands power SizeMate recommendations and which official links to open before you buy.",
+    sourcesKpiBrands: "Brands with imports",
+    sourcesLegendImported: "= imported and used for recommendations",
+    sourcesLegendLink: "= open on the brand site for reference",
+    sourcesFilterAll: "All",
+    sourcesFilterImported: "Recommendable",
+    sourcesFilterLinks: "Links only",
+    sourcesSlotsLabel: "slots in app",
+    sourcesTabImported: "Used for recommendations",
+    sourcesTabOfficial: "Official links",
+    sourcesImportedEmpty: "Nothing imported yet — use the Official links tab to verify yourself.",
+    coverageSlotTotal: "Standard slots",
     sourcesFilterLabel: "Search brands",
     sourcesFilterPlaceholder: "Type a brand name, e.g. Nike",
     verifiedChartsTotal: "Verified charts in SizeMate",
@@ -287,7 +311,7 @@ const translations = {
     appChartMissing: "No verified chart yet",
     partialSampleNote: "Other categories still use sample data and are not based on the links above.",
     viewSourceChart: "View source chart",
-    sourceLinkDisclaimer: "Recommendation chart links appear only after verification; research links show pages that were reviewed.",
+    sourceLinkDisclaimer: "Only verified charts drive recommendations — other links are brand reference pages.",
     footerText: "SizeMate · Find a fit that feels right",
     brandLogoDisclaimer: "Brand logos and trademarks belong to their owners and are shown for identification only; no endorsement is implied.",
     converterHeading: "Convert shoe sizes",
@@ -698,20 +722,35 @@ function escapeHtml(value) {
   })[character]);
 }
 
-const brandSourceFilter = document.querySelector("#brand-source-filter");
-if (brandSourceFilter) {
-  brandSourceFilter.addEventListener("input", () => {
-    const query = brandSourceFilter.value.trim().toLowerCase();
-    document.querySelectorAll("[data-brand-source]").forEach(item => {
-      const visible = !query || item.dataset.brandSource.includes(query);
-      item.classList.toggle("d-none", !visible);
-    });
-    document.querySelectorAll("[data-brand-row]").forEach(row => {
-      const visible = !query || row.dataset.brandRow.includes(query);
-      row.classList.toggle("d-none", !visible);
-    });
+function applyBrandSourceFilters() {
+  const query = (document.querySelector("#brand-source-filter")?.value || "").trim().toLowerCase();
+  const activeChip = document.querySelector("[data-source-filter].active");
+  const statusFilter = activeChip?.dataset.sourceFilter || "all";
+
+  document.querySelectorAll(".sources-brand-item").forEach(item => {
+    const matchesQuery = !query || item.dataset.brandSource.includes(query);
+    const hasImported = item.dataset.hasImported === "true";
+    const matchesStatus =
+      statusFilter === "all"
+      || (statusFilter === "imported" && hasImported)
+      || (statusFilter === "links" && !hasImported);
+    item.classList.toggle("d-none", !(matchesQuery && matchesStatus));
   });
 }
+
+const brandSourceFilter = document.querySelector("#brand-source-filter");
+if (brandSourceFilter) {
+  brandSourceFilter.addEventListener("input", applyBrandSourceFilters);
+}
+
+document.querySelectorAll("[data-source-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("[data-source-filter]").forEach(chip => {
+      chip.classList.toggle("active", chip === button);
+    });
+    applyBrandSourceFilters();
+  });
+});
 
 bindBrandLogoFallbacks();
 updateSelectedBrandLogo();

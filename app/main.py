@@ -232,6 +232,30 @@ COVERAGE_SLOTS = (
     ("shoes", "men", "coverageShoesMen"),
     ("shoes", "women", "coverageShoesWomen"),
 )
+SLOT_ORDER = {slot[:2]: index for index, slot in enumerate(COVERAGE_SLOTS)}
+COVERAGE_SLOT_TOTAL = len(COVERAGE_SLOTS)
+
+
+def _group_catalog_entries(entries: list[dict]) -> list[dict]:
+    grouped: dict[tuple[str, str], dict] = {}
+    for entry in entries:
+        key = (entry["category"], entry["gender"])
+        if key not in grouped:
+            grouped[key] = {
+                "category": entry["category"],
+                "gender": entry["gender"],
+                "verified_in_app": entry["verified_in_app"],
+                "links": [],
+            }
+        else:
+            grouped[key]["verified_in_app"] = (
+                grouped[key]["verified_in_app"] or entry["verified_in_app"]
+            )
+        grouped[key]["links"].append({"region": entry["region"], "url": entry["url"]})
+    return sorted(
+        grouped.values(),
+        key=lambda item: SLOT_ORDER.get((item["category"], item["gender"]), 99),
+    )
 
 
 @app.on_event("startup")
@@ -304,9 +328,13 @@ def home(request: Request, db: Session = Depends(get_db)):
         )
 
     brand_catalog = {}
+    brand_catalog_grouped = {}
     official_link_total = 0
+    brands_with_import = 0
     for brand in brands:
         verified_keys = {(source["category"], source["gender"]) for source in chart_sources[brand.id]}
+        if verified_keys:
+            brands_with_import += 1
         catalog_rows = []
         for entry in catalog_entries(brand.name):
             catalog_rows.append(
@@ -316,7 +344,10 @@ def home(request: Request, db: Session = Depends(get_db)):
                 }
             )
         brand_catalog[brand.id] = catalog_rows
+        brand_catalog_grouped[brand.id] = _group_catalog_entries(catalog_rows)
         official_link_total += len(catalog_rows)
+
+    coverage_by_brand = {row["brand"].id: row for row in brand_coverage}
 
     return templates.TemplateResponse(
         request=request,
@@ -331,6 +362,10 @@ def home(request: Request, db: Session = Depends(get_db)):
             "sample_brand_ids": sample_brand_ids,
             "verified_chart_total": verified_chart_total,
             "brand_catalog": brand_catalog,
+            "brand_catalog_grouped": brand_catalog_grouped,
+            "coverage_by_brand": coverage_by_brand,
+            "coverage_slot_total": COVERAGE_SLOT_TOTAL,
+            "brands_with_import": brands_with_import,
             "official_link_total": official_link_total,
         },
     )
