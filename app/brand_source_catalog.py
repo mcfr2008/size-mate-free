@@ -1,0 +1,146 @@
+"""Official brand size-chart URLs by category slot.
+
+Links are brand-owned pages used for reference on the home page. Rows here do
+not imply verified import into SizeMate unless the DB marks the slot verified.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+CatalogRow = dict[str, Any]
+
+_SLOTS = (
+    ("tops", "men"),
+    ("tops", "women"),
+    ("pants", "men"),
+    ("pants", "women"),
+    ("dress", "women"),
+    ("shoes", "men"),
+    ("shoes", "women"),
+)
+
+
+def _rows(entries: tuple[tuple[str, str, str, str], ...]) -> list[CatalogRow]:
+    return [
+        {"category": category, "gender": gender, "region": region, "url": url}
+        for category, gender, region, url in entries
+    ]
+
+
+def _hub(url: str, region: str = "INT") -> list[CatalogRow]:
+    return [
+        {"category": category, "gender": gender, "region": region, "url": url}
+        for category, gender in _SLOTS
+    ]
+
+
+BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
+    "Nike": _rows(
+        (
+            ("tops", "women", "US", "https://www.nike.com/size-fit/womens-tops-alpha"),
+            ("tops", "women", "UK", "https://www.nike.com/gb/size-fit/womens-tops-alpha"),
+            ("tops", "men", "US", "https://www.nike.com/size-fit/mens-tops-alpha"),
+            ("pants", "men", "US", "https://www.nike.com/size-fit/mens-bottoms-alpha"),
+            ("pants", "women", "US", "https://www.nike.com/size-fit/womens-bottoms-alpha"),
+            ("dress", "women", "US", "https://www.nike.com/size-fit/womens-dresses"),
+            ("shoes", "men", "US", "https://www.nike.com/size-fit/mens-footwear"),
+            ("shoes", "women", "US", "https://www.nike.com/size-fit/womens-footwear"),
+        )
+    ),
+    "Adidas": _rows(
+        (
+            ("tops", "men", "US", "https://www.adidas.com/us/help/size_charts/men-shirts_tops"),
+            ("tops", "women", "US", "https://www.adidas.com/us/help/size_charts/women-shirts_tops"),
+            ("pants", "men", "US", "https://www.adidas.com/us/help/size_charts/men-pants_shorts"),
+            ("pants", "women", "US", "https://www.adidas.com/us/help/size_charts/women-pants_shorts"),
+            ("dress", "women", "US", "https://www.adidas.com/us/help/size_charts/women-dresses_skirts"),
+            ("shoes", "men", "US", "https://www.adidas.com/us/help/size_charts/men-shoes"),
+            ("shoes", "women", "US", "https://www.adidas.com/us/help/size_charts/women-shoes"),
+        )
+    ),
+    "H&M": _rows(
+        (
+            ("tops", "women", "ID", "https://id.hm.com/en/pages/size-guide-women"),
+            ("pants", "women", "ID", "https://id.hm.com/en/pages/size-guide-women"),
+            ("dress", "women", "ID", "https://id.hm.com/en/pages/size-guide-women"),
+            ("tops", "men", "AE", "https://ae.hm.com/en/fragments/pdp/size-guide/size-guide-men"),
+            ("pants", "men", "AE", "https://ae.hm.com/en/fragments/pdp/size-guide/size-guide-men"),
+            ("shoes", "men", "AE", "https://ae.hm.com/en/fragments/pdp/size-guide/size-guide-men"),
+            ("tops", "women", "US", "https://www2.hm.com/en_us/customer-service/sizeguide.html"),
+            ("tops", "men", "US", "https://www2.hm.com/en_us/customer-service/sizeguide.html"),
+        )
+    ),
+    "Puma": _rows(
+        (
+            ("tops", "men", "AU", "https://au.puma.com/au/en/help/size-guide"),
+            ("pants", "men", "AU", "https://au.puma.com/au/en/help/size-guide"),
+            ("tops", "women", "AU", "https://au.puma.com/au/en/help/size-guide"),
+            ("pants", "women", "AU", "https://au.puma.com/au/en/help/size-guide"),
+            ("shoes", "men", "US", "https://us.puma.com/us/en/help/size-guide"),
+            ("shoes", "women", "US", "https://us.puma.com/us/en/help/size-guide"),
+            ("shoes", "men", "EU", "https://eu.puma.com/en/size-charts.html"),
+        )
+    ),
+    "New Balance": _rows(
+        (
+            ("tops", "men", "US", "https://www.newbalance.com/sizechart-apparel.html"),
+            ("tops", "women", "US", "https://www.newbalance.com/sizechart-apparel.html"),
+            ("pants", "men", "US", "https://www.newbalance.com/sizechart-apparel.html"),
+            ("pants", "women", "US", "https://www.newbalance.com/sizechart-apparel.html"),
+            ("shoes", "men", "US", "https://www.newbalance.com/size-guide.html"),
+            ("shoes", "women", "US", "https://www.newbalance.com/size-guide.html"),
+            ("dress", "women", "US", "https://www.newbalance.com/sizechart-apparel.html"),
+        )
+    ),
+    "ASICS": _rows(
+        (
+            ("tops", "men", "UK", "https://www.asics.com/gb/en-gb/customer-service/size-fit-guide/"),
+            ("tops", "women", "UK", "https://www.asics.com/gb/en-gb/customer-service/size-fit-guide/"),
+            ("pants", "men", "US", "https://www.asics.com/us/en-us/aligned-size-charts/"),
+            ("pants", "women", "US", "https://www.asics.com/us/en-us/aligned-size-charts/"),
+            ("shoes", "men", "US", "https://www.asics.com/us/en-us/aligned-size-charts/"),
+            ("shoes", "women", "US", "https://www.asics.com/us/en-us/aligned-size-charts/"),
+            ("dress", "women", "UK", "https://www.asics.com/gb/en-gb/customer-service/size-fit-guide/"),
+        )
+    ),
+    "Levi's": _rows(
+        (
+            ("tops", "men", "US", "https://www.levi.com/US/en_US/info/sizeguide"),
+            ("tops", "women", "US", "https://www.levi.com/US/en_US/info/sizeguide"),
+            ("pants", "men", "US", "https://www.levi.com/US/en_US/info/sizeguide"),
+            ("pants", "women", "US", "https://www.levi.com/US/en_US/info/sizeguide"),
+            ("shoes", "men", "US", "https://www.levi.com/US/en_US/info/sizeguide"),
+            ("shoes", "women", "US", "https://www.levi.com/US/en_US/info/sizeguide"),
+            ("dress", "women", "US", "https://www.levi.com/US/en_US/info/sizeguide"),
+        )
+    ),
+    "Uniqlo": _rows(
+        (
+            ("tops", "men", "TH", "https://www.uniqlo.com/th/en/size/sizechart.html?path=men"),
+            ("tops", "women", "TH", "https://www.uniqlo.com/th/en/size/sizechart.html?path=women"),
+            ("pants", "men", "TH", "https://www.uniqlo.com/th/en/size/sizechart.html?path=men"),
+            ("pants", "women", "TH", "https://www.uniqlo.com/th/en/size/sizechart.html?path=women"),
+            ("dress", "women", "TH", "https://www.uniqlo.com/th/en/size/sizechart.html?path=women"),
+            ("shoes", "men", "TH", "https://faq-th.uniqlo.com/articles/en_US/Knowledge/How-to-check-compare-the-size-chart"),
+            ("shoes", "women", "TH", "https://faq-th.uniqlo.com/articles/en_US/Knowledge/How-to-check-compare-the-size-chart"),
+        )
+    ),
+    "Zara": _hub("https://www.zara.com/th/en/help-center/SizeGuide", "TH")
+    + _hub("https://www.zara.com/us/en/help-center/SizeGuide", "US"),
+    "COS": _hub("https://www.cos.com/en_gbp/customer-service/size-guide.html", "UK")
+    + _rows(
+        (
+            ("tops", "men", "US", "https://www.cos.com/en_usd/customer-service/size-guide.html"),
+            ("tops", "women", "US", "https://www.cos.com/en_usd/customer-service/size-guide.html"),
+        )
+    ),
+}
+
+
+def catalog_entries(brand_name: str) -> list[CatalogRow]:
+    return list(BRAND_SOURCE_CATALOG.get(brand_name, []))
+
+
+def catalog_link_count(brand_name: str) -> int:
+    return len(catalog_entries(brand_name))
