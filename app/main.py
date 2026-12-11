@@ -60,6 +60,11 @@ BRAND_RESEARCH = {
                 "url": "https://www.adidas.com/us/help/size_charts/women-shoes",
             },
             {
+                "label_key": "researchAdidasWomenDressSource",
+                "label_th": "เดรสและกระโปรงผู้หญิง — US",
+                "url": "https://www.adidas.com/us/help/size_charts/women-dresses_skirts",
+            },
+            {
                 "label_key": "researchAdidasHubSource",
                 "label_th": "ศูนย์รวมตารางไซต์ — US",
                 "url": "https://www.adidas.com/us/help/size_charts",
@@ -73,13 +78,18 @@ BRAND_RESEARCH = {
         "sources": [
             {
                 "label_key": "researchHmWomenSource",
-                "label_th": "ตารางผู้หญิง — H&M",
+                "label_th": "ตารางผู้หญิง — H&M อินโดนีเซีย",
                 "url": "https://id.hm.com/en/pages/size-guide-women",
             },
             {
                 "label_key": "researchHmMenSource",
-                "label_th": "ตารางผู้ชาย — H&M",
+                "label_th": "ตารางผู้ชาย — H&M UAE",
                 "url": "https://ae.hm.com/en/fragments/pdp/size-guide/size-guide-men",
+            },
+            {
+                "label_key": "researchHmUsSource",
+                "label_th": "ศูนย์ตารางไซต์ — US",
+                "url": "https://www2.hm.com/en_us/customer-service/sizeguide.html",
             },
         ],
     },
@@ -89,9 +99,19 @@ BRAND_RESEARCH = {
         "detail_key": "researchPumaDetail",
         "sources": [
             {
-                "label_key": "researchPumaSource",
-                "label_th": "ตารางสัดส่วนเสื้อผ้า — PUMA Australia",
+                "label_key": "researchPumaAuSource",
+                "label_th": "ตารางสัดส่วนเสื้อผ้า — ออสเตรเลีย",
                 "url": "https://au.puma.com/au/en/help/size-guide",
+            },
+            {
+                "label_key": "researchPumaUsShoesSource",
+                "label_th": "ตารางรองเท้า — US",
+                "url": "https://us.puma.com/us/en/help/size-guide",
+            },
+            {
+                "label_key": "researchPumaEuShoesSource",
+                "label_th": "ตารางรองเท้า — EU",
+                "url": "https://eu.puma.com/en/size-charts.html",
             },
         ],
     },
@@ -104,6 +124,41 @@ BRAND_RESEARCH = {
                 "label_key": "researchNikeHubSource",
                 "label_th": "ศูนย์รวมตารางไซต์ Nike",
                 "url": "https://www.nike.com/size-fit",
+            },
+            {
+                "label_key": "researchNikeWomenTopsSource",
+                "label_th": "เสื้อผู้หญิง — US",
+                "url": "https://www.nike.com/size-fit/womens-tops-alpha",
+            },
+            {
+                "label_key": "researchNikeMenTopsSource",
+                "label_th": "เสื้อผู้ชาย — US",
+                "url": "https://www.nike.com/size-fit/mens-tops-alpha",
+            },
+            {
+                "label_key": "researchNikeMenPantsSource",
+                "label_th": "กางเกงผู้ชาย — US",
+                "url": "https://www.nike.com/size-fit/mens-bottoms-alpha",
+            },
+            {
+                "label_key": "researchNikeWomenPantsSource",
+                "label_th": "กางเกงผู้หญิง — US",
+                "url": "https://www.nike.com/size-fit/womens-bottoms-alpha",
+            },
+            {
+                "label_key": "researchNikeWomenDressSource",
+                "label_th": "เดรสผู้หญิง — US",
+                "url": "https://www.nike.com/size-fit/womens-dresses",
+            },
+            {
+                "label_key": "researchNikeMenShoesSource",
+                "label_th": "รองเท้าผู้ชาย — US",
+                "url": "https://www.nike.com/size-fit/mens-footwear",
+            },
+            {
+                "label_key": "researchNikeWomenShoesSource",
+                "label_th": "รองเท้าผู้หญิง — US",
+                "url": "https://www.nike.com/size-fit/womens-footwear",
             },
         ],
     },
@@ -160,6 +215,16 @@ BRAND_RESEARCH = {
                 "label_key": "researchUniqloMeasurementSource",
                 "label_th": "ไกด์ความยาวตามส่วนสูง — ไทย",
                 "url": "https://www.uniqlo.com/th/en/special-feature/measurement",
+            },
+            {
+                "label_key": "researchUniqloThMenChartSource",
+                "label_th": "ตารางไซต์ผู้ชาย — ไทย",
+                "url": "https://www.uniqlo.com/th/en/size/sizechart.html?path=men",
+            },
+            {
+                "label_key": "researchUniqloThWomenChartSource",
+                "label_th": "ตารางไซต์ผู้หญิง — ไทย",
+                "url": "https://www.uniqlo.com/th/en/size/sizechart.html?path=women",
             },
         ],
     },

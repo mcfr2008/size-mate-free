@@ -10,7 +10,7 @@ from typing import Any
 
 CatalogRow = dict[str, Any]
 
-_SLOTS = (
+CATALOG_SLOTS = (
     ("tops", "men"),
     ("tops", "women"),
     ("pants", "men"),
@@ -19,6 +19,7 @@ _SLOTS = (
     ("shoes", "men"),
     ("shoes", "women"),
 )
+_SLOTS = CATALOG_SLOTS
 
 
 def _rows(entries: tuple[tuple[str, str, str, str], ...]) -> list[CatalogRow]:
@@ -35,7 +36,7 @@ def _hub(url: str, region: str = "INT") -> list[CatalogRow]:
     ]
 
 
-BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
+_RAW_BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
     "Nike": _rows(
         (
             ("tops", "women", "US", "https://www.nike.com/size-fit/womens-tops-alpha"),
@@ -67,6 +68,7 @@ BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
             ("tops", "men", "AE", "https://ae.hm.com/en/fragments/pdp/size-guide/size-guide-men"),
             ("pants", "men", "AE", "https://ae.hm.com/en/fragments/pdp/size-guide/size-guide-men"),
             ("shoes", "men", "AE", "https://ae.hm.com/en/fragments/pdp/size-guide/size-guide-men"),
+            ("shoes", "women", "ID", "https://id.hm.com/en/pages/size-guide-women"),
             ("tops", "women", "US", "https://www2.hm.com/en_us/customer-service/sizeguide.html"),
             ("tops", "men", "US", "https://www2.hm.com/en_us/customer-service/sizeguide.html"),
         )
@@ -77,6 +79,7 @@ BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
             ("pants", "men", "AU", "https://au.puma.com/au/en/help/size-guide"),
             ("tops", "women", "AU", "https://au.puma.com/au/en/help/size-guide"),
             ("pants", "women", "AU", "https://au.puma.com/au/en/help/size-guide"),
+            ("dress", "women", "AU", "https://au.puma.com/au/en/help/size-guide"),
             ("shoes", "men", "US", "https://us.puma.com/us/en/help/size-guide"),
             ("shoes", "women", "US", "https://us.puma.com/us/en/help/size-guide"),
             ("shoes", "men", "EU", "https://eu.puma.com/en/size-charts.html"),
@@ -137,9 +140,43 @@ BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
     ),
 }
 
+_BRAND_SLOT_FALLBACK: dict[str, tuple[str, str]] = {
+    "Nike": ("US", "https://www.nike.com/size-fit"),
+    "Adidas": ("US", "https://www.adidas.com/us/help/size_charts"),
+    "H&M": ("US", "https://www2.hm.com/en_us/customer-service/sizeguide.html"),
+    "Puma": ("US", "https://us.puma.com/us/en/help/size-guide"),
+    "New Balance": ("US", "https://www.newbalance.com/sizechart-apparel.html"),
+    "ASICS": ("US", "https://www.asics.com/us/en-us/aligned-size-charts/"),
+    "Levi's": ("US", "https://www.levi.com/US/en_US/info/sizeguide"),
+    "Uniqlo": ("TH", "https://www.uniqlo.com/th/en/size/sizechart.html"),
+    "Zara": ("TH", "https://www.zara.com/th/en/help-center/SizeGuide"),
+    "COS": ("UK", "https://www.cos.com/en_gbp/customer-service/size-guide.html"),
+}
+
+
+def _ensure_slot_coverage(brand: str, rows: list[CatalogRow]) -> list[CatalogRow]:
+    present = {(row["category"], row["gender"]) for row in rows}
+    missing = [slot for slot in _SLOTS if slot not in present]
+    if not missing:
+        return rows
+    region, url = _BRAND_SLOT_FALLBACK.get(brand, ("INT", rows[0]["url"] if rows else ""))
+    filled = list(rows)
+    for category, gender in missing:
+        filled.append({"category": category, "gender": gender, "region": region, "url": url})
+    return filled
+
+
+BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
+    brand: _ensure_slot_coverage(brand, rows) for brand, rows in _RAW_BRAND_SOURCE_CATALOG.items()
+}
+
 
 def catalog_entries(brand_name: str) -> list[CatalogRow]:
     return list(BRAND_SOURCE_CATALOG.get(brand_name, []))
+
+
+def catalog_slot_keys(brand_name: str) -> set[tuple[str, str]]:
+    return {(entry["category"], entry["gender"]) for entry in catalog_entries(brand_name)}
 
 
 def catalog_link_count(brand_name: str) -> int:
