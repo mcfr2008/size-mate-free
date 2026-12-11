@@ -102,11 +102,29 @@ body {
   border-radius: var(--tblr-border-radius);
 }
 
-.sources-chevron i {
-  transition: transform 0.2s ease;
+.sources-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--tblr-border-color);
+  border-radius: var(--tblr-border-radius);
+  color: var(--tblr-secondary);
+  background: var(--tblr-bg-surface-secondary);
+  transition: transform 0.2s ease, background-color 0.15s ease;
 }
 
-.sources-panel-toggle[aria-expanded="true"] .sources-chevron i {
+.sources-chevron .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.sources-panel-toggle:hover .sources-chevron {
+  background: var(--tblr-bg-surface-tertiary);
+}
+
+.sources-panel-toggle[aria-expanded="true"] .sources-chevron {
   transform: rotate(180deg);
 }
 
