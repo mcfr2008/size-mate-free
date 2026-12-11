@@ -88,6 +88,52 @@ body {
   }
 }
 
+.sources-card {
+  border: 1px dashed var(--tblr-border-color);
+  background: var(--tblr-bg-surface-secondary);
+  overflow: hidden;
+}
+
+.sources-panel-toggle.accordion-button {
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  font-weight: inherit;
+  color: inherit;
+  background-color: transparent;
+}
+
+.sources-panel-toggle.accordion-button:not(.collapsed) {
+  background-color: var(--tblr-bg-surface);
+  border-bottom: 1px solid var(--tblr-border-color);
+  border-radius: calc(var(--tblr-border-radius) - 1px) calc(var(--tblr-border-radius) - 1px) 0 0;
+}
+
+.sources-card:not(:has(#data-sources-panel.show)) .sources-panel-toggle.accordion-button {
+  border-radius: calc(var(--tblr-border-radius) - 1px);
+}
+
+.sources-panel-toggle.accordion-button::after {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-left: 0.25rem;
+  background-size: 0.75rem;
+  flex-shrink: 0;
+  opacity: 0.65;
+}
+
+.sources-panel-toggle.accordion-button:focus {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.sources-panel-toggle.accordion-button:focus-visible {
+  box-shadow: 0 0 0 0.2rem rgba(var(--tblr-primary-rgb), 0.25);
+}
+
+#data-sources-panel.show .sources-panel {
+  background: var(--tblr-bg-surface);
+}
+
 .sources-panel .sources-kpi .h2 {
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;

@@ -238,14 +238,28 @@
               </div>
 
               <div class="col-12">
-                <div class="card">
-                  <div class="card-header">
-                    <div>
-                      <h3 class="card-title" data-i18n="sourcesByBrand">แหล่งอ้างอิงข้อมูล</h3>
-                      <p class="card-subtitle text-secondary" data-i18n="sourcesIntro">เช็คแบรนด์ · หมวดที่ใช้แนะนำไซต์ · ลิงก์ต้นทาง</p>
-                    </div>
-                  </div>
-                  <div class="card-body sources-panel" id="data-sources">
+                <div class="card sources-card">
+                    <button
+                      type="button"
+                      class="sources-panel-toggle accordion-button collapsed w-100 shadow-none border-0"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#data-sources-panel"
+                      aria-expanded="false"
+                      aria-controls="data-sources-panel"
+                      id="data-sources-toggle"
+                      data-i18n-aria="sourcesToggleLabel"
+                    >
+                      <span class="avatar avatar-sm bg-azure-lt text-azure flex-shrink-0" aria-hidden="true">
+                        <i class="ti ti-world-download"></i>
+                      </span>
+                      <span class="flex-grow-1 min-width-0 text-start">
+                        <span class="d-block fw-semibold text-body" data-i18n="sourcesByBrand">แหล่งอ้างอิงข้อมูล</span>
+                        <span class="d-block small text-secondary fw-normal text-truncate" data-i18n="sourcesIntroCollapsed">ลิงก์ทางการและหมวดที่นำเข้าในระบบ</span>
+                      </span>
+                      <span class="badge bg-secondary-lt text-secondary fw-normal flex-shrink-0">{{ brands_with_import | default(0) }}/{{ brands|length }}</span>
+                    </button>
+                  <div class="collapse" id="data-sources-panel">
+                  <div class="card-body sources-panel pt-3" id="data-sources">
                     <p class="text-secondary mb-3" data-i18n="sourcesLead">สรุปว่าแบรนด์ไหนใช้แนะนำไซต์ใน SizeMate ได้แล้ว และลิงก์ทางการไหนให้เปิดตรวจก่อนซื้อ</p>
 
                     <div class="row g-2 mb-4 sources-kpi">
@@ -437,6 +451,7 @@
                     </div>
 
                     <p class="text-secondary small mt-3 mb-0" data-i18n="sourceLinkDisclaimer">ตารางที่ยืนยันแล้วเท่านั้นที่ใช้แนะนำไซต์ — ลิงก์อื่นเป็นข้อมูลอ้างอิงจากเว็บแบรนด์</p>
+                  </div>
                   </div>
                 </div>
               </div>

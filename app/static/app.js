@@ -48,6 +48,9 @@ const translations = {
     sizeNote: "ไซต์อาจต่างกันตามแบรนด์และประเทศ ควรตรวจตารางไซต์ของสินค้าก่อนสั่งซื้อ",
     sourcesByBrand: "แหล่งอ้างอิงข้อมูล",
     sourcesIntro: "เช็คแบรนด์ · หมวดที่ใช้แนะนำไซต์ · ลิงก์ต้นทาง",
+    sourcesIntroCollapsed: "ลิงก์ทางการและหมวดที่นำเข้าในระบบ",
+    sourcesToggleLabel: "เปิดหรือปิดแหล่งอ้างอิงข้อมูล",
+    sourcesKpiBrandsShort: "แบรนด์",
     sourcesLead: "สรุปว่าแบรนด์ไหนใช้แนะนำไซต์ใน SizeMate ได้แล้ว และลิงก์ทางการไหนให้เปิดตรวจก่อนซื้อ",
     sourcesKpiBrands: "แบรนด์ที่แนะนำได้",
     sourcesLegendImported: "= นำเข้าและใช้คำนวณใน SizeMate แล้ว",
@@ -223,6 +226,9 @@ const translations = {
     sizeNote: "Sizing varies by brand and country. Check the item's size chart before ordering.",
     sourcesByBrand: "Data sources",
     sourcesIntro: "Check brands, imported slots, and official links",
+    sourcesIntroCollapsed: "Official links and imported categories",
+    sourcesToggleLabel: "Expand or collapse data sources",
+    sourcesKpiBrandsShort: "brands",
     sourcesLead: "See which brands power SizeMate recommendations and which official links to open before you buy.",
     sourcesKpiBrands: "Brands with imports",
     sourcesLegendImported: "= imported and used for recommendations",
@@ -752,6 +758,35 @@ document.querySelectorAll("[data-source-filter]").forEach(button => {
   });
 });
 
+function initSourcesPanelCollapse() {
+  const panel = document.getElementById("data-sources-panel");
+  const toggle = document.getElementById("data-sources-toggle");
+  if (!panel || !toggle) return;
+
+  const storageKey = "sizemate.sourcesOpen";
+
+  const syncToggle = () => {
+    const open = panel.classList.contains("show");
+    toggle.classList.toggle("collapsed", !open);
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+
+  if (localStorage.getItem(storageKey) === "1" && window.bootstrap?.Collapse) {
+    bootstrap.Collapse.getOrCreateInstance(panel, {toggle: false}).show();
+  }
+  syncToggle();
+
+  panel.addEventListener("shown.bs.collapse", () => {
+    localStorage.setItem(storageKey, "1");
+    syncToggle();
+  });
+  panel.addEventListener("hidden.bs.collapse", () => {
+    localStorage.setItem(storageKey, "0");
+    syncToggle();
+  });
+}
+
 bindBrandLogoFallbacks();
 updateSelectedBrandLogo();
+initSourcesPanelCollapse();
 applyLanguage();

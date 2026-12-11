@@ -81,6 +81,8 @@ def test_home_page_shows_research_progress_separately_from_app_charts():
 
     assert response.status_code == 200
     assert 'id="data-sources"' in response.text
+    assert 'id="data-sources-panel"' in response.text
+    assert 'id="data-sources-toggle"' in response.text
     assert 'data-i18n="sourcesLead"' in response.text
     assert "sources-panel" in response.text
     assert 'data-i18n="sourcesTabImported"' in response.text
