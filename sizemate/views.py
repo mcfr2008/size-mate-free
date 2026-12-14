@@ -8,6 +8,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 from app.measurement_guides import resolve_how_to_measure_url, resolve_measurement_guide
 from app.services.converter import convert_shoe_size
+from app.services.known_fit import body_from_worn_size
 from app.services.recommender import Range, recommend_size
 from app.services.units import to_cm
 from sizemate.charts import pick_verified_chart
@@ -110,6 +111,23 @@ def _json_error(message: str, status: int) -> JsonResponse:
     return JsonResponse({"detail": message}, status=status)
 
 
+@require_GET
+def brand_sizes(request, brand_id: int):
+    try:
+        Brand.objects.get(pk=brand_id)
+    except Brand.DoesNotExist:
+        return _json_error("Brand not found", 404)
+    category = request.GET.get("category", "tops")
+    gender = request.GET.get("gender", "unisex")
+    picked = pick_verified_chart(brand_id=brand_id, category=category, gender=gender)
+    if picked is None:
+        return JsonResponse({"chart_available": False, "sizes": []})
+    labels = list(
+        SizeChartRow.objects.filter(chart_id=picked.pk).order_by("sort_order").values_list("size_label", flat=True)
+    )
+    return JsonResponse({"chart_available": True, "sizes": labels})
+
+
 @csrf_exempt
 @require_POST
 def recommend(request):
@@ -125,6 +143,7 @@ def recommend(request):
     fit_preference = payload.get("fit_preference", "regular")
     measurement_input = payload.get("measurement_input", "body")
     measurements = dict(payload.get("measurements") or {})
+    known_fit = payload.get("known_fit") or None
     if measurement_input not in {"body", "garment_flat"}:
         return _json_error("Invalid measurement_input", 422)
 
@@ -133,7 +152,23 @@ def recommend(request):
     except (Brand.DoesNotExist, TypeError):
         return _json_error("Brand not found", 404)
 
-    if category == "shoes" and "foot_length" in measurements:
+    known_fit_meta = None
+    if known_fit:
+        try:
+            worn_brand = Brand.objects.get(pk=known_fit.get("brand_id"))
+        except (Brand.DoesNotExist, TypeError, AttributeError):
+            return _json_error("Brand not found", 404)
+        size_label = str(known_fit.get("size_label") or "")
+        worn_picked = pick_verified_chart(brand_id=worn_brand.id, category=category, gender=gender)
+        if worn_picked is None:
+            return _json_error("Known chart not found", 404)
+        worn_chart = SizeChart.objects.filter(pk=worn_picked.pk).prefetch_related("rows__measurements").first()
+        measurements = body_from_worn_size(worn_chart, size_label)
+        if measurements is None:
+            return _json_error("Known size not found", 404)
+        measurement_input = "body"
+        known_fit_meta = {"brand": worn_brand.name, "size": size_label}
+    elif category == "shoes" and "foot_length" in measurements:
         measurements["foot_length"] = to_cm(measurements["foot_length"], unit)
     else:
         measurements = {key: to_cm(value, unit) for key, value in measurements.items()}
@@ -204,6 +239,7 @@ def recommend(request):
         {
             "brand": brand.name,
             "brand_logo_url": brand.logo_url,
+            "known_fit": known_fit_meta,
         "chart_source": {
             "type": chart.source_type,
             "region": chart.region,

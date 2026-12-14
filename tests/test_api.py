@@ -254,6 +254,43 @@ def test_measurement_guide_without_verified_chart_still_returns_guide(client):
     assert body["how_to_measure_url"]
 
 
+def test_known_fit_maps_a_worn_size_onto_another_brand(client):
+    uniqlo_id = _brand_id(client, "Uniqlo")
+    nike_id = _brand_id(client, "Nike")
+    sizes = _json(client.get(f"/api/v1/brands/{uniqlo_id}/sizes", {"category": "tops", "gender": "men"}))
+    assert sizes["chart_available"] is True
+    assert sizes["sizes"]
+    worn = sizes["sizes"][0]
+    response = _post_json(client, "/api/v1/recommend", {
+        "gender": "men",
+        "unit": "cm",
+        "measurements": {},
+        "brand_id": nike_id,
+        "category": "tops",
+        "fit_preference": "regular",
+        "known_fit": {"brand_id": uniqlo_id, "size_label": worn},
+    })
+    assert response.status_code == 200
+    body = _json(response)
+    assert body["brand"] == "Nike"
+    assert body["known_fit"] == {"brand": "Uniqlo", "size": worn}
+    assert body["recommendations"][0]["size"] != "Unknown"
+
+
+def test_known_fit_rejects_a_size_that_is_not_on_the_chart(client):
+    response = _post_json(client, "/api/v1/recommend", {
+        "gender": "men",
+        "unit": "cm",
+        "measurements": {},
+        "brand_id": _brand_id(client, "Nike"),
+        "category": "tops",
+        "fit_preference": "regular",
+        "known_fit": {"brand_id": _brand_id(client, "Uniqlo"), "size_label": "not-a-size"},
+    })
+    assert response.status_code == 404
+    assert _json(response)["detail"] == "Known size not found"
+
+
 def test_recommend_api_does_not_use_sample_chart(client):
     response = _post_json(client, "/api/v1/recommend", {
         "gender": "men",
