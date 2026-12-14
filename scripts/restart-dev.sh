@@ -10,4 +10,6 @@ if command -v lsof >/dev/null 2>&1; then
     sleep 1
   fi
 fi
+python manage.py migrate --noinput
+python manage.py seed_db
 exec python manage.py runserver "127.0.0.1:${PORT}"

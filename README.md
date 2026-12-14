@@ -63,10 +63,11 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[test]"
 python manage.py migrate
+python manage.py seed_db
 python manage.py runserver
 ```
 
-หรือใช้สคริปต์ (จะหยุดโปรเซสบนพอร์ต 8000 ก่อน):
+หรือใช้สคริปต์ (migrate + seed แล้วเปิดเซิร์ฟเวอร์, หยุดโปรเซสบนพอร์ต 8000 ก่อน):
 
 ```bash
 ./scripts/restart-dev.sh
@@ -85,6 +86,8 @@ python manage.py runserver
 > [!WARNING]
 > นี่คือ **โหมดพัฒนา / ทดลอง** (`DEBUG=True`, คีย์ลับใน repo)
 > **อย่าเปิดให้อินเทอร์เน็ตเข้าตรงๆ** ก่อนตั้งค่า production ที่ถูกต้อง
+
+คัดลอก `.env.example` เป็น `.env` ได้ (ไม่บังคับใน dev) — โหมด production ตั้ง `DJANGO_DEBUG=0` แล้วใส่ `DJANGO_SECRET_KEY` และ `DJANGO_ALLOWED_HOSTS`
 
 <a id="web"></a>
 
@@ -185,7 +188,8 @@ Stack: **Django 5**, Jinja2, pandas (import ตาราง)
 | 10 แบรนด์ มีตารางยืนยันอย่างน้อย 1 หมวด | ✅ |
 | Zara ครบ 7 หมวด (garment / product PD) | ✅ |
 | ย้ายจาก FastAPI มา Django | ✅ |
-| ล็อกอิน / production hardening | 📅 ยังไม่มี |
+| ตัวแปร env สำหรับ production (`SECRET_KEY`, `ALLOWED_HOSTS`) | ✅ |
+| ล็อกอิน / auth | 📅 ยังไม่มี |
 | แสดง `measurement_type=garment` ในผลแนะนำ UI | ✅ |
 
 ## ❓ คำถามที่พบบ่อย
