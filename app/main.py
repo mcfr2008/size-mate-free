@@ -268,6 +268,11 @@ BRAND_RESEARCH = {
                 "label_th": "What's My Size — ทางการ",
                 "url": "https://www.zara.com/ww/en/help-center/MySize",
             },
+            {
+                "label_key": "researchZaraExampleDressSource",
+                "label_th": "ตัวอย่างสินค้า (Product Measurements cm) — เดรส",
+                "url": "https://www.zara.com/th/en/long-satin-dress-p07871061.html",
+            },
         ],
     },
     "COS": {

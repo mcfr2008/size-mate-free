@@ -129,8 +129,52 @@ _RAW_BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
             ("shoes", "women", "JP", "https://www.uniqlo.com/jp/ja/size/451108_size.html"),
         )
     ),
-    "Zara": _hub("https://www.zara.com/th/en/help-center/MySize", "TH")
-    + _hub("https://www.zara.com/ww/en/help-center/MySize", "INT"),
+    "Zara": _rows(
+        (
+            (
+                "tops",
+                "men",
+                "TH",
+                "https://www.zara.com/th/en/muscle-fit-t-shirt-p00722404.html",
+            ),
+            (
+                "tops",
+                "women",
+                "TH",
+                "https://www.zara.com/th/en/asymmetric-polyamide-t-shirt-p03641870.html",
+            ),
+            (
+                "pants",
+                "men",
+                "TH",
+                "https://www.zara.com/th/en/man-trousers-l7370.html",
+            ),
+            (
+                "pants",
+                "women",
+                "TH",
+                "https://www.zara.com/th/en/woman-trousers-l1335.html",
+            ),
+            (
+                "dress",
+                "women",
+                "TH",
+                "https://www.zara.com/th/en/long-satin-dress-p07871061.html",
+            ),
+            (
+                "shoes",
+                "men",
+                "TH",
+                "https://www.zara.com/th/en/man-shoes-l627.html",
+            ),
+            (
+                "shoes",
+                "women",
+                "TH",
+                "https://www.zara.com/th/en/bow-heeled-shoes-p13237810.html",
+            ),
+        )
+    ),
     "COS": _rows(
         (
             ("tops", "men", "JP", "https://www.cos.com/ja-jp/customer-service/size-guide"),
