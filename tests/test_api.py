@@ -273,8 +273,27 @@ def test_known_fit_maps_a_worn_size_onto_another_brand(client):
     assert response.status_code == 200
     body = _json(response)
     assert body["brand"] == "Nike"
-    assert body["known_fit"] == {"brand": "Uniqlo", "size": worn}
+    assert body["known_fit"]["brand"] == "Uniqlo"
+    assert body["known_fit"]["size"] == worn
     assert body["recommendations"][0]["size"] != "Unknown"
+
+
+def test_known_fit_explains_why_uniqlo_medium_maps_to_nike_small(client):
+    response = _post_json(client, "/api/v1/recommend", {
+        "gender": "men",
+        "unit": "cm",
+        "measurements": {},
+        "brand_id": _brand_id(client, "Nike"),
+        "category": "tops",
+        "fit_preference": "regular",
+        "known_fit": {"brand_id": _brand_id(client, "Uniqlo"), "size_label": "M"},
+    })
+    assert response.status_code == 200
+    body = _json(response)
+    assert body["recommendations"][0]["size"] == "S"
+    chest = next(item for item in body["known_fit"]["comparison"] if item["key"] == "chest")
+    assert chest["worn"] == {"min": 88.0, "max": 96.0}
+    assert chest["suggested"]["max"] < chest["worn"]["max"]
 
 
 def test_known_fit_rejects_a_size_that_is_not_on_the_chart(client):
