@@ -60,10 +60,11 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[test]"
 python manage.py migrate
+python manage.py seed_db
 python manage.py runserver
 ```
 
-Or: `./scripts/restart-dev.sh` (frees port 8000 first)
+Or: `./scripts/restart-dev.sh` (migrate, seed, then run — frees port 8000 first)
 
 **3. Open** <http://127.0.0.1:8000>, pick brand/category/gender, enter measurements, recommend.
 
@@ -71,6 +72,8 @@ Press `Ctrl+C` in the terminal to stop.
 
 > [!WARNING]
 > **Dev/demo mode** (`DEBUG=True`, dev secret in repo). Do not expose directly to the public internet without proper production settings.
+
+Copy `.env.example` to `.env` (optional in dev). For production set `DJANGO_DEBUG=0` plus `DJANGO_SECRET_KEY` and `DJANGO_ALLOWED_HOSTS`.
 
 <a id="web"></a>
 
@@ -149,7 +152,8 @@ Stack: **Django 5**, Jinja2, pandas.
 | 10 brands with ≥1 verified slot | ✅ |
 | Zara 7/7 garment/product charts | ✅ |
 | Django migration (from FastAPI) | ✅ |
-| Auth / production hardening | 📅 planned |
+| Env-based production settings | ✅ |
+| Auth / login | 📅 planned |
 
 ## ❓ FAQ
 
