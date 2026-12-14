@@ -165,7 +165,7 @@ def upsert_official_charts(db: Session) -> None:
                 category=spec.category,
                 gender=spec.gender,
                 region=spec.region,
-                measurement_type="body",
+                measurement_type=spec.measurement_type,
                 source_type="official",
                 source_url=spec.source_url,
                 effective_date=date(2026, 12, 11),
@@ -176,7 +176,7 @@ def upsert_official_charts(db: Session) -> None:
             db.add(chart)
             db.flush()
         else:
-            chart.measurement_type = "body"
+            chart.measurement_type = spec.measurement_type
             chart.source_type = "official"
             chart.status = "verified"
             chart.priority = 100

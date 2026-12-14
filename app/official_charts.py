@@ -15,10 +15,32 @@ class OfficialChart:
     region: str
     source_url: str
     rows: tuple[tuple[str, tuple[tuple[str, float, float], ...]], ...]
+    measurement_type: str = "body"
 
 
 def _label(value: float) -> str:
     return str(int(value)) if float(value).is_integer() else str(value)
+
+
+def _flat_cm(value: float) -> tuple[float, float]:
+    return (value, value)
+
+
+def _zara_flat_row(
+    label: str,
+    *,
+    chest: float | None = None,
+    waist: float | None = None,
+    hip: float | None = None,
+) -> tuple[str, tuple[tuple[str, float, float], ...]]:
+    measures: list[tuple[str, float, float]] = []
+    if chest is not None:
+        measures.append(("chest", *_flat_cm(chest)))
+    if waist is not None:
+        measures.append(("waist", *_flat_cm(waist)))
+    if hip is not None:
+        measures.append(("hip", *_flat_cm(hip)))
+    return (label, tuple(measures))
 
 
 def _inches(low: float, high: float) -> tuple[float, float]:
@@ -774,6 +796,61 @@ def _hm_women() -> tuple[tuple, ...]:
     )
 
 
+def _zara_garment_charts() -> list[OfficialChart]:
+    """Flat garment cm from Zara TH product Product Measurements dialogs."""
+    dress_url = "https://www.zara.com/th/en/long-satin-dress-p07871061.html"
+    dress_rows = (
+        _zara_flat_row("XS", chest=34.0, waist=33.0, hip=46.0),
+        _zara_flat_row("S", chest=36.0, waist=35.0, hip=48.0),
+        _zara_flat_row("M", chest=38.0, waist=37.0, hip=50.0),
+        _zara_flat_row("L", chest=40.0, waist=39.0, hip=52.0),
+        _zara_flat_row("XL", chest=42.0, waist=41.0, hip=54.0),
+        _zara_flat_row("XXL", chest=44.0, waist=43.0, hip=56.0),
+    )
+    tops_url = "https://www.zara.com/th/en/fitted-cotton-t-shirt-p06145101.html"
+    tops_rows = (
+        _zara_flat_row("S", chest=44.5),
+        _zara_flat_row("M", chest=47.5),
+        _zara_flat_row("L", chest=50.5),
+    )
+    pants_url = "https://www.zara.com/th/en/cotton-pleated-trousers-p06145100.html"
+    pants_rows = (
+        _zara_flat_row("S", waist=29.5, hip=42.5),
+        _zara_flat_row("M", waist=31.0, hip=44.5),
+        _zara_flat_row("L", waist=32.5, hip=46.5),
+    )
+    garment = "garment"
+    return [
+        OfficialChart(
+            "Zara",
+            "dress",
+            "women",
+            "TH",
+            dress_url,
+            dress_rows,
+            measurement_type=garment,
+        ),
+        OfficialChart(
+            "Zara",
+            "tops",
+            "women",
+            "TH",
+            tops_url,
+            tops_rows,
+            measurement_type=garment,
+        ),
+        OfficialChart(
+            "Zara",
+            "pants",
+            "women",
+            "TH",
+            pants_url,
+            pants_rows,
+            measurement_type=garment,
+        ),
+    ]
+
+
 def official_charts() -> tuple[OfficialChart, ...]:
     nike_women_tops = (
         _body("XXS", (70, 76), (54, 60), (78, 84)),
@@ -944,5 +1021,6 @@ def official_charts() -> tuple[OfficialChart, ...]:
         *_levis_charts(),
         *_uniqlo_jp_charts(),
         *_cos_charts(),
+        *_zara_garment_charts(),
     ]
     return tuple(charts)
