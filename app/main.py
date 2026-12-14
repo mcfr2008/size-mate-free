@@ -259,14 +259,9 @@ BRAND_RESEARCH = {
         "detail_key": "researchZaraDetail",
         "sources": [
             {
-                "label_key": "researchZaraUsSource",
-                "label_th": "ศูนย์ช่วยเหลือตารางไซต์ — US",
-                "url": "https://www.zara.com/us/en/help-center/SizeGuide",
-            },
-            {
                 "label_key": "researchZaraThSource",
-                "label_th": "ศูนย์ช่วยเหลือตารางไซต์ — ไทย",
-                "url": "https://www.zara.com/th/en/help-center/SizeGuide",
+                "label_th": "What's My Size — ไทย",
+                "url": "https://www.zara.com/th/en/help-center/MySize",
             },
             {
                 "label_key": "researchZaraMySizeSource",
