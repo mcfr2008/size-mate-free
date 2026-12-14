@@ -26,6 +26,13 @@ body {
   color: #fff;
 }
 
+.measure-guide-figure {
+  display: block;
+  max-width: min(220px, 100%);
+  height: auto;
+  margin: 0 auto 0.75rem;
+}
+
 .brand-select-control {
   position: relative;
 }

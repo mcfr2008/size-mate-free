@@ -49,6 +49,9 @@ const translations = {
     resultInputGarmentFlat: "ใช้ขนาดราบจากตารางสินค้า (ไม่ปรับ ease)",
     guideGarmentZaraFlat1: "เปิด Product Measurements บนหน้าสินค้า Zara แล้วคัดลอกค่า cm (รอบอก/เอว/สะโพกตามที่แสดง)",
     guideGarmentZaraFlat2: "ถ้าหน้าแสดงครึ่งรอบอก (half) ให้คูณ 2 ก่อนกรอก — ต้องตรงกับตารางสินค้านั้น",
+    guideFigureBody: "แผนภาพจุดวัดรอบอก เอว และสะโพก",
+    guideFigureGarment: "แผนภาพเสื้อราบบนพื้น — ความกว้างและความยาว",
+    guideFigureFoot: "แผนภาพวัดความยาวเท้าจากส้นถึงปลายนิ้ว",
     matchNoteFoot: "วัดความยาวเท้าเป็นเซนติเมตร แล้วเทียบกับตารางรองเท้าของแบรนด์",
     matchNoteFootGarment: "บางตารางรองเท้าอ้างถึงความยาวชิ้น — ยังกรอกความยาวเท้าจริงเหมือนเดิม",
     guideBodyStandard1: "สวมชุดชั้นในบางๆ ยืนตรง ผ่อนคลายหายใจตามปกติ",
@@ -303,6 +306,9 @@ const translations = {
     resultInputGarmentFlat: "Flat product measurements (no ease)",
     guideGarmentZaraFlat1: "Copy cm from Zara Product Measurements on the PDP (chest/waist/hip as shown).",
     guideGarmentZaraFlat2: "If the page shows half-chest, multiply by 2 before entering — match that product.",
+    guideFigureBody: "Diagram: chest, waist, and hip circumferences",
+    guideFigureGarment: "Diagram: flat-lay garment width and length",
+    guideFigureFoot: "Diagram: foot length heel to longest toe",
     matchNoteFoot: "Enter foot length in cm to match this brand’s shoe chart.",
     matchNoteFootGarment: "Some shoe pages list insole/last length — still enter your actual foot length here.",
     guideBodyStandard1: "Wear light underwear, stand straight, breathe normally.",
@@ -570,6 +576,12 @@ const DEFAULT_FIELD_LABEL_KEYS = {
 
 let lastMeasurementGuide = null;
 
+const MEASURE_GUIDE_FIGURES = {
+  body: {src: "/static/measure-guides/body-torso.svg", altKey: "guideFigureBody"},
+  garment_flat: {src: "/static/measure-guides/garment-flat.svg", altKey: "guideFigureGarment"},
+  foot: {src: "/static/measure-guides/foot-length.svg", altKey: "guideFigureFoot"},
+};
+
 function t(key, ...args) {
   const value = translations[language][key] ?? translations.en[key] ?? key;
   return typeof value === "function" ? value(...args) : value;
@@ -713,6 +725,22 @@ function updateMeasureHintBanner(guide) {
   banner.hidden = !text;
 }
 
+function updateGuideFigure(prefix, guide) {
+  const img = document.getElementById(`${prefix}-figure`);
+  if (!img) return;
+  let kind = "body";
+  if (guide.category === "shoes") kind = "foot";
+  else if (
+    guide.measurement_type === "garment" &&
+    getActiveMeasurementInput() === "garment_flat"
+  ) {
+    kind = "garment_flat";
+  }
+  const meta = MEASURE_GUIDE_FIGURES[kind];
+  img.src = meta.src;
+  img.alt = t(meta.altKey);
+}
+
 function bindGuideLink(element, url, labelKey) {
   if (!element) return;
   if (url) {
@@ -751,6 +779,7 @@ function renderGuidePanel(prefix, guide) {
   bindGuideLink(helpEl, guide.how_to_measure_url, "guideBrandMeasureLink");
   bindGuideLink(sourceEl, guide.source_url, "guideOfficialChartLink");
 
+  updateGuideFigure(prefix, guide);
   if (prefix === "measure-guide") updateMeasureHintBanner(guide);
 }
 

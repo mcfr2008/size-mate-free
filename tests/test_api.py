@@ -167,6 +167,12 @@ def _brand_id(client, name: str) -> int:
     return next(brand["id"] for brand in brands if brand["name"] == name)
 
 
+def test_measurement_guide_svg_assets_exist():
+    for name in ("body-torso.svg", "garment-flat.svg", "foot-length.svg"):
+        path = finders.find(f"measure-guides/{name}")
+        assert path is not None, name
+
+
 def test_measurement_guide_api_zara_garment(client):
     zara_id = _brand_id(client, "Zara")
     response = client.get(
@@ -180,6 +186,16 @@ def test_measurement_guide_api_zara_garment(client):
     assert body["allows_garment_input"] is True
     assert body["garment_ease_cm"] == 4.0
     assert body["source_url"].startswith("http")
+
+
+def test_measurement_guide_zara_pants_ease(client):
+    zara_id = _brand_id(client, "Zara")
+    response = client.get(
+        f"/api/v1/brands/{zara_id}/measurement-guide",
+        {"category": "pants", "gender": "women"},
+    )
+    assert response.status_code == 200
+    assert _json(response)["garment_ease_cm"] == 3.0
 
 
 def test_measurement_guide_api_nike_women_bust(client):

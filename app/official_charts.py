@@ -858,78 +858,28 @@ def _zara_garment_charts() -> list[OfficialChart]:
         _point("EU 45", 29.0),
     )
     garment = "garment"
-    zara_ease = 4.0
+    zara_ease_cm = {"dress": 4.0, "tops": 4.0, "pants": 3.0, "shoes": 0.0}
+
+    def zara_chart(category: str, gender: str, url: str, rows: tuple) -> OfficialChart:
+        return OfficialChart(
+            "Zara",
+            category,
+            gender,
+            "TH",
+            url,
+            rows,
+            measurement_type=garment,
+            garment_ease_cm=zara_ease_cm[category],
+        )
+
     return [
-        OfficialChart(
-            "Zara",
-            "dress",
-            "women",
-            "TH",
-            dress_url,
-            dress_rows,
-            measurement_type=garment,
-            garment_ease_cm=zara_ease,
-        ),
-        OfficialChart(
-            "Zara",
-            "tops",
-            "women",
-            "TH",
-            tops_url,
-            tops_rows,
-            measurement_type=garment,
-            garment_ease_cm=zara_ease,
-        ),
-        OfficialChart(
-            "Zara",
-            "pants",
-            "women",
-            "TH",
-            pants_url,
-            pants_rows,
-            measurement_type=garment,
-            garment_ease_cm=zara_ease,
-        ),
-        OfficialChart(
-            "Zara",
-            "tops",
-            "men",
-            "TH",
-            men_tops_url,
-            men_tops_rows,
-            measurement_type=garment,
-            garment_ease_cm=zara_ease,
-        ),
-        OfficialChart(
-            "Zara",
-            "pants",
-            "men",
-            "TH",
-            men_pants_url,
-            men_pants_rows,
-            measurement_type=garment,
-            garment_ease_cm=zara_ease,
-        ),
-        OfficialChart(
-            "Zara",
-            "shoes",
-            "women",
-            "TH",
-            women_shoes_url,
-            women_shoes_rows,
-            measurement_type=garment,
-            garment_ease_cm=zara_ease,
-        ),
-        OfficialChart(
-            "Zara",
-            "shoes",
-            "men",
-            "TH",
-            men_shoes_url,
-            men_shoes_rows,
-            measurement_type=garment,
-            garment_ease_cm=zara_ease,
-        ),
+        zara_chart("dress", "women", dress_url, dress_rows),
+        zara_chart("tops", "women", tops_url, tops_rows),
+        zara_chart("pants", "women", pants_url, pants_rows),
+        zara_chart("tops", "men", men_tops_url, men_tops_rows),
+        zara_chart("pants", "men", men_pants_url, men_pants_rows),
+        zara_chart("shoes", "women", women_shoes_url, women_shoes_rows),
+        zara_chart("shoes", "men", men_shoes_url, men_shoes_rows),
     ]
 
 
