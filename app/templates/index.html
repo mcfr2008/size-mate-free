@@ -115,7 +115,7 @@
                           </select>
                         </div>
                         <div class="col-12" id="brand-field">
-                          <label class="form-label" for="brand" data-i18n="brandLabel">แบรนด์</label>
+                          <label class="form-label" for="brand" id="brand-field-label" data-i18n="brandLabel">แบรนด์ที่อยากซื้อ</label>
                           <div class="brand-select-control">
                             <span class="brand-select-logo brand-logo-frame" aria-hidden="true">
                               <img class="brand-logo-image" id="selected-brand-logo" alt="" src="{{ brands[0].logo_url if brands else '' }}">
@@ -126,6 +126,40 @@
                               <option value="{{ brand.id }}" data-logo-url="{{ brand.logo_url or '' }}" data-brand-initial="{{ brand.name[0] | upper }}">{{ brand.name }} · {{ brand.origin_region }}</option>
                               {% endfor %}
                             </select>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="mt-3" id="sizing-mode-field">
+                        <label class="form-label" data-i18n="sizingModeLabel">จะหาไซส์ยังไง</label>
+                        <div class="form-selectgroup form-selectgroup-pills">
+                          <label class="form-selectgroup-item">
+                            <input type="radio" name="sizing_mode" value="measure" class="form-selectgroup-input" checked>
+                            <span class="form-selectgroup-label" data-i18n="sizingModeMeasure">วัดจากตัว</span>
+                          </label>
+                          <label class="form-selectgroup-item">
+                            <input type="radio" name="sizing_mode" value="known" class="form-selectgroup-input">
+                            <span class="form-selectgroup-label" data-i18n="sizingModeKnown">เทียบจากไซส์ที่ใส่ได้</span>
+                          </label>
+                        </div>
+                      </div>
+
+                      <div class="card mt-3" id="known-fit-fields" hidden>
+                        <div class="card-body">
+                          <p class="text-secondary mb-3" data-i18n="knownFitIntro">ใส่แบรนด์หนึ่งได้ไซส์ M แต่อีกแบรนด์อาจเป็น S เลือกแบรนด์ที่ใส่พอดีอยู่แล้ว ระบบจะบอกว่าแบรนด์ที่อยากซื้อควรเป็นไซส์ไหน</p>
+                          <div class="row g-3">
+                            <div class="col-md-6">
+                              <label class="form-label" for="known-brand" data-i18n="knownBrandLabel">แบรนด์ที่ใส่ได้พอดี</label>
+                              <select class="form-select" id="known-brand" name="known_brand_id">
+                                {% for brand in brands %}
+                                <option value="{{ brand.id }}">{{ brand.name }}</option>
+                                {% endfor %}
+                              </select>
+                            </div>
+                            <div class="col-md-6">
+                              <label class="form-label" for="known-size" data-i18n="knownSizeLabel">ไซส์ที่ใส่ได้</label>
+                              <select class="form-select" id="known-size" name="known_size"></select>
+                            </div>
                           </div>
                         </div>
                       </div>

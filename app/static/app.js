@@ -23,7 +23,15 @@ const translations = {
     centimeters: "เซนติเมตร (cm)",
     inches: "นิ้ว (in)",
     millimeters: "มิลลิเมตร (mm)",
-    brandLabel: "แบรนด์",
+    brandLabel: "แบรนด์ที่อยากซื้อ",
+    sizingModeLabel: "จะหาไซส์ยังไง",
+    sizingModeMeasure: "วัดจากตัว",
+    sizingModeKnown: "เทียบจากไซส์ที่ใส่ได้",
+    knownFitIntro: "ใส่แบรนด์หนึ่งได้ไซส์ M แต่อีกแบรนด์อาจเป็น S เลือกแบรนด์ที่ใส่พอดีอยู่แล้ว ระบบจะบอกว่าแบรนด์ที่อยากซื้อควรเป็นไซส์ไหน",
+    knownBrandLabel: "แบรนด์ที่ใส่ได้พอดี",
+    knownSizeLabel: "ไซส์ที่ใส่ได้",
+    knownSizeEmpty: "ยังไม่มีตารางไซส์ในหมวดนี้",
+    knownFitResult: (brand, size) => `เทียบจาก ${brand} ไซส์ ${size} ที่ใส่ได้อยู่แล้ว`,
     bodyMeasurements: "สัดส่วนของคุณ",
     optionalMeasurements: "ไม่จำเป็นต้องกรอกทุกช่อง ระบบจะใช้เฉพาะข้อมูลที่กรอก",
     howToMeasure: "วิธีวัด",
@@ -269,6 +277,8 @@ const translations = {
     errorHeading: "ไม่สามารถแนะนำไซต์ได้",
     errorBrandNotFound: "ไม่พบแบรนด์ที่เลือก",
     errorChartNotFound: "ไม่พบตารางไซต์ที่ตรวจสอบแล้วสำหรับแบรนด์และหมวดสินค้านี้",
+    errorKnownChart: "แบรนด์ที่ใส่ได้ยังไม่มีตารางในหมวดนี้",
+    errorKnownSize: "ไม่พบไซส์นี้ในตารางของแบรนด์ที่ใส่ได้",
     errorFootLength: "ความยาวเท้าต้องอยู่ระหว่าง 10–40 เซนติเมตร",
     errorHeight: "ส่วนสูงต้องอยู่ระหว่าง 50–250 เซนติเมตร",
     errorNumeric: "กรุณากรอกตัวเลขสำหรับไซต์",
@@ -302,7 +312,15 @@ const translations = {
     centimeters: "Centimeters (cm)",
     inches: "Inches (in)",
     millimeters: "Millimeters (mm)",
-    brandLabel: "Brand",
+    brandLabel: "Brand to buy",
+    sizingModeLabel: "How to find your size",
+    sizingModeMeasure: "Measure yourself",
+    sizingModeKnown: "From a size that fits",
+    knownFitIntro: "A medium in one brand can be a small in another. Pick a brand you already wear, and we'll suggest the size for the brand you want to buy.",
+    knownBrandLabel: "Brand that already fits",
+    knownSizeLabel: "Size that fits",
+    knownSizeEmpty: "No size chart for this category yet",
+    knownFitResult: (brand, size) => `Based on ${brand} size ${size} that already fits`,
     bodyMeasurements: "Your measurements",
     optionalMeasurements: "You don't need to fill in every field. Only entered values are used.",
     howToMeasure: "How to measure",
@@ -548,6 +566,8 @@ const translations = {
     errorHeading: "Could not recommend a size",
     errorBrandNotFound: "The selected brand was not found.",
     errorChartNotFound: "No verified size chart was found for this brand and category.",
+    errorKnownChart: "The brand you already wear has no chart for this category.",
+    errorKnownSize: "That size is not on the chart for the brand you already wear.",
     errorFootLength: "Foot length must be between 10 and 40 centimeters.",
     errorHeight: "Height must be between 50 and 250 centimeters.",
     errorNumeric: "Enter a number for the size.",
@@ -932,8 +952,20 @@ brandSelect.addEventListener("change", () => {
   updateSelectedBrandLogo();
   refreshMeasurementGuide();
 });
-document.querySelector("#gender").addEventListener("change", refreshMeasurementGuide);
-document.querySelector("#clothing-category").addEventListener("change", refreshMeasurementGuide);
+document.querySelector("#gender").addEventListener("change", () => {
+  refreshMeasurementGuide();
+  refreshKnownSizes();
+});
+document.querySelector("#clothing-category").addEventListener("change", () => {
+  refreshMeasurementGuide();
+  refreshKnownSizes();
+});
+document.querySelectorAll('input[name="sizing_mode"]').forEach(input => {
+  input.addEventListener("change", () => {
+    setCategory(document.querySelector("[data-category].active")?.dataset.category || "clothing");
+  });
+});
+document.querySelector("#known-brand")?.addEventListener("change", refreshKnownSizes);
 function bindMeasurementInputRadios() {
   [bodyFields, shoeFields].forEach(root => {
     root?.querySelectorAll('input[name="measurement_input"]').forEach(input => {
@@ -949,6 +981,57 @@ function bindMeasurementInputRadios() {
   });
 }
 bindMeasurementInputRadios();
+
+function sizingMode() {
+  return document.querySelector('input[name="sizing_mode"]:checked')?.value || "measure";
+}
+
+function currentCategory() {
+  return categoryInput.value === "shoes" ? "shoes" : document.querySelector("#clothing-category").value;
+}
+
+async function refreshKnownSizes() {
+  const sizeSelect = document.querySelector("#known-size");
+  const knownBrand = document.querySelector("#known-brand");
+  if (!sizeSelect || !knownBrand?.value || sizingMode() !== "known" || converterMode) return;
+  const previous = sizeSelect.value;
+  sizeSelect.innerHTML = "";
+  const params = new URLSearchParams({
+    category: currentCategory(),
+    gender: document.querySelector("#gender").value,
+  });
+  try {
+    const response = await fetch(`/api/v1/brands/${knownBrand.value}/sizes?${params}`);
+    const body = response.ok ? await response.json() : {sizes: []};
+    const sizes = body.sizes || [];
+    if (!sizes.length) {
+      sizeSelect.innerHTML = `<option value="">${escapeHtml(t("knownSizeEmpty"))}</option>`;
+      return;
+    }
+    sizeSelect.innerHTML = sizes
+      .map(label => `<option value="${escapeHtml(label)}">${escapeHtml(label)}</option>`)
+      .join("");
+    if (sizes.includes(previous)) sizeSelect.value = previous;
+  } catch {
+    sizeSelect.innerHTML = `<option value="">${escapeHtml(t("knownSizeEmpty"))}</option>`;
+  }
+}
+
+function syncSizingMode() {
+  const known = sizingMode() === "known" && !converterMode;
+  const knownFields = document.querySelector("#known-fit-fields");
+  const modeField = document.querySelector("#sizing-mode-field");
+  const brandLabel = document.querySelector("#brand-field-label");
+  if (modeField) modeField.hidden = converterMode;
+  if (knownFields) knownFields.hidden = !known;
+  if (brandLabel) brandLabel.textContent = t("brandLabel");
+  if (known) {
+    bodyFields.hidden = true;
+    shoeFields.hidden = true;
+    unitField.hidden = true;
+    refreshKnownSizes();
+  }
+}
 
 function setCategory(category) {
   tabs.forEach(tab => {
@@ -981,6 +1064,7 @@ function setCategory(category) {
   } else {
     showEmptyResult();
   }
+  syncSizingMode();
   refreshMeasurementGuide();
 }
 
@@ -1031,6 +1115,14 @@ document.querySelector("#recommend-form").addEventListener("submit", async event
     fit_preference: data.get("fit_preference"),
     measurement_input: getActiveMeasurementInput(),
   };
+  if (sizingMode() === "known") {
+    payload.measurements = {};
+    payload.measurement_input = "body";
+    payload.known_fit = {
+      brand_id: Number(document.querySelector("#known-brand").value),
+      size_label: document.querySelector("#known-size").value,
+    };
+  }
   submit.disabled = true;
   submit.setAttribute("aria-busy", "true");
   resultCard.classList.remove("hidden");
@@ -1061,6 +1153,8 @@ function localizedError(error) {
   const errorKeys = {
     "Brand not found": "errorBrandNotFound",
     "Verified chart not found": "errorChartNotFound",
+    "Known chart not found": "errorKnownChart",
+    "Known size not found": "errorKnownSize",
     "Foot length must be between 10 and 40 cm": "errorFootLength",
     "Height must be between 50 and 250 cm": "errorHeight",
     "Size must be numeric": "errorNumeric",
@@ -1131,6 +1225,7 @@ function renderResult(result, shouldScroll = true) {
 
   content.innerHTML = `
     <div class="d-flex align-items-center gap-2 mb-3">${brandLogo}<div class="h3 mb-0">${escapeHtml(result.brand)}</div></div>
+    ${result.known_fit ? `<div class="alert alert-azure mb-3">${escapeHtml(t("knownFitResult", result.known_fit.brand, result.known_fit.size))}</div>` : ""}
     ${note ? `<div class="alert alert-info">${escapeHtml(note)}</div>` : ""}
     ${isSample ? `<div class="alert alert-warning">${escapeHtml(t("sampleWarning"))}</div>` : ""}
     <div class="d-flex align-items-end justify-content-between gap-3 mb-3">
