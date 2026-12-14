@@ -24,7 +24,9 @@ def resolve_measurement_guide(
         guide_id = "foot_standard"
         if measurement_type == "garment":
             guide_id = "foot_garment_product"
-        if brand_name in {"Nike", "Jordan"}:
+        if brand_name == "Zara":
+            guide_id = "foot_zara"
+        elif brand_name in {"Nike", "Jordan"}:
             guide_id = "foot_nike"
         elif brand_name == "Adidas":
             guide_id = "foot_adidas"
@@ -175,4 +177,6 @@ GUIDE_STEP_KEYS: dict[str, tuple[str, ...]] = {
     "foot_adidas": ("guideFootAdidas1", "guideFootStandard2"),
     "foot_new_balance": ("guideFootNewBalance1", "guideFootStandard2"),
     "foot_asics": ("guideFootAsics1", "guideFootStandard2"),
+    "foot_zara": ("guideFootZara1", "guideFootZara2"),
+    "foot_zara_product": ("guideFootZaraProduct1", "guideFootZara2"),
 }

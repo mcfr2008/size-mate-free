@@ -10,6 +10,7 @@ from app.measurement_guides import resolve_how_to_measure_url, resolve_measureme
         ("Nike", "tops", "women", "body", "body_nike_women", "bustLabel"),
         ("Levi's", "pants", "men", "body", "body_levis_pants", "chestLabel"),
         ("Nike", "shoes", "unisex", "body", "foot_nike", None),
+        ("Zara", "shoes", "men", "garment", "foot_zara", None),
     ],
 )
 def test_resolve_measurement_guide(brand, category, gender, measurement_type, guide_id, chest_key):
