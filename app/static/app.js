@@ -41,6 +41,14 @@ const translations = {
     measureHintNoChart: "ยังไม่มีตารางยืนยันในหมวดนี้ — ใช้วิธีวัดด้านล่างหรือลิงก์แบรนด์ก่อนสั่งซื้อ",
     matchNoteBody: "กรอกค่าร่างกายตามขั้นตอน — ระบบเทียบกับตารางที่นำเข้าในหมวดนี้",
     matchNoteGarmentZara: "ตาราง Zara เป็นขนาดชิ้นราบ: ให้กรอกรอบร่างกายตามด้านล่าง ระบบปรับ ease ก่อนเทียบกับตาราง",
+    matchNoteGarmentFlat: "กรอกตัวเลขจาก Product Measurements บนหน้าสินค้าโดยตรง — ไม่ปรับ ease",
+    measurementInputLabel: "ค่าที่กรอกในฟอร์ม",
+    measurementInputBody: "รอบร่างกาย (ระบบปรับ ease ให้)",
+    measurementInputGarment: "ขนาดเสื้อราบจากหน้าสินค้า (cm)",
+    resultInputBody: ease => `ใช้รอบร่างกาย (+ ease ${ease} cm เมื่อเทียบตารางราบ)`,
+    resultInputGarmentFlat: "ใช้ขนาดราบจากตารางสินค้า (ไม่ปรับ ease)",
+    guideGarmentZaraFlat1: "เปิด Product Measurements บนหน้าสินค้า Zara แล้วคัดลอกค่า cm (รอบอก/เอว/สะโพกตามที่แสดง)",
+    guideGarmentZaraFlat2: "ถ้าหน้าแสดงครึ่งรอบอก (half) ให้คูณ 2 ก่อนกรอก — ต้องตรงกับตารางสินค้านั้น",
     matchNoteFoot: "วัดความยาวเท้าเป็นเซนติเมตร แล้วเทียบกับตารางรองเท้าของแบรนด์",
     matchNoteFootGarment: "บางตารางรองเท้าอ้างถึงความยาวชิ้น — ยังกรอกความยาวเท้าจริงเหมือนเดิม",
     guideBodyStandard1: "สวมชุดชั้นในบางๆ ยืนตรง ผ่อนคลายหายใจตามปกติ",
@@ -287,6 +295,14 @@ const translations = {
     measureHintNoChart: "No verified in-app chart for this slot — use the guide below or the brand link before buying.",
     matchNoteBody: "Enter body values below — we match the verified chart for this slot.",
     matchNoteGarmentZara: "Zara charts are flat garment cm — enter your body measurements; we apply ease before matching.",
+    matchNoteGarmentFlat: "Enter numbers from the product’s Product Measurements — no ease adjustment.",
+    measurementInputLabel: "What you enter in the form",
+    measurementInputBody: "Body measurements (we apply ease)",
+    measurementInputGarment: "Flat garment cm from the product page",
+    resultInputBody: ease => `Body input (+ ${ease} cm ease vs flat chart)`,
+    resultInputGarmentFlat: "Flat product measurements (no ease)",
+    guideGarmentZaraFlat1: "Copy cm from Zara Product Measurements on the PDP (chest/waist/hip as shown).",
+    guideGarmentZaraFlat2: "If the page shows half-chest, multiply by 2 before entering — match that product.",
     matchNoteFoot: "Enter foot length in cm to match this brand’s shoe chart.",
     matchNoteFootGarment: "Some shoe pages list insole/last length — still enter your actual foot length here.",
     guideBodyStandard1: "Wear light underwear, stand straight, breathe normally.",
@@ -535,6 +551,7 @@ const MEASURE_GUIDE_STEP_KEYS = {
   body_asics_women: ["guideBodyAsicsWomen1", "guideBodyNikeWomen2", "guideBodyStandard3"],
   body_puma: ["guideBodyPuma1", "guideBodyStandard2", "guideBodyStandard3"],
   garment_zara: ["guideGarmentZara1", "guideGarmentZara2", "guideGarmentZara3"],
+  garment_zara_flat: ["guideGarmentZaraFlat1", "guideGarmentZaraFlat2"],
   foot_standard: ["guideFootStandard1", "guideFootStandard2"],
   foot_garment_product: ["guideFootGarment1", "guideFootStandard2"],
   foot_nike: ["guideFootNike1", "guideFootStandard2"],
@@ -650,6 +667,32 @@ function applyMeasurementFieldLabels(overrides) {
   });
 }
 
+function getActiveMeasurementInput() {
+  return document.querySelector('input[name="measurement_input"]:checked')?.value || "body";
+}
+
+function resolveGuideStepId(guide) {
+  if (
+    guide.measurement_type === "garment" &&
+    getActiveMeasurementInput() === "garment_flat" &&
+    guide.category !== "shoes"
+  ) {
+    return "garment_zara_flat";
+  }
+  return guide.guide_id;
+}
+
+function syncMeasurementInputField(guide) {
+  const field = document.getElementById("measurement-input-field");
+  if (!field) return;
+  const show = Boolean(guide?.allows_garment_input) && guide.category !== "shoes";
+  field.hidden = !show;
+  if (!show) {
+    const bodyRadio = field.querySelector('input[value="body"]');
+    if (bodyRadio) bodyRadio.checked = true;
+  }
+}
+
 function updateMeasureHintBanner(guide) {
   const banner = document.getElementById("measure-hint-banner");
   if (!banner) return;
@@ -657,7 +700,12 @@ function updateMeasureHintBanner(guide) {
     banner.hidden = true;
     return;
   }
-  let text = guide.match_note_key ? t(guide.match_note_key) : "";
+  let text = "";
+  if (getActiveMeasurementInput() === "garment_flat") {
+    text = t("matchNoteGarmentFlat");
+  } else if (guide.match_note_key) {
+    text = t(guide.match_note_key);
+  }
   if (guide.chart_available === false) {
     text = `${t("measureHintNoChart")} ${text}`.trim();
   }
@@ -685,7 +733,7 @@ function renderGuidePanel(prefix, guide) {
   if (!stepsEl || !noteEl) return;
 
   const stepKeys =
-    MEASURE_GUIDE_STEP_KEYS[guide.guide_id] || MEASURE_GUIDE_STEP_KEYS.body_standard;
+    MEASURE_GUIDE_STEP_KEYS[resolveGuideStepId(guide)] || MEASURE_GUIDE_STEP_KEYS.body_standard;
   stepsEl.innerHTML = stepKeys.map(key => `<li>${escapeHtml(t(key))}</li>`).join("");
 
   if (kindEl) {
@@ -725,6 +773,7 @@ async function refreshMeasurementGuide() {
     if (lastMeasurementGuide.chart_available === undefined) {
       lastMeasurementGuide.chart_available = true;
     }
+    syncMeasurementInputField(lastMeasurementGuide);
     applyMeasurementFieldLabels(lastMeasurementGuide.field_labels || {});
     renderGuidePanel("measure-guide", lastMeasurementGuide);
     renderGuidePanel("foot-measure-guide", lastMeasurementGuide);
@@ -740,6 +789,14 @@ brandSelect.addEventListener("change", () => {
 });
 document.querySelector("#gender").addEventListener("change", refreshMeasurementGuide);
 document.querySelector("#clothing-category").addEventListener("change", refreshMeasurementGuide);
+document.querySelectorAll('input[name="measurement_input"]').forEach(input => {
+  input.addEventListener("change", () => {
+    if (lastMeasurementGuide) {
+      renderGuidePanel("measure-guide", lastMeasurementGuide);
+      renderGuidePanel("foot-measure-guide", lastMeasurementGuide);
+    }
+  });
+});
 
 function setCategory(category) {
   tabs.forEach(tab => {
@@ -820,6 +877,7 @@ document.querySelector("#recommend-form").addEventListener("submit", async event
     brand_id: Number(data.get("brand_id")),
     category: data.get("category") === "shoes" ? "shoes" : data.get("category-choice"),
     fit_preference: data.get("fit_preference"),
+    measurement_input: getActiveMeasurementInput(),
   };
   submit.disabled = true;
   submit.setAttribute("aria-busy", "true");
@@ -903,6 +961,12 @@ function renderResult(result, shouldScroll = true) {
     result.chart_source.measurement_type === "garment"
       ? t("measurementTypeGarment")
       : t("measurementTypeBody");
+  const inputSummary =
+    result.chart_source.measurement_input === "garment_flat"
+      ? t("resultInputGarmentFlat")
+      : result.chart_source.measurement_type === "garment"
+        ? t("resultInputBody", result.chart_source.garment_ease_cm ?? 4)
+        : "";
   const effectiveDate = new Date(`${result.chart_source.updated}T00:00:00`);
   const updatedDate = Number.isNaN(effectiveDate.valueOf())
     ? result.chart_source.updated
@@ -928,6 +992,7 @@ function renderResult(result, shouldScroll = true) {
     ${conversions ? `<h3 class="h4 mt-3">${escapeHtml(t("equivalentSizes"))}</h3><div class="datagrid">${conversions}</div>` : ""}
     <p class="text-secondary small mt-3 mb-0">${escapeHtml(t("sourceHeading"))}: ${escapeHtml(sourceType)} · ${escapeHtml(t("regionLabel"))} ${escapeHtml(result.chart_source.region)}<br>
       ${escapeHtml(measureType)}<br>
+      ${inputSummary ? `${escapeHtml(inputSummary)}<br>` : ""}
       ${escapeHtml(t("effectiveDate"))} ${escapeHtml(updatedDate)}
       ${sourceUrl && !isSample ? `<br><a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("openSource"))}</a>` : ""}</p>
   `;

@@ -20,6 +20,7 @@ class SizeChart(models.Model):
     gender = models.CharField(max_length=32)
     region = models.CharField(max_length=32)
     measurement_type = models.CharField(max_length=32)
+    garment_ease_cm = models.DecimalField(max_digits=4, decimal_places=1, default=0)
     source_type = models.CharField(max_length=32)
     source_url = models.CharField(max_length=2048)
     effective_date = models.DateField()

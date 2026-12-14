@@ -52,6 +52,7 @@ def upsert_official_charts() -> None:
                 gender=spec.gender,
                 region=spec.region,
                 measurement_type=spec.measurement_type,
+                garment_ease_cm=spec.garment_ease_cm,
                 source_type="official",
                 source_url=spec.source_url,
                 effective_date=date(2026, 12, 11),
@@ -61,6 +62,7 @@ def upsert_official_charts() -> None:
             )
         else:
             chart.measurement_type = spec.measurement_type
+            chart.garment_ease_cm = spec.garment_ease_cm
             chart.source_type = "official"
             chart.status = "verified"
             chart.priority = 100

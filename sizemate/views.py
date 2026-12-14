@@ -100,6 +100,8 @@ def measurement_guide(request, brand_id: int):
                 brand_name=brand.name, category=category, gender=gender
             ),
             "chart_region": chart.region if chart is not None else None,
+            "allows_garment_input": chart is not None and chart.measurement_type == "garment",
+            "garment_ease_cm": float(chart.garment_ease_cm) if chart is not None else None,
         }
     )
 
@@ -121,7 +123,10 @@ def recommend(request):
     gender = payload.get("gender", "unisex")
     unit = payload.get("unit", "cm")
     fit_preference = payload.get("fit_preference", "regular")
+    measurement_input = payload.get("measurement_input", "body")
     measurements = dict(payload.get("measurements") or {})
+    if measurement_input not in {"body", "garment_flat"}:
+        return _json_error("Invalid measurement_input", 422)
 
     try:
         brand = Brand.objects.get(pk=brand_id)
@@ -146,6 +151,12 @@ def recommend(request):
     if picked is None:
         return _json_error("Verified chart not found", 404)
     chart = SizeChart.objects.filter(pk=picked.pk).prefetch_related("rows__measurements").first()
+    if measurement_input == "garment_flat" and chart.measurement_type != "garment":
+        return _json_error("Garment measurements are only supported for garment charts", 422)
+
+    garment_ease = float(chart.garment_ease_cm or 0)
+    if chart.measurement_type == "garment" and garment_ease <= 0:
+        garment_ease = 4.0
 
     chart_rows = []
     for row in chart.rows.all():
@@ -171,6 +182,8 @@ def recommend(request):
         category,
         fit_preference,
         chart.measurement_type,
+        measurement_input,
+        garment_ease,
     )
     recommendations = [item for item in recommendations if item["coverage"] >= 0.5]
     if not recommendations:
@@ -197,6 +210,8 @@ def recommend(request):
             "updated": chart.effective_date.isoformat(),
             "url": chart.source_url,
             "measurement_type": chart.measurement_type,
+            "measurement_input": measurement_input,
+            "garment_ease_cm": garment_ease if chart.measurement_type == "garment" else 0,
         },
             "recommendations": recommendations[:3],
             "note": note,

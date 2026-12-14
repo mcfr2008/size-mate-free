@@ -177,6 +177,8 @@ def test_measurement_guide_api_zara_garment(client):
     body = _json(response)
     assert body["guide_id"] == "garment_zara"
     assert body["measurement_type"] == "garment"
+    assert body["allows_garment_input"] is True
+    assert body["garment_ease_cm"] == 4.0
     assert body["source_url"].startswith("http")
 
 
@@ -232,6 +234,22 @@ def test_recommend_api_does_not_use_sample_chart(client):
     body = _json(response)
     assert "example.com" not in body["chart_source"]["url"]
     assert "basic-medium-weight-t-shirt" in body["chart_source"]["url"]
+
+
+def test_recommend_zara_garment_flat_skips_ease(client):
+    response = _post_json(client, "/api/v1/recommend", {
+        "gender": "women",
+        "unit": "cm",
+        "measurements": {"chest": 34, "waist": 33, "hip": 46},
+        "brand_id": _brand_id(client, "Zara"),
+        "category": "dress",
+        "fit_preference": "regular",
+        "measurement_input": "garment_flat",
+    })
+    assert response.status_code == 200
+    body = _json(response)
+    assert body["chart_source"]["measurement_input"] == "garment_flat"
+    assert body["recommendations"][0]["size"] == "XS"
 
 
 def test_recommend_zara_women_dress_uses_flat_garment_chart(client):
