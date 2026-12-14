@@ -192,6 +192,7 @@ Stack: **Django 5**, Jinja2, pandas (import ตาราง)
 | ล็อกอิน / auth | 📅 ยังไม่มี |
 | แสดง `measurement_type=garment` ในผลแนะนำ UI | ✅ |
 | วิธีวัดตามแบรนด์/หมวด (ก่อนกดแนะนำ) | ✅ |
+| แผนภาพจุดวัด + โหมด garment flat / ease ต่อหมวด Zara | ✅ |
 
 ## ❓ คำถามที่พบบ่อย
 

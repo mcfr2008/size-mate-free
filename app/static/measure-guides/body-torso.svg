@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200" role="img" aria-labelledby="title desc">
+  <title id="title">Body circumference guide</title>
+  <desc id="desc">Chest, waist, and hip measurement bands on a simple body outline</desc>
+  <g fill="none" stroke="#4a5568" stroke-width="2" stroke-linecap="round">
+    <path d="M60 18c12 0 14 14 14 22 0 6-4 11-10 12v6h4c8 2 14 10 16 22l6 38M60 18c-12 0-14 14-14 22 0 6 4 11 10 12v6h-4c-8 2-14 10-16 22l-6 38"/>
+    <path d="M44 80h32M40 114h40M38 148h44"/>
+  </g>
+  <g stroke-width="3">
+    <line x1="38" y1="80" x2="82" y2="80" stroke="#066fd1"/>
+    <line x1="34" y1="114" x2="86" y2="114" stroke="#d63939"/>
+    <line x1="32" y1="148" x2="88" y2="148" stroke="#74b816"/>
+  </g>
+  <text x="86" y="84" font-family="system-ui,sans-serif" font-size="9" fill="#066fd1">chest</text>
+  <text x="88" y="118" font-family="system-ui,sans-serif" font-size="9" fill="#d63939">waist</text>
+  <text x="90" y="152" font-family="system-ui,sans-serif" font-size="9" fill="#74b816">hip</text>
+</svg>
