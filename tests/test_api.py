@@ -98,6 +98,7 @@ def test_home_page_shows_research_progress_separately_from_app_charts():
     assert "https://www.nike.com/size-fit/womens-tops-alpha" in response.text
     assert "https://www.nike.com/size-fit/mens-tops-alpha" in response.text
     assert "https://www.levi.com/US/en_US/info/sizeguide" in response.text
+    assert "https://www.zara.com/th/en/long-satin-dress-p07871061.html" in response.text
     assert "https://www.zara.com/th/en/help-center/MySize" in response.text
     assert 'id="brand-source-filter"' in response.text
     assert 'data-source-filter="imported"' in response.text
