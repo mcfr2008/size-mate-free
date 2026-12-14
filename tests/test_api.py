@@ -93,7 +93,7 @@ def test_home_page_shows_research_progress_separately_from_app_charts():
     assert "sources-panel" in response.text
     assert 'data-i18n="sourcesTabImported"' in response.text
     assert "sources-slot-list" in response.text
-    assert "8/10" in response.text
+    assert "9/10" in response.text
     assert 'data-i18n="partialSampleNote"' in response.text
     assert "https://www.nike.com/size-fit/womens-tops-alpha" in response.text
     assert "https://www.nike.com/size-fit/mens-tops-alpha" in response.text
@@ -198,6 +198,29 @@ def test_recommend_uniqlo_uses_japan_body_chart():
     assert uniqlo_shoes.json()["chart_source"]["url"] == (
         "https://www.uniqlo.com/jp/ja/size/451108_size.html"
     )
+
+    cos_tops = client.post("/api/v1/recommend", json={
+        "gender": "men",
+        "unit": "cm",
+        "measurements": {"chest": 96, "waist": 84, "hip": 98},
+        "brand_id": _brand_id("COS"),
+        "category": "tops",
+        "fit_preference": "regular",
+    })
+    assert cos_tops.status_code == 200
+    assert cos_tops.json()["chart_source"]["url"] == (
+        "https://www.cos.com/ja-jp/customer-service/size-guide"
+    )
+
+    cos_shoes = client.post("/api/v1/recommend", json={
+        "gender": "women",
+        "unit": "cm",
+        "measurements": {"foot_length": 24.9},
+        "brand_id": _brand_id("COS"),
+        "category": "shoes",
+        "fit_preference": "regular",
+    })
+    assert cos_shoes.status_code == 200
 
 
 def test_recommend_uses_official_chart_for_matching_gender():

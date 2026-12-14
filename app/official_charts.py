@@ -562,6 +562,68 @@ def _waist_span(rows: tuple[tuple[int, float], ...]) -> tuple[tuple, ...]:
     return tuple(spans)
 
 
+def _cos_charts() -> list[OfficialChart]:
+    apparel_url = "https://www.cos.com/ja-jp/customer-service/size-guide"
+    men_tops = (
+        _body("XS", (84, 84), (72, 72), (86, 86)),
+        _body("S", (88, 92), (76, 80), (90, 94)),
+        _body("M", (96, 100), (84, 88), (98, 102)),
+        _body("L", (104, 108), (92, 96), (106, 110)),
+        _body("XL", (112, 112), (100, 100), (114, 114)),
+    )
+    women_body = (
+        _body("XS", (76, 80), (60, 64), (84, 88)),
+        _body("S", (84, 88), (68, 72), (92, 96)),
+        _body("M", (92, 96), (76, 80), (99, 102)),
+        _body("L", (100, 100), (85, 85), (105, 105)),
+    )
+    men_pants = tuple(
+        (label, tuple(measure for measure in measures if measure[0] != "chest"))
+        for label, measures in men_tops
+    )
+    women_pants = tuple(
+        (label, tuple(measure for measure in measures if measure[0] != "chest"))
+        for label, measures in women_body
+    )
+    women_shoes_url = "https://th.cos.com/th_en/size-guide-see"
+    women_shoe_pairs = (
+        (3.5, 22.9),
+        (4, 23.6),
+        (5, 24.2),
+        (6, 24.9),
+        (6.5, 25.2),
+        (7.5, 26.1),
+    )
+    men_shoes_url = "https://ae.cos.com/en/fragments/pdp/size-guide/size-guide-men"
+    men_shoe_pairs = (
+        (5, 24.3),
+        (6, 25.0),
+        (6.5, 25.6),
+        (7.5, 26.3),
+        (8, 26.9),
+        (9, 27.6),
+        (9.5, 28.3),
+        (10.5, 29.0),
+        (11, 29.5),
+        (12, 30.0),
+    )
+    women_shoe_rows = tuple(
+        _point(f"UK {_label(uk)}", cm) for uk, cm in women_shoe_pairs
+    )
+    men_shoe_rows = tuple(
+        _point(f"UK {_label(uk)}", cm) for uk, cm in men_shoe_pairs
+    )
+    return [
+        OfficialChart("COS", "tops", "men", "JP", apparel_url, men_tops),
+        OfficialChart("COS", "pants", "men", "JP", apparel_url, men_pants),
+        OfficialChart("COS", "tops", "women", "JP", apparel_url, women_body),
+        OfficialChart("COS", "pants", "women", "JP", apparel_url, women_pants),
+        OfficialChart("COS", "dress", "women", "JP", apparel_url, women_body),
+        OfficialChart("COS", "shoes", "women", "TH", women_shoes_url, women_shoe_rows),
+        OfficialChart("COS", "shoes", "men", "AE", men_shoes_url, men_shoe_rows),
+    ]
+
+
 def _uniqlo_jp_charts() -> list[OfficialChart]:
     men_url = "https://www.uniqlo.com/jp/ja/size/dimension_men.html"
     women_url = "https://www.uniqlo.com/jp/ja/size/dimension_women.html"
@@ -881,5 +943,6 @@ def official_charts() -> tuple[OfficialChart, ...]:
         *_asics_nz_charts(),
         *_levis_charts(),
         *_uniqlo_jp_charts(),
+        *_cos_charts(),
     ]
     return tuple(charts)
