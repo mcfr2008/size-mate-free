@@ -25,3 +25,29 @@ def body_from_worn_size(chart, size_label: str) -> dict[str, float] | None:
             value = max(0.0, value - ease)
         measurements[measurement.measure_key] = value
     return measurements
+
+
+def _published_ranges(chart, size_label: str) -> dict[str, dict[str, float]] | None:
+    row = next((item for item in chart.rows.all() if item.size_label == size_label), None)
+    if row is None:
+        return None
+    return {
+        measurement.measure_key: {
+            "min": round(float(measurement.min_value), 1),
+            "max": round(float(measurement.max_value), 1),
+        }
+        for measurement in row.measurements.all()
+    }
+
+
+def size_comparison(worn_chart, worn_label: str, target_chart, suggested_label: str, keys) -> list[dict]:
+    """Published centimetre ranges for the size that fits and the size to buy."""
+    worn = _published_ranges(worn_chart, worn_label)
+    suggested = _published_ranges(target_chart, suggested_label)
+    if not worn or not suggested:
+        return []
+    return [
+        {"key": key, "worn": worn[key], "suggested": suggested[key]}
+        for key in keys
+        if key in worn and key in suggested
+    ]

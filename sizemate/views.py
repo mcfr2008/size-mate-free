@@ -8,8 +8,8 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 from app.measurement_guides import resolve_how_to_measure_url, resolve_measurement_guide
 from app.services.converter import convert_shoe_size
-from app.services.known_fit import body_from_worn_size
-from app.services.recommender import Range, recommend_size
+from app.services.known_fit import body_from_worn_size, size_comparison
+from app.services.recommender import CATEGORY_WEIGHTS, Range, recommend_size
 from app.services.units import to_cm
 from sizemate.charts import pick_verified_chart
 from sizemate.home_context import build_home_context
@@ -159,21 +159,23 @@ def recommend(request):
         return _json_error("Brand not found", 404)
 
     known_fit_meta = None
+    worn_chart = None
+    worn_size_label = ""
     if known_fit:
         try:
             worn_brand = Brand.objects.get(pk=known_fit.get("brand_id"))
         except (Brand.DoesNotExist, TypeError, AttributeError):
             return _json_error("Brand not found", 404)
-        size_label = str(known_fit.get("size_label") or "")
+        worn_size_label = str(known_fit.get("size_label") or "")
         worn_picked = pick_verified_chart(brand_id=worn_brand.id, category=category, gender=gender)
         if worn_picked is None:
             return _json_error("Known chart not found", 404)
         worn_chart = SizeChart.objects.filter(pk=worn_picked.pk).prefetch_related("rows__measurements").first()
-        measurements = body_from_worn_size(worn_chart, size_label)
+        measurements = body_from_worn_size(worn_chart, worn_size_label)
         if measurements is None:
             return _json_error("Known size not found", 404)
         measurement_input = "body"
-        known_fit_meta = {"brand": worn_brand.name, "size": size_label}
+        known_fit_meta = {"brand": worn_brand.name, "size": worn_size_label}
     elif category == "shoes" and "foot_length" in measurements:
         measurements["foot_length"] = to_cm(measurements["foot_length"], unit)
     else:
@@ -236,6 +238,15 @@ def recommend(request):
         note = "ไม่มีไซต์ที่พอดี"
     elif len(recommendations) > 1 and abs(top["confidence"] - recommendations[1]["confidence"]) <= 10:
         note = f"อยู่ระหว่าง {recommendations[1]['size']} และ {top['size']}"
+
+    if known_fit_meta and worn_chart is not None and top["size"] != "Unknown":
+        known_fit_meta["comparison"] = size_comparison(
+            worn_chart,
+            worn_size_label,
+            chart,
+            top["size"],
+            CATEGORY_WEIGHTS[category],
+        )
 
     conversions = {}
     if category == "shoes" and measurements.get("foot_length"):

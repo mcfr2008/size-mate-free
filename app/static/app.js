@@ -32,6 +32,7 @@ const translations = {
     knownSizeLabel: "ไซส์ที่ใส่ได้",
     knownSizeEmpty: "ยังไม่มีตารางไซส์ในหมวดนี้",
     knownFitResult: (brand, size) => `เทียบจาก ${brand} ไซส์ ${size} ที่ใส่ได้อยู่แล้ว`,
+    knownCompareCaption: "ช่วงจากตารางไซส์ของแต่ละแบรนด์ หน่วยเซนติเมตร",
     bodyMeasurements: "สัดส่วนของคุณ",
     optionalMeasurements: "ไม่จำเป็นต้องกรอกทุกช่อง ระบบจะใช้เฉพาะข้อมูลที่กรอก",
     howToMeasure: "วิธีวัด",
@@ -336,6 +337,7 @@ const translations = {
     knownSizeLabel: "Size that fits",
     knownSizeEmpty: "No size chart for this category yet",
     knownFitResult: (brand, size) => `Based on ${brand} size ${size} that already fits`,
+    knownCompareCaption: "Ranges from each brand's size chart, in centimetres",
     bodyMeasurements: "Your measurements",
     optionalMeasurements: "You don't need to fill in every field. Only entered values are used.",
     howToMeasure: "How to measure",
@@ -1248,6 +1250,22 @@ function renderResult(result, shouldScroll = true) {
     ? result.chart_source.updated
     : effectiveDate.toLocaleDateString(language === "th" ? "th-TH" : "en-US", {day: "numeric", month: "short", year: "numeric"});
   const note = result.note ? localizedNote(result.note) : "";
+  const comparison = result.known_fit?.comparison || [];
+  const formatCm = value => {
+    const rounded = Math.round(Number(value) * 10) / 10;
+    return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+  };
+  const formatRange = range => `${formatCm(range.min)}–${formatCm(range.max)}`;
+  const comparisonRows = comparison.map(item => {
+    const label = t(DEFAULT_FIELD_LABEL_KEYS[item.key] || item.key);
+    return `<tr><td>${escapeHtml(label)}</td><td>${escapeHtml(formatRange(item.worn))}</td><td>${escapeHtml(formatRange(item.suggested))}</td></tr>`;
+  }).join("");
+  const comparisonTable = comparisonRows
+    ? `<div class="table-responsive mb-3"><table class="table table-sm table-vcenter card-table">
+        <thead><tr><th></th><th>${escapeHtml(result.known_fit.brand)} ${escapeHtml(result.known_fit.size)}</th><th>${escapeHtml(result.brand)} ${escapeHtml(bestSize)}</th></tr></thead>
+        <tbody>${comparisonRows}</tbody>
+      </table><p class="text-secondary small mb-0">${escapeHtml(t("knownCompareCaption"))}</p></div>`
+    : "";
   const brandInitial = escapeHtml(String(result.brand).trim().charAt(0).toUpperCase());
   const brandLogo = result.brand_logo_url
     ? `<span class="brand-logo-frame result-brand-logo" aria-hidden="true"><img class="brand-logo-image" src="${escapeHtml(result.brand_logo_url)}" alt=""><span class="brand-logo-fallback" hidden>${brandInitial}</span></span>`
@@ -1256,6 +1274,7 @@ function renderResult(result, shouldScroll = true) {
   content.innerHTML = `
     <div class="d-flex align-items-center gap-2 mb-3">${brandLogo}<div class="h3 mb-0">${escapeHtml(result.brand)}</div></div>
     ${result.known_fit ? `<div class="alert alert-azure mb-3">${escapeHtml(t("knownFitResult", result.known_fit.brand, result.known_fit.size))}</div>` : ""}
+    ${comparisonTable}
     ${note ? `<div class="alert alert-info">${escapeHtml(note)}</div>` : ""}
     ${isSample ? `<div class="alert alert-warning">${escapeHtml(t("sampleWarning"))}</div>` : ""}
     <div class="d-flex align-items-end justify-content-between gap-3 mb-3">
