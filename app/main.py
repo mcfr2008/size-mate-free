@@ -254,10 +254,25 @@ BRAND_RESEARCH = {
         ],
     },
     "Zara": {
-        "status": "checked",
-        "status_key": "researchCheckedStatus",
+        "status": "partial",
+        "status_key": "researchPartialStatus",
         "detail_key": "researchZaraDetail",
         "sources": [
+            {
+                "label_key": "researchZaraDressGarmentSource",
+                "label_th": "นำเข้าแล้ว: เดรส (flat garment cm)",
+                "url": "https://www.zara.com/th/en/long-satin-dress-p07871061.html",
+            },
+            {
+                "label_key": "researchZaraTopsGarmentSource",
+                "label_th": "นำเข้าแล้ว: เสื้อผู้หญิง (flat garment cm)",
+                "url": "https://www.zara.com/th/en/fitted-cotton-t-shirt-p06145101.html",
+            },
+            {
+                "label_key": "researchZaraPantsGarmentSource",
+                "label_th": "นำเข้าแล้ว: กางเกงผู้หญิง (flat garment cm)",
+                "url": "https://www.zara.com/th/en/cotton-pleated-trousers-p06145100.html",
+            },
             {
                 "label_key": "researchZaraThSource",
                 "label_th": "What's My Size — ไทย",
@@ -267,11 +282,6 @@ BRAND_RESEARCH = {
                 "label_key": "researchZaraMySizeSource",
                 "label_th": "What's My Size — ทางการ",
                 "url": "https://www.zara.com/ww/en/help-center/MySize",
-            },
-            {
-                "label_key": "researchZaraExampleDressSource",
-                "label_th": "ตัวอย่างสินค้า (Product Measurements cm) — เดรส",
-                "url": "https://www.zara.com/th/en/long-satin-dress-p07871061.html",
             },
         ],
     },

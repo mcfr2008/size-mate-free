@@ -93,7 +93,7 @@ def test_home_page_shows_research_progress_separately_from_app_charts():
     assert "sources-panel" in response.text
     assert 'data-i18n="sourcesTabImported"' in response.text
     assert "sources-slot-list" in response.text
-    assert "9/10" in response.text
+    assert "10/10" in response.text
     assert 'data-i18n="partialSampleNote"' in response.text
     assert "https://www.nike.com/size-fit/womens-tops-alpha" in response.text
     assert "https://www.nike.com/size-fit/mens-tops-alpha" in response.text
@@ -171,6 +171,36 @@ def test_recommend_api_does_not_use_sample_chart():
     })
     assert response.status_code == 404
     assert response.json()["detail"] == "Verified chart not found"
+
+
+def test_recommend_zara_women_dress_uses_flat_garment_chart():
+    response = client.post("/api/v1/recommend", json={
+        "gender": "women",
+        "unit": "cm",
+        "measurements": {"height": 165, "chest": 30, "waist": 29, "hip": 42},
+        "brand_id": _brand_id("Zara"),
+        "category": "dress",
+        "fit_preference": "regular",
+    })
+    assert response.status_code == 200
+    body = response.json()
+    assert "long-satin-dress-p07871061" in body["chart_source"]["url"]
+    assert body["recommendations"][0]["size"] == "XS"
+
+
+def test_recommend_zara_women_tops_uses_flat_garment_chart():
+    response = client.post("/api/v1/recommend", json={
+        "gender": "women",
+        "unit": "cm",
+        "measurements": {"height": 165, "chest": 40.5, "waist": 70, "hip": 95},
+        "brand_id": _brand_id("Zara"),
+        "category": "tops",
+        "fit_preference": "regular",
+    })
+    assert response.status_code == 200
+    body = response.json()
+    assert "fitted-cotton-t-shirt-p06145101" in body["chart_source"]["url"]
+    assert body["recommendations"][0]["size"] == "S"
 
 
 def test_recommend_uniqlo_uses_japan_body_chart():
