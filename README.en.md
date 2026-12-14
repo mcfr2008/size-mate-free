@@ -156,6 +156,14 @@ Stack: **Django 5**, Jinja2, pandas.
 | Env-based production settings | ✅ |
 | Auth / login | 📅 planned |
 
+## Source
+
+SizeMate is by **Kitipong Janpeng**. The canonical repository is [github.com/mcfr2008/size-mate-free](https://github.com/mcfr2008/size-mate-free).
+
+The MIT license is in `LICENSE`. `NOTICE` lists the credits a copy or derivative must keep. The site footer and `GET /api/v1/source` point at the same origin.
+
+The interface uses [Tabler](https://github.com/tabler/tabler) (MIT, The Tabler Authors). Tabler Icons and IBM Plex Sans Thai are credited in `NOTICE`.
+
 ## ❓ FAQ
 
 **Internet required?** For install and opening brand URLs; recommendations run locally.

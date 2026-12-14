@@ -208,6 +208,14 @@ Zara ใช้ **ความยาว/รอบเสื้อผ้าแบ�
 **ไซต์รองเท้าแปลงแล้วใช้ซื้อได้เลยไหม**
 ค่าแปลงเป็น **ประมาณการ** ไซต์จริงขึ้นกับรุ่นและแบรนด์ — ควรเทียบกับตารางสินค้าที่ซื้อ
 
+## 👤 ที่มาของโค้ด
+
+SizeMate เป็นงานของ **Kitipong Janpeng** ต้นทางที่ตรวจได้คือ [github.com/mcfr2008/size-mate-free](https://github.com/mcfr2008/size-mate-free)
+
+สัญญาอนุญาต MIT อยู่ใน `LICENSE` รายการเครดิตที่ต้องเก็บไว้เมื่อก็อปหรือเอาไปทำต่ออยู่ใน `NOTICE` หน้าเว็บและ `GET /api/v1/source` ชี้ที่เดียวกัน
+
+หน้าตาใช้ [Tabler](https://github.com/tabler/tabler) (MIT, The Tabler Authors) ไอคอน Tabler Icons และฟอนต์ IBM Plex Sans Thai ระบุลิขสิทธิ์ไว้ใน `NOTICE`
+
 ## 🖼️ โลโก้แบรนด์
 
 ไฟล์ SVG/PNG ใน `app/static/brands/` มาจาก Simple Icons, Wikimedia Commons และ favicon COS ตามที่ระบุใน commit ประวัติ — ใช้เพื่อระบุแบรนด์ใน UI เท่านั้น เครื่องหมายการค้าเป็นของเจ้าของแต่ละแบรนด์

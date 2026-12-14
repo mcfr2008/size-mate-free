@@ -1,0 +1,25 @@
+SizeMate
+Copyright (c) 2026 Kitipong Janpeng
+Canonical source: https://github.com/mcfr2008/size-mate-free
+
+SizeMate is licensed under the MIT License. See LICENSE.
+
+If you copy this project or build on it, keep this NOTICE and LICENSE in the
+copy. The author line and the canonical repository above are how a later
+reader checks that the code started from Kitipong Janpeng.
+
+Third-party pieces kept in this repository:
+
+- Tabler
+  Copyright (c) 2018-2026 The Tabler Authors
+  https://github.com/tabler/tabler
+  MIT License. See app/static/vendor/tabler/LICENSE
+
+- Tabler Icons
+  Copyright (c) 2020-2026 Paweł Kuna
+  https://github.com/tabler/tabler-icons
+  MIT License. See app/static/vendor/tabler-icons/LICENSE
+
+- IBM Plex Sans Thai
+  Copyright (c) 2017 IBM Corp. with Reserved Font Name "Plex"
+  SIL Open Font License 1.1. See app/static/vendor/ibm-plex-sans-thai/OFL.txt

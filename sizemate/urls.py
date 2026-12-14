@@ -4,6 +4,7 @@ from sizemate import views
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("api/v1/source", views.source_notice, name="source_notice"),
     path("api/v1/brands", views.list_brands, name="list_brands"),
     path("api/v1/brands/<int:brand_id>/charts", views.brand_charts, name="brand_charts"),
     path("api/v1/brands/<int:brand_id>/sizes", views.brand_sizes, name="brand_sizes"),

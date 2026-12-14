@@ -105,6 +105,21 @@ def test_new_brand_charts_keep_published_centimetres():
     assert ("chest", 90, 93) in lacoste_small[1]
 
 
+def test_source_notice_names_the_author_and_repository(client):
+    response = client.get("/api/v1/source")
+    body = _json(response)
+    assert response.status_code == 200
+    assert body["author"] == "Kitipong Janpeng"
+    assert body["repository"] == "https://github.com/mcfr2008/size-mate-free"
+    assert body["ui_template"]["name"] == "Tabler"
+    page = _text(client.get("/"))
+    assert "Kitipong Janpeng" in page
+    assert "https://github.com/mcfr2008/size-mate-free" in page
+    assert "https://github.com/tabler/tabler" in page
+    assert "Copyright (c) 2026 Kitipong Janpeng" in open("LICENSE", encoding="utf-8").read()
+    assert "Canonical source: https://github.com/mcfr2008/size-mate-free" in open("NOTICE", encoding="utf-8").read()
+
+
 def test_home_page(client):
     response = client.get("/")
     assert response.status_code == 200
