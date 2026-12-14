@@ -59,6 +59,13 @@ const translations = {
     guideFigureBody: "แผนภาพจุดวัดรอบอก เอว และสะโพก",
     guideFigureGarment: "แผนภาพเสื้อราบบนพื้น — ความกว้างและความยาว",
     guideFigureFoot: "แผนภาพวัดความยาวเท้าจากส้นถึงปลายนิ้ว",
+    legendChest: "รอบอก",
+    legendWaist: "รอบเอว",
+    legendHip: "รอบสะโพก",
+    legendGarmentWidth: "ความกว้าง (รอบอกราบ)",
+    legendGarmentLength: "ความยาวชิ้น",
+    legendFootLength: "ความยาวเท้า",
+    legendInsoleLength: "ความยาวชิ้น / ด้านใน",
     matchNoteFoot: "วัดความยาวเท้าเป็นเซนติเมตร แล้วเทียบกับตารางรองเท้าของแบรนด์",
     matchNoteFootGarment: "บางตารางรองเท้าอ้างถึงความยาวชิ้น — ยังกรอกความยาวเท้าจริงเหมือนเดิม",
     guideBodyStandard1: "สวมชุดชั้นในบางๆ ยืนตรง ผ่อนคลายหายใจตามปกติ",
@@ -316,6 +323,13 @@ const translations = {
     guideFootZara2: "Compare with the length Zara lists in that product’s Product Measurements.",
     guideFootZaraProduct1: "Copy the cm length from Product Measurements on the Zara shoe PDP.",
     guideFigureShoeInsole: "Diagram: interior product length from the PDP",
+    legendChest: "Chest",
+    legendWaist: "Waist",
+    legendHip: "Hip",
+    legendGarmentWidth: "Width (flat chest)",
+    legendGarmentLength: "Garment length",
+    legendFootLength: "Foot length",
+    legendInsoleLength: "Product / insole length",
     resultInputBody: ease => `Body input (+ ${ease} cm ease vs flat chart)`,
     resultInputGarmentFlat: "Flat product measurements (no ease)",
     guideGarmentZaraFlat1: "Copy cm from Zara Product Measurements on the PDP (chest/waist/hip as shown).",
@@ -599,6 +613,20 @@ const MEASURE_GUIDE_FIGURES = {
   shoe_insole: {src: "/static/measure-guides/shoe-insole.svg", altKey: "guideFigureShoeInsole"},
 };
 
+const FIGURE_LEGENDS = {
+  body: [
+    {dot: "chest", key: "legendChest"},
+    {dot: "waist", key: "legendWaist"},
+    {dot: "hip", key: "legendHip"},
+  ],
+  garment_flat: [
+    {dot: "width", key: "legendGarmentWidth"},
+    {dot: "length", key: "legendGarmentLength"},
+  ],
+  foot: [{dot: "foot", key: "legendFootLength"}],
+  shoe_insole: [{dot: "insole", key: "legendInsoleLength"}],
+};
+
 function t(key, ...args) {
   const value = translations[language][key] ?? translations.en[key] ?? key;
   return typeof value === "function" ? value(...args) : value;
@@ -632,6 +660,10 @@ function applyLanguage() {
     updateMeasurementInputLabels(lastMeasurementGuide.category === "shoes");
     renderGuidePanel("measure-guide", lastMeasurementGuide);
     renderGuidePanel("foot-measure-guide", lastMeasurementGuide);
+  } else {
+    document.querySelectorAll(".measure-guide-legend").forEach(el => {
+      el.hidden = true;
+    });
   }
 
   if (!resultCard.classList.contains("hidden")) {
@@ -759,6 +791,8 @@ function updateMeasureHintBanner(guide) {
 
 function updateGuideFigure(prefix, guide) {
   const img = document.getElementById(`${prefix}-figure`);
+  const caption = document.getElementById(`${prefix}-figure-caption`);
+  const legend = document.getElementById(`${prefix}-legend`);
   if (!img) return;
   let kind = "body";
   if (guide.category === "shoes") {
@@ -772,6 +806,20 @@ function updateGuideFigure(prefix, guide) {
   const meta = MEASURE_GUIDE_FIGURES[kind];
   img.src = meta.src;
   img.alt = t(meta.altKey);
+  if (caption) caption.textContent = t(meta.altKey);
+  const legendItems = FIGURE_LEGENDS[kind];
+  if (legend && legendItems?.length) {
+    legend.hidden = false;
+    legend.innerHTML = legendItems
+      .map(
+        item =>
+          `<li><span class="dot dot--${item.dot}" aria-hidden="true"></span>${escapeHtml(t(item.key))}</li>`,
+      )
+      .join("");
+  } else if (legend) {
+    legend.hidden = true;
+    legend.innerHTML = "";
+  }
 }
 
 function bindGuideLink(element, url, labelKey) {
