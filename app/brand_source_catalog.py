@@ -135,19 +135,19 @@ _RAW_BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
                 "tops",
                 "men",
                 "TH",
-                "https://www.zara.com/th/en/muscle-fit-t-shirt-p00722404.html",
+                "https://www.zara.com/th/en/basic-medium-weight-t-shirt--02-p01887411.html",
             ),
             (
                 "tops",
                 "women",
                 "TH",
-                "https://www.zara.com/th/en/asymmetric-polyamide-t-shirt-p03641870.html",
+                "https://www.zara.com/th/en/fitted-cotton-t-shirt-p06145101.html",
             ),
             (
                 "pants",
                 "men",
                 "TH",
-                "https://www.zara.com/th/en/man-trousers-l7370.html",
+                "https://www.zara.com/th/en/relaxed-fit-pleated-trousers-p05070805.html",
             ),
             (
                 "pants",
@@ -165,7 +165,7 @@ _RAW_BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
                 "shoes",
                 "men",
                 "TH",
-                "https://www.zara.com/th/en/man-shoes-l627.html",
+                "https://www.zara.com/th/en/leather-shoes-p12481820.html",
             ),
             (
                 "shoes",

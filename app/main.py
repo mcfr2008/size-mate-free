@@ -274,6 +274,26 @@ BRAND_RESEARCH = {
                 "url": "https://www.zara.com/th/en/cotton-pleated-trousers-p06145100.html",
             },
             {
+                "label_key": "researchZaraMenTopsGarmentSource",
+                "label_th": "นำเข้าแล้ว: เสื้อผู้ชาย (flat garment cm)",
+                "url": "https://www.zara.com/th/en/basic-medium-weight-t-shirt--02-p01887411.html",
+            },
+            {
+                "label_key": "researchZaraMenPantsGarmentSource",
+                "label_th": "นำเข้าแล้ว: กางเกงผู้ชาย (flat garment cm)",
+                "url": "https://www.zara.com/th/en/relaxed-fit-pleated-trousers-p05070805.html",
+            },
+            {
+                "label_key": "researchZaraWomenShoesGarmentSource",
+                "label_th": "นำเข้าแล้ว: รองเท้าผู้หญิง (usable length cm)",
+                "url": "https://www.zara.com/th/en/bow-heeled-shoes-p13237810.html",
+            },
+            {
+                "label_key": "researchZaraMenShoesGarmentSource",
+                "label_th": "นำเข้าแล้ว: รองเท้าผู้ชาย (usable length cm)",
+                "url": "https://www.zara.com/th/en/leather-shoes-p12481820.html",
+            },
+            {
                 "label_key": "researchZaraThSource",
                 "label_th": "What's My Size — ไทย",
                 "url": "https://www.zara.com/th/en/help-center/MySize",
