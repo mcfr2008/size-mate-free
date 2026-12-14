@@ -1,44 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-labelledby="title desc">
   <title id="title">Shoe interior length guide</title>
-  <desc id="desc">Product interior length from shoe measurements</desc>
+  <desc id="desc">Side view sneaker with interior length measurement</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f3f7fc"/>
-      <stop offset="100%" stop-color="#e9f0f8"/>
+      <stop offset="0%" stop-color="#f4f8fc"/>
+      <stop offset="100%" stop-color="#eaf1f9"/>
     </linearGradient>
-    <linearGradient id="upper" x1="80" y1="50" x2="240" y2="110">
-      <stop offset="0%" stop-color="#7a8fa8"/>
-      <stop offset="100%" stop-color="#566b82"/>
+    <linearGradient id="upper" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8eef5"/>
     </linearGradient>
-    <linearGradient id="insole" x1="60" y1="100" x2="260" y2="120">
-      <stop offset="0%" stop-color="#4aaeff"/>
+    <linearGradient id="insole" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2b9bff"/>
       <stop offset="100%" stop-color="#066fd1"/>
     </linearGradient>
-    <filter id="shoe-shadow">
-      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1e3a5f" flood-opacity="0.18"/>
+    <filter id="drop">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1a365d" flood-opacity="0.2"/>
     </filter>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <path d="M0,0 L8,4 L0,8 Z" fill="#e85d4c"/>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#e85d4c"/>
     </marker>
-    <marker id="arr-l" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto">
-      <path d="M8,0 L0,4 L8,8 Z" fill="#e85d4c"/>
+    <marker id="arrow-start" markerWidth="10" markerHeight="10" refX="2" refY="5" orient="auto">
+      <path d="M10,0 L0,5 L10,10 Z" fill="#e85d4c"/>
     </marker>
   </defs>
-  <rect width="320" height="180" rx="16" fill="url(#bg)"/>
-  <rect y="132" width="320" height="48" fill="#dde5ef"/>
-  <g filter="url(#shoe-shadow)">
-    <path fill="url(#upper)" opacity="0.85" stroke="#3d4f63" stroke-width="1.5"
-      d="M48 118c8-38 44-56 80-48 34 8 58 34 64 62 4 16-8 26-22 28H68c-14-2-22-14-18-30 2-8 0-16-2-24z"/>
-    <path fill="url(#insole)" stroke="#045aab" stroke-width="1.5"
-      d="M58 122c6-8 20-12 44-10 40 4 70 18 82 36 4 6-2 10-10 10H70c-6 0-14-4-12-12 2-8 0-16-2-24z" opacity="0.95"/>
-    <path fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 4" opacity="0.7"
-      d="M72 118c24-6 48-4 72 4 20 6 36 16 44 28"/>
+  <rect width="360" height="220" rx="16" fill="url(#bg)"/>
+  <ellipse cx="180" cy="198" rx="120" ry="10" fill="#d8e3ef" opacity="0.6"/>
+  <g filter="url(#drop)">
+    <!-- outsole -->
+    <path fill="#2d3748" stroke="#1a202c" stroke-width="1"
+      d="M58 162 L78 152 C130 140 220 142 278 155 L302 162 C308 166 302 172 288 174 L72 178 C62 178 54 172 58 162 Z"/>
+    <!-- midsole wedge -->
+    <path fill="#f7fafc" stroke="#cbd5e0" stroke-width="1.5"
+      d="M68 158 L82 148 C132 136 218 138 270 150 L292 158 L285 166 L75 170 Z"/>
+    <!-- upper -->
+    <path fill="url(#upper)" stroke="#64748b" stroke-width="2" stroke-linejoin="round"
+      d="M78 148 C82 95 110 62 160 52 C210 42 250 58 275 95 C288 118 292 142 285 158 L270 150 C248 118 200 98 155 102 C115 106 90 125 82 148 Z"/>
+    <!-- toe box reinforcement -->
+    <path fill="#edf2f7" stroke="#94a3b8" stroke-width="1"
+      d="M250 95 C265 110 275 130 272 148 C260 140 248 125 242 108 C238 98 244 92 250 95 Z"/>
+    <!-- heel counter -->
+    <path fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"
+      d="M78 148 C72 130 74 108 88 92 C96 108 94 128 90 145 Z"/>
+    <!-- brand stripe -->
+    <path d="M110 128 Q165 108 230 122" stroke="#066fd1" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.35"/>
+    <!-- laces -->
+    <g fill="#475569">
+      <circle cx="128" cy="78" r="4"/><circle cx="148" cy="72" r="4"/>
+      <circle cx="168" cy="68" r="4"/><circle cx="188" cy="70" r="4"/>
+    </g>
+    <path fill="none" stroke="#64748b" stroke-width="1.5" d="M128 78 L188 70"/>
+    <!-- visible insole / footbed -->
+    <path fill="url(#insole)" opacity="0.55" stroke="#045aab" stroke-width="1.5"
+      d="M86 150 C100 132 140 124 180 122 C220 120 258 130 272 148 C255 154 215 158 175 158 C135 158 100 156 86 150 Z"/>
   </g>
-  <rect x="52" y="142" width="216" height="18" rx="6" fill="#e85d4c" opacity="0.1"/>
-  <line x1="60" y1="151" x2="260" y2="151" stroke="#e85d4c" stroke-width="3" marker-start="url(#arr-l)" marker-end="url(#arr)"/>
-  <line x1="60" y1="136" x2="60" y2="166" stroke="#e85d4c" stroke-width="2"/>
-  <line x1="260" y1="136" x2="260" y2="166" stroke="#e85d4c" stroke-width="2"/>
-  <circle cx="36" cy="151" r="8" fill="#e85d4c"/>
-  <circle cx="284" cy="88" r="10" fill="#066fd1" opacity="0.15" stroke="#066fd1" stroke-width="2"/>
-  <circle cx="284" cy="88" r="4" fill="#066fd1"/>
+  <!-- interior length measure -->
+  <rect x="84" y="182" width="196" height="22" rx="6" fill="#e85d4c" opacity="0.12"/>
+  <line x1="92" y1="193" x2="272" y2="193" stroke="#e85d4c" stroke-width="3.5" marker-start="url(#arrow-start)" marker-end="url(#arrow)"/>
+  <line x1="92" y1="178" x2="92" y2="208" stroke="#e85d4c" stroke-width="2.5"/>
+  <line x1="272" y1="178" x2="272" y2="208" stroke="#e85d4c" stroke-width="2.5"/>
+  <line x1="92" y1="135" x2="92" y2="178" stroke="#e85d4c" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
+  <line x1="272" y1="125" x2="272" y2="178" stroke="#e85d4c" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
+  <circle cx="68" cy="193" r="9" fill="#e85d4c"/>
 </svg>

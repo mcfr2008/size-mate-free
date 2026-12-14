@@ -1,49 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 260" role="img" aria-labelledby="title desc">
   <title id="title">Flat garment measurement guide</title>
-  <desc id="desc">Shirt laid flat with width and length dimensions</desc>
+  <desc id="desc">T-shirt flat lay width and length</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f4f8fd"/>
-      <stop offset="100%" stop-color="#e8f0fa"/>
+      <stop offset="0%" stop-color="#f4f8fc"/>
+      <stop offset="100%" stop-color="#eaf1f9"/>
     </linearGradient>
-    <linearGradient id="fabric" x1="160" y1="50" x2="160" y2="180" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#e3edf9"/>
-    </linearGradient>
-    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1e3a5f" flood-opacity="0.12"/>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1e3a5f" flood-opacity="0.15"/>
     </filter>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <path d="M0,0 L8,4 L0,8 Z" fill="#066fd1"/>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#066fd1"/>
     </marker>
-    <marker id="arr-r" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto">
-      <path d="M8,0 L0,4 L8,8 Z" fill="#066fd1"/>
+    <marker id="arrow-l" markerWidth="10" markerHeight="10" refX="2" refY="5" orient="auto">
+      <path d="M10,0 L0,5 L10,10 Z" fill="#066fd1"/>
     </marker>
-    <marker id="arr-v" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto">
-      <path d="M0,0 L8,0 L4,8 Z" fill="#e85d4c"/>
+    <marker id="arrow-d" markerWidth="10" markerHeight="10" refX="5" refY="8" orient="auto">
+      <path d="M0,0 L10,0 L5,10 Z" fill="#e85d4c"/>
     </marker>
-    <marker id="arr-vt" markerWidth="8" markerHeight="8" refX="4" refY="2" orient="auto">
-      <path d="M4,8 L0,0 L8,0 Z" fill="#e85d4c"/>
+    <marker id="arrow-u" markerWidth="10" markerHeight="10" refX="5" refY="2" orient="auto">
+      <path d="M5,10 L0,0 L10,0 Z" fill="#e85d4c"/>
     </marker>
   </defs>
-  <rect width="320" height="240" rx="16" fill="url(#bg)"/>
-  <ellipse cx="160" cy="210" rx="100" ry="12" fill="#d8e3f0" opacity="0.5"/>
+  <rect width="340" height="260" rx="16" fill="url(#bg)"/>
+  <ellipse cx="170" cy="228" rx="110" ry="12" fill="#d8e3ef" opacity="0.55"/>
   <g filter="url(#shadow)">
-    <path fill="url(#fabric)" stroke="#066fd1" stroke-width="2" stroke-linejoin="round"
-      d="M72 72 L56 92 L56 178 Q160 188 264 178 L264 92 L248 72 Q200 58 160 58 Q120 58 72 72 Z"/>
-    <path fill="#d9e8f8" stroke="#7eb3e8" stroke-width="1.5" stroke-linejoin="round"
-      d="M72 72 Q160 48 248 72 L248 96 Q160 80 72 96 Z"/>
-    <path fill="none" stroke="#b8cfe8" stroke-width="1" d="M160 58 L160 178"/>
-    <ellipse cx="88" cy="82" rx="28" ry="10" fill="#eef4fc" stroke="#7eb3e8" stroke-width="1.2"/>
-    <ellipse cx="232" cy="82" rx="28" ry="10" fill="#eef4fc" stroke="#7eb3e8" stroke-width="1.2"/>
+    <path fill="#ffffff" stroke="#066fd1" stroke-width="2" stroke-linejoin="round"
+      d="M68 88 L42 118 L42 198 C170 212 298 198 298 198 L298 118 L272 88 C228 62 170 58 170 58 C112 58 112 58 68 88 Z"/>
+    <path fill="#e8f2fc" stroke="#7eb3e8" stroke-width="1.5"
+      d="M68 88 C170 48 272 88 272 88 L272 112 C170 88 68 112 68 112 Z"/>
+    <path fill="none" stroke="#cfe0f5" stroke-width="1" d="M170 58 V198"/>
+    <ellipse cx="95" cy="100" rx="32" ry="12" fill="#f0f6fc" stroke="#7eb3e8" stroke-width="1.2"/>
+    <ellipse cx="245" cy="100" rx="32" ry="12" fill="#f0f6fc" stroke="#7eb3e8" stroke-width="1.2"/>
+    <circle cx="170" cy="72" r="6" fill="#066fd1" opacity="0.2"/>
   </g>
-  <!-- width -->
-  <line x1="48" y1="128" x2="96" y2="128" stroke="#066fd1" stroke-width="2.5" marker-start="url(#arr-r)" marker-end="url(#arr)"/>
-  <line x1="224" y1="128" x2="272" y2="128" stroke="#066fd1" stroke-width="2.5" marker-start="url(#arr-r)" marker-end="url(#arr)"/>
-  <rect x="130" y="116" width="60" height="24" rx="8" fill="#066fd1" opacity="0.1"/>
-  <!-- length -->
-  <line x1="296" y1="88" x2="296" y2="168" stroke="#e85d4c" stroke-width="2.5" marker-start="url(#arr-vt)" marker-end="url(#arr-v)"/>
-  <rect x="284" y="116" width="24" height="40" rx="6" fill="#e85d4c" opacity="0.1"/>
-  <circle cx="40" cy="128" r="7" fill="#066fd1"/>
-  <circle cx="296" cy="78" r="7" fill="#e85d4c"/>
+  <line x1="32" y1="142" x2="92" y2="142" stroke="#066fd1" stroke-width="3" marker-start="url(#arrow-l)" marker-end="url(#arrow)"/>
+  <line x1="248" y1="142" x2="308" y2="142" stroke="#066fd1" stroke-width="3" marker-start="url(#arrow-l)" marker-end="url(#arrow)"/>
+  <line x1="314" y1="95" x2="314" y2="195" stroke="#e85d4c" stroke-width="3" marker-start="url(#arrow-u)" marker-end="url(#arrow-d)"/>
+  <circle cx="22" cy="142" r="8" fill="#066fd1"/>
+  <circle cx="322" cy="88" r="8" fill="#e85d4c"/>
 </svg>
