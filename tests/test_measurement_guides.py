@@ -1,6 +1,6 @@
 import pytest
 
-from app.measurement_guides import resolve_measurement_guide
+from app.measurement_guides import resolve_how_to_measure_url, resolve_measurement_guide
 
 
 @pytest.mark.parametrize(
@@ -24,3 +24,10 @@ def test_resolve_measurement_guide(brand, category, gender, measurement_type, gu
         assert meta.field_labels.get("chest") == chest_key
     else:
         assert "chest" not in meta.field_labels
+
+
+def test_resolve_how_to_measure_url_nike_women_tops():
+    url = resolve_how_to_measure_url(
+        brand_name="Nike", category="tops", gender="women"
+    )
+    assert "womens-tops-alpha" in url

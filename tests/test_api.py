@@ -190,6 +190,33 @@ def test_measurement_guide_api_nike_women_bust(client):
     body = _json(response)
     assert body["guide_id"] == "body_nike_women"
     assert body["field_labels"]["chest"] == "bustLabel"
+    assert "womens-tops-alpha" in body["how_to_measure_url"]
+
+
+def test_measurement_guide_api_uniqlo_measure_page(client):
+    uniqlo_id = _brand_id(client, "Uniqlo")
+    response = client.get(
+        f"/api/v1/brands/{uniqlo_id}/measurement-guide",
+        {"category": "tops", "gender": "men"},
+    )
+    assert response.status_code == 200
+    body = _json(response)
+    assert "uniqlo.com" in body["how_to_measure_url"]
+    assert "measurement" in body["how_to_measure_url"]
+
+
+def test_measurement_guide_without_verified_chart_still_returns_guide(client):
+    nike_id = _brand_id(client, "Nike")
+    response = client.get(
+        f"/api/v1/brands/{nike_id}/measurement-guide",
+        {"category": "dress", "gender": "kids"},
+    )
+    assert response.status_code == 200
+    body = _json(response)
+    assert body["chart_available"] is False
+    assert body["source_url"] is None
+    assert body["guide_id"]
+    assert body["how_to_measure_url"]
 
 
 def test_recommend_api_does_not_use_sample_chart(client):

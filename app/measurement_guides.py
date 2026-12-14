@@ -93,6 +93,37 @@ def _body_field_labels(gender: str) -> dict[str, str]:
     return labels
 
 
+def resolve_how_to_measure_url(*, brand_name: str, category: str, gender: str) -> str | None:
+    """Official brand pages that explain how to measure (may differ from imported chart URL)."""
+    slot = (category, gender)
+    nike: dict[tuple[str, str], str] = {
+        ("tops", "women"): "https://www.nike.com/size-fit/womens-tops-alpha",
+        ("tops", "men"): "https://www.nike.com/size-fit/mens-tops-alpha",
+        ("tops", "unisex"): "https://www.nike.com/size-fit/mens-tops-alpha",
+        ("pants", "women"): "https://www.nike.com/size-fit/womens-bottoms-alpha",
+        ("pants", "men"): "https://www.nike.com/size-fit/mens-bottoms-alpha",
+        ("dress", "women"): "https://www.nike.com/size-fit/womens-skirt-dress",
+        ("shoes", "men"): "https://www.nike.com/size-fit/mens-footwear",
+        ("shoes", "women"): "https://www.nike.com/size-fit/womens-footwear",
+        ("shoes", "unisex"): "https://www.nike.com/size-fit/unisex-shoes",
+    }
+    if brand_name in {"Nike", "Jordan"}:
+        return nike.get(slot) or "https://www.nike.com/size-fit"
+
+    static: dict[str, str] = {
+        "Uniqlo": "https://www.uniqlo.com/th/en/special-feature/measurement",
+        "Adidas": "https://www.adidas.com/us/help/size_charts",
+        "ASICS": "https://www.asics.com/gb/en-gb/customer-service/size-fit-guide/",
+        "New Balance": "https://www.newbalance.com/size-guide/",
+        "Levi's": "https://www.levi.com/US/en_US/help/size-guide",
+        "H&M": "https://www2.hm.com/en_us/customer-service/sizeguide.html",
+        "COS": "https://www.cos.com/en/customer-service/size-guide",
+        "Puma": "https://www.puma.com/us/en/help/size-charts",
+        "Zara": "https://www.zara.com/th/en/help/size-guide",
+    }
+    return static.get(brand_name)
+
+
 GUIDE_STEP_KEYS: dict[str, tuple[str, ...]] = {
     "body_standard": (
         "guideBodyStandard1",
