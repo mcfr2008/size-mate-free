@@ -1,35 +1,212 @@
-# SizeMate
+# 👕 SizeMate Free
 
-ระบบแนะนำไซต์เสื้อผ้าและรองเท้า รวมการแปลงไซต์ข้ามภูมิภาค รองรับภาษาไทยและอังกฤษ
+**ภาษาไทย** · [English](README.en.md)
 
-## เริ่มใช้งาน
+### ใส่สัดส่วนร่างกายแล้วได้ไซต์แนะนำจากตารางทางการของแบรนด์ — ไทย/อังกฤษในหน้าเดียว
+
+ใช้เทียบไซต์เสื้อ กางเกง เดรส และรองเท้าจาก **10 แบรนด์** ที่นำเข้าตารางที่ระบุหน่วยชัดเจนแล้ว
+รองรับการแปลงไซต์รองเท้าข้ามภูมิภาค และแสดงแหล่งอ้างอิงบนหน้าเว็บว่าหมวดไหนมีตารางยืนยันแล้ว (**7 หมวดต่อแบรนด์**)
+
+## 💡 ช่วยเรื่องอะไร
+
+ตารางไซต์ออนไลน์ของแต่ละแบรนด์อยู่คนละที่ บางแบรนด์ (เช่น Zara) ให้เฉพาะ **Product Measurements ต่อสินค้า** ไม่มีตารางร่างกายกลาง
+SizeMate **เก็บเฉพาะตัวเลขที่คัดลอกจากแหล่งทางการ** แล้วใช้แนะนำไซต์ — หมวดที่ยังไม่มีตารางยืนยันจะไม่ถูกแนะนำ
+
+| สถานการณ์ | SizeMate ทำอะไร |
+| --- | --- |
+| ซื้อเสื้อ Nike ออนไลน์ | แนะนำไซต์จากตาราง Nike US ตามรอบอก/เอว |
+| เทียบรองเท้า Adidas กับความยาวเท้า | แนะนำไซต์และแปลง US/UK/EU/JP คร่าวๆ |
+| ดูว่าแบรนด์ไหนนำเข้าครบ | หน้าแหล่งข้อมูลแสดง **X/7** ต่อแบรนด์ และลิงก์ตัวอย่างสินค้า |
+| Zara เดรส/เสื้อผ้า | ใช้ **flat garment cm** จาก PDP ตัวอย่าง (ไม่ใช่ตารางร่างกายกลาง) |
+
+## 🗺️ ทำงานยังไง
+
+```mermaid
+flowchart LR
+    A["📏 สัดส่วน<br/>ผู้ใช้ cm"] --> B["🏷️ เลือกแบรนด์<br/>หมวด เพศ"]
+    B --> C["📋 ตารางยืนยัน<br/>official / garment"]
+    C --> D(["✅ ไซต์แนะนำ<br/>+ ลิงก์ต้นทาง"])
+```
+
+ข้อมูลตัวอย่าง (`example.com`) เก็บใน DB เพื่อ dev เท่านั้น **ไม่ถูกใช้แนะนำไซต์**
+
+## 👋 อยากทำอะไร
+
+| อยากทำอะไร | ไปที่ |
+| --- | --- |
+| 🚀 **ลองบนเครื่อง** ไม่ต้องตั้งค่ามาก | [ลองใช้ใน 3 ขั้น](#try) |
+| 🌐 **เปิดหน้าเว็บ** แนะนำไซต์ | [หน้าเว็บ](#web) |
+| 🧩 **เรียก API** จากโปรแกรมอื่น | [เชื่อมกับโปรแกรมอื่น](#connect) |
+| 📊 **ดูแบรนด์ที่นำเข้าแล้ว** | [แบรนด์และความครอบคลุม](#brands) |
+| 🧪 **รันเทสต์** | [ทดสอบ](#tests) |
+| 🏗️ **โครงสร้างโค้ด** | [โครงโปรเจกต์](#structure) |
+
+<a id="try"></a>
+
+## ⚡ ลองใช้ใน 3 ขั้น
+
+ใช้กับ **Mac หรือ Linux** (Windows ใช้ได้ถ้ามี Python 3.11+ และ Git) แนะนำ **Python 3.12**
+
+**1. โหลดโปรแกรม** ถ้ามีโฟลเดอร์นี้อยู่แล้ว ข้ามไปขั้นที่ 2 ได้เลย
 
 ```bash
+git clone https://github.com/mcfr2008/size-mate-free.git ~/size-mate-free
+```
+
+✅ มีโฟลเดอร์ `size-mate-free` ในเครื่อง
+
+**2. ติดตั้งและเปิดเซิร์ฟเวอร์**
+
+```bash
+cd ~/size-mate-free
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[test]"
-uvicorn app.main:app --reload
+python manage.py migrate
+python manage.py runserver
 ```
 
-เปิด [http://127.0.0.1:8000](http://127.0.0.1:8000)
+หรือใช้สคริปต์ (จะหยุดโปรเซสบนพอร์ต 8000 ก่อน):
 
-## API
+```bash
+./scripts/restart-dev.sh
+```
 
-- `GET /api/v1/brands?q=uni`
-- `GET /api/v1/brands/{id}/charts`
-- `POST /api/v1/recommend`
-- `GET /api/v1/convert?category=shoes&from=US&size=9&gender=men`
-- `POST /api/v1/feedback`
-- `POST /api/v1/admin/charts/import`
+✅ เห็นข้อความว่า Django development server ที่พอร์ต **8000**
 
-เอกสาร Swagger: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+**3. เปิดเบราว์เซอร์**
 
-## โลโก้แบรนด์
+เข้า <http://127.0.0.1:8000> เลือกแบรนด์ หมวด เพศ กรอกสัดส่วน แล้วกดแนะนำไซต์
 
-ไฟล์ SVG ของ Uniqlo, Nike, Adidas, Zara, New Balance และ Puma มาจาก Simple Icons 16.40.0 ภายใต้ CC0 1.0 ส่วน ASICS, H&M และ Levi's ใช้ไฟล์เวกเตอร์ public domain จาก [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Asics_Logo.svg), [H&M](https://commons.wikimedia.org/wiki/File:H%26M-Logo.svg) และ [Levi's](https://commons.wikimedia.org/wiki/File:Levi%27s_logo.svg) ตามลำดับ; COS ดัดแปลงจาก favicon ของเว็บไซต์ทางการเป็น PNG พื้นโปร่งใส โลโก้และเครื่องหมายการค้าเป็นของเจ้าของแต่ละแบรนด์ และใช้ใน SizeMate เพื่อระบุแบรนด์เท่านั้น
+✅ ได้ผลแนะนำพร้อมลิงก์ตารางต้นทาง (ถ้ามีตารางยืนยันสำหรับหมวดนั้น)
 
-## Tests
+ถ้าจะปิดโปรแกรม ให้กลับไปที่ Terminal แล้วกด `Ctrl+C`
+
+> [!WARNING]
+> นี่คือ **โหมดพัฒนา / ทดลอง** (`DEBUG=True`, คีย์ลับใน repo)
+> **อย่าเปิดให้อินเทอร์เน็ตเข้าตรงๆ** ก่อนตั้งค่า production ที่ถูกต้อง
+
+<a id="web"></a>
+
+## 🌐 หน้าเว็บ
+
+- สลับภาษา **ไทย / English** ได้ในหน้าเดียวกัน
+- แผง **แหล่งอ้างอิงข้อมูล** แยกลิงก์แคตตาล็อกกับตารางที่นำเข้าจริง
+- KPI แบรนด์ที่มีอย่างน้อย 1 หมวดยืนยัน: ปัจจุบัน **10/10** แบรนด์
+
+<a id="connect"></a>
+
+## 🧩 เชื่อมกับโปรแกรมอื่น
+
+REST API บนพอร์ตเดียวกับหน้าเว็บ (ค่าเริ่มต้น `8000`)
+
+```mermaid
+sequenceDiagram
+    participant C as 💻 ไคลเอนต์
+    participant S as 👕 SizeMate
+    C->>S: GET /api/v1/brands
+    S-->>C: รายชื่อแบรนด์ + logo
+    C->>S: POST /api/v1/recommend
+    S-->>C: ไซต์แนะนำ + chart_source.url
+```
+
+ตัวอย่างแนะนำไซต์เสื้อ (ไม่ต้อง CSRF เพราะ API ตั้ง `csrf_exempt`):
+
+```bash
+curl -s http://127.0.0.1:8000/api/v1/brands | python3 -m json.tool | head
+
+curl -s http://127.0.0.1:8000/api/v1/recommend \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "gender": "women",
+    "unit": "cm",
+    "measurements": {"height": 165, "chest": 90, "waist": 74, "hip": 98},
+    "brand_id": 1,
+    "category": "tops",
+    "fit_preference": "regular"
+  }'
+```
+
+> แทน `brand_id` ด้วยค่าจริงจาก `/api/v1/brands` (ลำดับ id อาจต่างกันตาม DB)
+
+| เส้นทาง | คำอธิบาย |
+| --- | --- |
+| `GET /api/v1/brands?q=` | ค้นหาแบรนด์ |
+| `GET /api/v1/brands/{id}/charts` | ตารางที่ผูกกับแบรนด์ |
+| `POST /api/v1/recommend` | แนะนำไซต์ |
+| `GET /api/v1/convert?category=shoes&from=US&size=9&gender=men` | แปลงไซต์รองเท้าคร่าวๆ |
+| `POST /api/v1/feedback` | รับ feedback (เก็บใน memory / stub) |
+| `POST /api/v1/admin/charts/import` | นำเข้า CSV/XLSX (ไม่มี auth ในโหมด dev) |
+
+<a id="brands"></a>
+
+## 📊 แบรนด์และความครอบคลุม
+
+หมวดมาตรฐาน **7 ช่องต่อแบรนด์:** เสื้อชาย/หญิง กางเกงชาย/หญิง เดรสหญิง รองเท้าชาย/หญิง
+
+| แบรนด์ | หมายเหตุสำคัญ |
+| --- | --- |
+| Nike, Adidas, H&M, PUMA, Levi's, New Balance, ASICS, COS, Uniqlo | ตารางกลาง/ทางการตาม region ที่ระบุในแหล่งข้อมูล |
+| Zara | **7/7** จาก Product Measurements บน PDP ตัวอย่าง (เสื้อผ้า flat cm, รองเท้า usable length cm) — ไม่ใช่ตารางร่างกายกลาง |
+
+นโยบายนำเข้า: ดูหัวข้อใน `app/official_charts.py` — **ไม่เดาตัวเลข** ถ้าแหล่งไม่ระบุหน่วย
+
+<a id="tests"></a>
+
+## 🧪 ทดสอบ
 
 ```bash
 pytest -q
 ```
+
+รองรับ `pytest-django` (`DJANGO_SETTINGS_MODULE=config.settings`)
+
+<a id="structure"></a>
+
+## 🏗️ โครงโปรเจกต์
+
+| โฟลเดอร์ | หน้าที่ |
+| --- | --- |
+| `config/` | Django settings, URL หลัก |
+| `sizemate/` | Models, views, seed, migrations |
+| `app/official_charts.py` | ตารางทางการ (Python) |
+| `app/brand_source_catalog.py` | ลิงก์แคตตาล็อกต่อหมวด |
+| `app/services/` | แนะนำไซต์ แปลงหน่วย รองเท้า |
+| `app/templates/` + `app/static/` | UI (Jinja2 + Tabler) |
+| `sizemate.db` | SQLite (สร้าง/อัปเดตเมื่อ migrate + seed) |
+
+Stack: **Django 5**, Jinja2, pandas (import ตาราง)
+
+## 📍 ตอนนี้ทำถึงไหนแล้ว
+
+| ส่วน | สถานะ |
+| --- | --- |
+| หน้าเว็บแนะนำไซต์ ไทย/อังกฤษ | ✅ ใช้ได้ |
+| 10 แบรนด์ มีตารางยืนยันอย่างน้อย 1 หมวด | ✅ |
+| Zara ครบ 7 หมวด (garment / product PD) | ✅ |
+| ย้ายจาก FastAPI มา Django | ✅ |
+| ล็อกอิน / production hardening | 📅 ยังไม่มี |
+| แสดง `measurement_type=garment` ในผลแนะนำ UI | ✅ |
+
+## ❓ คำถามที่พบบ่อย
+
+**ต้องต่ออินเทอร์เน็ตไหม**
+ต้องต่อตอน `pip install` และเวลาเปิดลิงก์แบรนด์ในเบราว์เซอร์ การแนะนำไซต์ทำงานบนเครื่องคุณ
+
+**ทำไมแนะนำ Zara แล้วตัวเลขดูเหมือนเสื้อ ไม่ใช่ร่างกาย**
+Zara ใช้ **ความยาว/รอบเสื้อผ้าแบบวัดราบ (flat)** จากหน้าสินค้า ระบบใช้ `measurement_type=garment` และ ease ~4 cm ใน logic แนะนำ
+
+**ไซต์รองเท้าแปลงแล้วใช้ซื้อได้เลยไหม**
+ค่าแปลงเป็น **ประมาณการ** ไซต์จริงขึ้นกับรุ่นและแบรนด์ — ควรเทียบกับตารางสินค้าที่ซื้อ
+
+## 🖼️ โลโก้แบรนด์
+
+ไฟล์ SVG/PNG ใน `app/static/brands/` มาจาก Simple Icons, Wikimedia Commons และ favicon COS ตามที่ระบุใน commit ประวัติ — ใช้เพื่อระบุแบรนด์ใน UI เท่านั้น เครื่องหมายการค้าเป็นของเจ้าของแต่ละแบรนด์
+
+## 📚 เอกสารเพิ่มเติม
+
+| เอกสาร | มีอะไร |
+| --- | --- |
+| [README.en.md](README.en.md) | English overview |
+| [research_notes/ตารางไซต์แบรนด์สากล/](research_notes/ตารางไซต์แบรนด์สากล/) | บันทึกค้นคว้าตารางแบรนด์ |
+| [Handoff/Markdown.md](Handoff/Markdown.md) | บริบท MVP / API เดิม |

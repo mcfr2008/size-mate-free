@@ -10,4 +10,4 @@ if command -v lsof >/dev/null 2>&1; then
     sleep 1
   fi
 fi
-exec uvicorn app.main:app --reload --host 127.0.0.1 --port "$PORT"
+exec python manage.py runserver "127.0.0.1:${PORT}"

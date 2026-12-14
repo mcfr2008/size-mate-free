@@ -189,6 +189,8 @@ const translations = {
     regionLabel: "ประเทศ/ภูมิภาค",
     effectiveDate: "มีผลตั้งแต่",
     openSource: "เปิดแหล่งข้อมูล",
+    measurementTypeBody: "ตารางร่างกาย (body)",
+    measurementTypeGarment: "ตารางเสื้อผ้าราบ (garment) — เปรียบเทียบกับขนาดชิ้น ไม่ใช่รอบร่างกายโดยตรง",
     sampleWarning: "ข้อมูลนี้เป็นตัวอย่างสำหรับทดลองใช้ ไม่ใช่ตารางไซต์ที่แบรนด์รับรอง",
     noGoodFit: "ไม่พบไซต์ที่พอดี",
     betweenSizes: (first, second) => `อยู่ระหว่างไซต์ ${first} และ ${second}`,
@@ -394,6 +396,8 @@ const translations = {
     regionLabel: "Region",
     effectiveDate: "Effective from",
     openSource: "Open source",
+    measurementTypeBody: "Body measurements chart",
+    measurementTypeGarment: "Flat garment chart — compares to garment dimensions, not body directly",
     sampleWarning: "This is sample data for trying the app, not a brand-verified size chart.",
     noGoodFit: "No close size match was found.",
     betweenSizes: (first, second) => `Between sizes ${first} and ${second}.`,
@@ -682,6 +686,10 @@ function renderResult(result, shouldScroll = true) {
     user_submitted: t("sourceUser"),
   };
   const sourceType = isSample ? t("sourceSample") : (sourceTypes[result.chart_source.type] || t("sourceUnknown"));
+  const measureType =
+    result.chart_source.measurement_type === "garment"
+      ? t("measurementTypeGarment")
+      : t("measurementTypeBody");
   const effectiveDate = new Date(`${result.chart_source.updated}T00:00:00`);
   const updatedDate = Number.isNaN(effectiveDate.valueOf())
     ? result.chart_source.updated
@@ -706,6 +714,7 @@ function renderResult(result, shouldScroll = true) {
     ${rows ? `<div class="list-group list-group-flush">${rows}</div>` : ""}
     ${conversions ? `<h3 class="h4 mt-3">${escapeHtml(t("equivalentSizes"))}</h3><div class="datagrid">${conversions}</div>` : ""}
     <p class="text-secondary small mt-3 mb-0">${escapeHtml(t("sourceHeading"))}: ${escapeHtml(sourceType)} · ${escapeHtml(t("regionLabel"))} ${escapeHtml(result.chart_source.region)}<br>
+      ${escapeHtml(measureType)}<br>
       ${escapeHtml(t("effectiveDate"))} ${escapeHtml(updatedDate)}
       ${sourceUrl && !isSample ? `<br><a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("openSource"))}</a>` : ""}</p>
   `;

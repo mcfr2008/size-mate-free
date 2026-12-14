@@ -1,19 +1,28 @@
-from fastapi.testclient import TestClient
+import json
+import mimetypes
 
-from app.database import SessionLocal
-from app.main import app
-from app.models import SizeChart
+import pytest
+from django.contrib.staticfiles import finders
+from django.test import Client
+
 from app.brand_source_catalog import CATALOG_SLOTS, catalog_link_count, catalog_slot_keys
-from app.seed import BRAND_NAMES, seed_database
+from app.seed import BRAND_NAMES
+from sizemate.models import SizeChart
 
 
-def setup_module():
-    db = SessionLocal()
-    seed_database(db)
-    db.close()
+pytestmark = pytest.mark.django_db
 
 
-client = TestClient(app)
+def _text(response) -> str:
+    return response.content.decode()
+
+
+def _json(response):
+    return json.loads(response.content)
+
+
+def _post_json(client, path: str, payload: dict):
+    return client.post(path, data=json.dumps(payload), content_type="application/json")
 
 
 def test_home_template_tolerates_missing_catalog_context():
@@ -76,38 +85,38 @@ def test_every_brand_covers_all_catalog_slots():
         assert catalog_slot_keys(name) == required, name
 
 
-def test_home_page():
+def test_home_page(client):
     response = client.get("/")
     assert response.status_code == 200
-    assert "SizeMate" in response.text
+    assert "SizeMate" in _text(response)
 
 
-def test_home_page_shows_research_progress_separately_from_app_charts():
+def test_home_page_shows_research_progress_separately_from_app_charts(client):
     response = client.get("/")
 
     assert response.status_code == 200
-    assert 'id="data-sources"' in response.text
-    assert 'id="data-sources-panel"' in response.text
-    assert 'id="data-sources-toggle"' in response.text
-    assert 'data-i18n="sourcesLead"' in response.text
-    assert "sources-panel" in response.text
-    assert 'data-i18n="sourcesTabImported"' in response.text
-    assert "sources-slot-list" in response.text
-    assert "10/10" in response.text
-    assert 'data-i18n="partialSampleNote"' in response.text
-    assert "https://www.nike.com/size-fit/womens-tops-alpha" in response.text
-    assert "https://www.nike.com/size-fit/mens-tops-alpha" in response.text
-    assert "https://www.levi.com/US/en_US/info/sizeguide" in response.text
-    assert "https://www.zara.com/th/en/long-satin-dress-p07871061.html" in response.text
-    assert "https://www.zara.com/th/en/help-center/MySize" in response.text
-    assert 'id="brand-source-filter"' in response.text
-    assert 'data-source-filter="imported"' in response.text
-    assert 'data-i18n="officialLinksTotal"' in response.text
-    assert 'data-i18n="researchZaraDetail"' in response.text
-    assert response.text.count("sources-brand-item") == 10
+    assert 'id="data-sources"' in _text(response)
+    assert 'id="data-sources-panel"' in _text(response)
+    assert 'id="data-sources-toggle"' in _text(response)
+    assert 'data-i18n="sourcesLead"' in _text(response)
+    assert "sources-panel" in _text(response)
+    assert 'data-i18n="sourcesTabImported"' in _text(response)
+    assert "sources-slot-list" in _text(response)
+    assert "10/10" in _text(response)
+    assert 'data-i18n="partialSampleNote"' in _text(response)
+    assert "https://www.nike.com/size-fit/womens-tops-alpha" in _text(response)
+    assert "https://www.nike.com/size-fit/mens-tops-alpha" in _text(response)
+    assert "https://www.levi.com/US/en_US/info/sizeguide" in _text(response)
+    assert "https://www.zara.com/th/en/long-satin-dress-p07871061.html" in _text(response)
+    assert "https://www.zara.com/th/en/help-center/MySize" in _text(response)
+    assert 'id="brand-source-filter"' in _text(response)
+    assert 'data-source-filter="imported"' in _text(response)
+    assert 'data-i18n="officialLinksTotal"' in _text(response)
+    assert 'data-i18n="researchZaraDetail"' in _text(response)
+    assert _text(response).count("sources-brand-item") == 10
 
 
-def test_brand_logos_are_served_from_local_assets():
+def test_brand_logos_are_served_from_local_assets(client):
     response = client.get("/api/v1/brands")
     assert response.status_code == 200
     expected_logos = {
@@ -122,315 +131,308 @@ def test_brand_logos_are_served_from_local_assets():
         "ASICS": "/static/brands/asics.svg",
         "Puma": "/static/brands/puma.svg",
     }
-    brands = {brand["name"]: brand for brand in response.json()}
+    brands = {brand["name"]: brand for brand in _json(response)}
 
     for name, logo_url in expected_logos.items():
         assert brands[name]["logo_url"] == logo_url
-        image_response = client.get(logo_url)
-        assert image_response.status_code == 200
+        rel_path = logo_url.removeprefix("/static/")
+        found = finders.find(rel_path)
+        assert found, rel_path
+        guessed, _ = mimetypes.guess_type(found)
         expected_content_type = "image/svg+xml" if logo_url.endswith(".svg") else "image/png"
-        assert image_response.headers["content-type"] == expected_content_type
+        assert guessed == expected_content_type
 
 
-def test_home_page_links_only_verified_chart_sources():
-    db = SessionLocal()
-    chart = db.query(SizeChart).first()
+def test_home_page_links_only_verified_chart_sources(client):
+    chart = SizeChart.objects.first()
     original = (chart.source_type, chart.source_url, chart.status)
     chart.source_type = "official"
     chart.source_url = "https://brand.test/size-chart"
     chart.status = "verified"
-    db.commit()
-    db.close()
+    chart.save()
 
     try:
         response = client.get("/")
-        assert 'href="https://brand.test/size-chart"' in response.text
-        assert "example.com" not in response.text
-        assert "หมวดอื่นยังเป็นข้อมูลตัวอย่าง และไม่ได้อ้างอิงจากลิงก์ด้านบน" in response.text
+        assert 'href="https://brand.test/size-chart"' in response.content.decode()
+        assert "example.com" not in response.content.decode()
+        assert "หมวดอื่นยังเป็นข้อมูลตัวอย่าง และไม่ได้อ้างอิงจากลิงก์ด้านบน" in response.content.decode()
     finally:
-        db = SessionLocal()
-        chart = db.query(SizeChart).first()
+        chart = SizeChart.objects.get(pk=chart.pk)
         chart.source_type, chart.source_url, chart.status = original
-        db.commit()
-        db.close()
+        chart.save()
 
 
-def _brand_id(name: str) -> int:
-    brands = client.get("/api/v1/brands").json()
+def _brand_id(client, name: str) -> int:
+    brands = _json(client.get("/api/v1/brands"))
     return next(brand["id"] for brand in brands if brand["name"] == name)
 
 
-def test_recommend_api_does_not_use_sample_chart():
-    response = client.post("/api/v1/recommend", json={
+def test_recommend_api_does_not_use_sample_chart(client):
+    response = _post_json(client, "/api/v1/recommend", {
         "gender": "men",
         "unit": "cm",
         "measurements": {"height": 175, "chest": 45, "waist": 85},
-        "brand_id": _brand_id("Zara"),
+        "brand_id": _brand_id(client, "Zara"),
         "category": "tops",
         "fit_preference": "regular",
     })
     assert response.status_code == 200
-    body = response.json()
+    body = _json(response)
     assert "example.com" not in body["chart_source"]["url"]
     assert "basic-medium-weight-t-shirt" in body["chart_source"]["url"]
 
 
-def test_recommend_zara_women_dress_uses_flat_garment_chart():
-    response = client.post("/api/v1/recommend", json={
+def test_recommend_zara_women_dress_uses_flat_garment_chart(client):
+    response = _post_json(client, "/api/v1/recommend", {
         "gender": "women",
         "unit": "cm",
         "measurements": {"height": 165, "chest": 30, "waist": 29, "hip": 42},
-        "brand_id": _brand_id("Zara"),
+        "brand_id": _brand_id(client, "Zara"),
         "category": "dress",
         "fit_preference": "regular",
     })
     assert response.status_code == 200
-    body = response.json()
+    body = _json(response)
     assert "long-satin-dress-p07871061" in body["chart_source"]["url"]
+    assert body["chart_source"]["measurement_type"] == "garment"
     assert body["recommendations"][0]["size"] == "XS"
 
 
-def test_recommend_zara_men_shoes_uses_product_measurements():
-    response = client.post("/api/v1/recommend", json={
+def test_recommend_zara_men_shoes_uses_product_measurements(client):
+    response = _post_json(client, "/api/v1/recommend", {
         "gender": "men",
         "unit": "cm",
         "measurements": {"foot_length": 26.5},
-        "brand_id": _brand_id("Zara"),
+        "brand_id": _brand_id(client, "Zara"),
         "category": "shoes",
         "fit_preference": "regular",
     })
     assert response.status_code == 200
-    body = response.json()
+    body = _json(response)
     assert "leather-shoes-p12481820" in body["chart_source"]["url"]
     assert body["recommendations"][0]["size"] == "EU 41"
 
 
-def test_recommend_zara_women_tops_uses_flat_garment_chart():
-    response = client.post("/api/v1/recommend", json={
+def test_recommend_zara_women_tops_uses_flat_garment_chart(client):
+    response = _post_json(client, "/api/v1/recommend", {
         "gender": "women",
         "unit": "cm",
         "measurements": {"height": 165, "chest": 40.5, "waist": 70, "hip": 95},
-        "brand_id": _brand_id("Zara"),
+        "brand_id": _brand_id(client, "Zara"),
         "category": "tops",
         "fit_preference": "regular",
     })
     assert response.status_code == 200
-    body = response.json()
+    body = _json(response)
     assert "fitted-cotton-t-shirt-p06145101" in body["chart_source"]["url"]
     assert body["recommendations"][0]["size"] == "S"
 
 
-def test_recommend_uniqlo_uses_japan_body_chart():
-    response = client.post("/api/v1/recommend", json={
+def test_recommend_uniqlo_uses_japan_body_chart(client):
+    response = _post_json(client, "/api/v1/recommend", {
         "gender": "men",
         "unit": "cm",
         "measurements": {"height": 175, "chest": 97, "waist": 85},
-        "brand_id": _brand_id("Uniqlo"),
+        "brand_id": _brand_id(client, "Uniqlo"),
         "category": "tops",
         "fit_preference": "regular",
     })
     assert response.status_code == 200
-    assert response.json()["chart_source"]["url"] == (
+    assert _json(response)["chart_source"]["url"] == (
         "https://www.uniqlo.com/jp/ja/size/dimension_men.html"
     )
 
-    uniqlo_shoes = client.post("/api/v1/recommend", json={
+    uniqlo_shoes = _post_json(client, "/api/v1/recommend", {
         "gender": "women",
         "unit": "cm",
         "measurements": {"foot_length": 25.0},
-        "brand_id": _brand_id("Uniqlo"),
+        "brand_id": _brand_id(client, "Uniqlo"),
         "category": "shoes",
         "fit_preference": "regular",
     })
     assert uniqlo_shoes.status_code == 200
-    assert uniqlo_shoes.json()["chart_source"]["url"] == (
+    assert _json(uniqlo_shoes)["chart_source"]["url"] == (
         "https://www.uniqlo.com/jp/ja/size/451108_size.html"
     )
 
-    cos_tops = client.post("/api/v1/recommend", json={
+    cos_tops = _post_json(client, "/api/v1/recommend", {
         "gender": "men",
         "unit": "cm",
         "measurements": {"chest": 96, "waist": 84, "hip": 98},
-        "brand_id": _brand_id("COS"),
+        "brand_id": _brand_id(client, "COS"),
         "category": "tops",
         "fit_preference": "regular",
     })
     assert cos_tops.status_code == 200
-    assert cos_tops.json()["chart_source"]["url"] == (
+    assert _json(cos_tops)["chart_source"]["url"] == (
         "https://www.cos.com/ja-jp/customer-service/size-guide"
     )
 
-    cos_shoes = client.post("/api/v1/recommend", json={
+    cos_shoes = _post_json(client, "/api/v1/recommend", {
         "gender": "women",
         "unit": "cm",
         "measurements": {"foot_length": 24.9},
-        "brand_id": _brand_id("COS"),
+        "brand_id": _brand_id(client, "COS"),
         "category": "shoes",
         "fit_preference": "regular",
     })
     assert cos_shoes.status_code == 200
 
 
-def test_recommend_uses_official_chart_for_matching_gender():
-    women = client.post("/api/v1/recommend", json={
+def test_recommend_uses_official_chart_for_matching_gender(client):
+    women = _post_json(client, "/api/v1/recommend", {
         "gender": "women",
         "unit": "cm",
         "measurements": {"height": 165, "chest": 85, "waist": 70},
-        "brand_id": _brand_id("Nike"),
+        "brand_id": _brand_id(client, "Nike"),
         "category": "tops",
         "fit_preference": "regular",
     })
     assert women.status_code == 200
-    body = women.json()
+    body = _json(women)
     assert body["recommendations"][0]["size"] == "S"
     assert body["chart_source"]["url"] == "https://www.nike.com/size-fit/womens-tops-alpha"
 
-    men = client.post("/api/v1/recommend", json={
+    men = _post_json(client, "/api/v1/recommend", {
         "gender": "men",
         "unit": "cm",
         "measurements": {"height": 175, "chest": 96, "waist": 84},
-        "brand_id": _brand_id("Nike"),
+        "brand_id": _brand_id(client, "Nike"),
         "category": "tops",
         "fit_preference": "regular",
     })
     assert men.status_code == 200
-    assert men.json()["recommendations"][0]["size"] == "M"
-    assert men.json()["chart_source"]["url"] == "https://www.nike.com/size-fit/mens-tops-alpha"
+    assert _json(men)["recommendations"][0]["size"] == "M"
+    assert _json(men)["chart_source"]["url"] == "https://www.nike.com/size-fit/mens-tops-alpha"
 
-    shoes = client.post("/api/v1/recommend", json={
+    shoes = _post_json(client, "/api/v1/recommend", {
         "gender": "men",
         "unit": "cm",
         "measurements": {"foot_length": 25},
-        "brand_id": _brand_id("Adidas"),
+        "brand_id": _brand_id(client, "Adidas"),
         "category": "shoes",
         "fit_preference": "regular",
     })
-    dress = client.post("/api/v1/recommend", json={
+    dress = _post_json(client, "/api/v1/recommend", {
         "gender": "women",
         "unit": "cm",
         "measurements": {"chest": 88, "waist": 74, "hip": 98},
-        "brand_id": _brand_id("Nike"),
+        "brand_id": _brand_id(client, "Nike"),
         "category": "dress",
         "fit_preference": "regular",
     })
     assert dress.status_code == 200
-    assert dress.json()["chart_source"]["url"] == "https://www.nike.com/size-fit/womens-skirt-dress"
+    assert _json(dress)["chart_source"]["url"] == "https://www.nike.com/size-fit/womens-skirt-dress"
 
-    puma_shoes = client.post("/api/v1/recommend", json={
+    puma_shoes = _post_json(client, "/api/v1/recommend", {
         "gender": "men",
         "unit": "cm",
         "measurements": {"foot_length": 27},
-        "brand_id": _brand_id("Puma"),
+        "brand_id": _brand_id(client, "Puma"),
         "category": "shoes",
         "fit_preference": "regular",
     })
     assert puma_shoes.status_code == 200
 
-    levis_dress = client.post("/api/v1/recommend", json={
+    levis_dress = _post_json(client, "/api/v1/recommend", {
         "gender": "women",
         "unit": "cm",
         "measurements": {"chest": 90, "waist": 76, "hip": 99},
-        "brand_id": _brand_id("Levi's"),
+        "brand_id": _brand_id(client, "Levi's"),
         "category": "dress",
         "fit_preference": "regular",
     })
     assert levis_dress.status_code == 200
 
-    levis_shoes = client.post("/api/v1/recommend", json={
+    levis_shoes = _post_json(client, "/api/v1/recommend", {
         "gender": "men",
         "unit": "cm",
         "measurements": {"foot_length": 27},
-        "brand_id": _brand_id("Levi's"),
+        "brand_id": _brand_id(client, "Levi's"),
         "category": "shoes",
         "fit_preference": "regular",
     })
     assert levis_shoes.status_code == 200
 
-    hm_women_shoes = client.post("/api/v1/recommend", json={
+    hm_women_shoes = _post_json(client, "/api/v1/recommend", {
         "gender": "women",
         "unit": "cm",
         "measurements": {"foot_length": 24.3},
-        "brand_id": _brand_id("H&M"),
+        "brand_id": _brand_id(client, "H&M"),
         "category": "shoes",
         "fit_preference": "regular",
     })
     assert hm_women_shoes.status_code == 200
 
-    asics_tops = client.post("/api/v1/recommend", json={
+    asics_tops = _post_json(client, "/api/v1/recommend", {
         "gender": "men",
         "unit": "cm",
         "measurements": {"height": 178, "chest": 100, "waist": 88},
-        "brand_id": _brand_id("ASICS"),
+        "brand_id": _brand_id(client, "ASICS"),
         "category": "tops",
         "fit_preference": "regular",
     })
     assert asics_tops.status_code == 200
 
-    asics_shoes = client.post("/api/v1/recommend", json={
+    asics_shoes = _post_json(client, "/api/v1/recommend", {
         "gender": "women",
         "unit": "cm",
         "measurements": {"foot_length": 25.5},
-        "brand_id": _brand_id("ASICS"),
+        "brand_id": _brand_id(client, "ASICS"),
         "category": "shoes",
         "fit_preference": "regular",
     })
     assert asics_shoes.status_code == 200
 
-    asics_dress = client.post("/api/v1/recommend", json={
+    asics_dress = _post_json(client, "/api/v1/recommend", {
         "gender": "women",
         "unit": "cm",
         "measurements": {"height": 168, "chest": 90, "waist": 74},
-        "brand_id": _brand_id("ASICS"),
+        "brand_id": _brand_id(client, "ASICS"),
         "category": "dress",
         "fit_preference": "regular",
     })
     assert asics_dress.status_code == 200
 
-    nb_tops = client.post("/api/v1/recommend", json={
+    nb_tops = _post_json(client, "/api/v1/recommend", {
         "gender": "men",
         "unit": "cm",
         "measurements": {"chest": 100, "waist": 82},
-        "brand_id": _brand_id("New Balance"),
+        "brand_id": _brand_id(client, "New Balance"),
         "category": "tops",
         "fit_preference": "regular",
     })
     assert nb_tops.status_code == 200
-    assert nb_tops.json()["chart_source"]["url"] == (
+    assert _json(nb_tops)["chart_source"]["url"] == (
         "https://www.newbalance.com/es/customercare-sizeguide-apparel.html"
     )
 
-    nb_dress = client.post("/api/v1/recommend", json={
+    nb_dress = _post_json(client, "/api/v1/recommend", {
         "gender": "women",
         "unit": "cm",
         "measurements": {"chest": 90, "waist": 74, "hip": 100},
-        "brand_id": _brand_id("New Balance"),
+        "brand_id": _brand_id(client, "New Balance"),
         "category": "dress",
         "fit_preference": "regular",
     })
     assert nb_dress.status_code == 200
 
     assert shoes.status_code == 200
-    assert shoes.json()["recommendations"][0]["size"] == "US 7.5"
-    assert shoes.json()["chart_source"]["url"] == "https://www.adidas.com/us/help/size_charts/men-shoes"
+    assert _json(shoes)["recommendations"][0]["size"] == "US 7.5"
+    assert _json(shoes)["chart_source"]["url"] == "https://www.adidas.com/us/help/size_charts/men-shoes"
 
 
-def test_shoe_converter():
-    response = client.get("/api/v1/convert", params={
-        "category": "shoes",
-        "from": "US",
-        "size": "9",
-        "gender": "men",
-    })
+def test_shoe_converter(client):
+    response = client.get(
+        "/api/v1/convert?category=shoes&from=US&size=9&gender=men"
+    )
     assert response.status_code == 200
-    assert response.json()["JP/CM"] == "26.2"
+    assert _json(response)["JP/CM"] == "26.2"
 
 
-def test_us_shoe_conversion_round_trip():
-    response = client.get("/api/v1/convert", params={
-        "category": "shoes",
-        "from": "US",
-        "size": "7.5",
-        "gender": "men",
-    })
+def test_us_shoe_conversion_round_trip(client):
+    response = client.get(
+        "/api/v1/convert?category=shoes&from=US&size=7.5&gender=men"
+    )
     assert response.status_code == 200
-    assert response.json()["JP/CM"] == "25.0"
+    assert _json(response)["JP/CM"] == "25.0"

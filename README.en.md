@@ -1,0 +1,164 @@
+# 👕 SizeMate Free
+
+[ภาษาไทย](README.md) · **English**
+
+### Enter body measurements, get size suggestions from official brand charts — Thai/English UI
+
+Compare apparel and shoe sizes across **10 brands** using imported charts with **stated units**, plus rough cross-region shoe conversion and a data-sources panel showing verified coverage (**7 slots per brand**).
+
+## 💡 What it helps with
+
+Brand size guides live in different places; some brands (e.g. Zara) only publish **per-product Product Measurements**, not a central body chart.
+SizeMate stores **only numbers copied from official sources** and uses them for recommendations — unverified categories return no chart (no sample fallback).
+
+| Situation | SizeMate |
+| --- | --- |
+| Buying Nike tops online | Suggests size from Nike US tops chart |
+| Matching Adidas shoes to foot length | Suggests size + rough US/UK/EU/JP conversion |
+| Seeing import progress | Home “data sources” shows **X/7** per brand and catalog links |
+| Zara apparel | Uses **flat garment cm** from sample PDPs |
+
+## 🗺️ How it works
+
+```mermaid
+flowchart LR
+    A["📏 User<br/>measurements"] --> B["🏷️ Brand<br/>category gender"]
+    B --> C["📋 Verified chart<br/>body or garment"]
+    C --> D(["✅ Suggested sizes<br/>+ source URL"])
+```
+
+Sample `example.com` charts in the DB are for development only — **not used for recommendations**.
+
+## 👋 Quick navigation
+
+| Goal | Section |
+| --- | --- |
+| 🚀 **Try locally** | [3-step setup](#try) |
+| 🌐 **Use the web UI** | [Web UI](#web) |
+| 🧩 **Call the API** | [Integration](#connect) |
+| 📊 **Brand coverage** | [Brands](#brands) |
+| 🧪 **Run tests** | [Tests](#tests) |
+| 🏗️ **Project layout** | [Structure](#structure) |
+
+<a id="try"></a>
+
+## ⚡ Try in 3 steps
+
+**Mac or Linux** recommended; **Python 3.11+** (3.12 suggested), **Git**.
+
+**1. Clone** (skip if you already have the repo)
+
+```bash
+git clone https://github.com/mcfr2008/size-mate-free.git ~/size-mate-free
+```
+
+**2. Install and run**
+
+```bash
+cd ~/size-mate-free
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[test]"
+python manage.py migrate
+python manage.py runserver
+```
+
+Or: `./scripts/restart-dev.sh` (frees port 8000 first)
+
+**3. Open** <http://127.0.0.1:8000>, pick brand/category/gender, enter measurements, recommend.
+
+Press `Ctrl+C` in the terminal to stop.
+
+> [!WARNING]
+> **Dev/demo mode** (`DEBUG=True`, dev secret in repo). Do not expose directly to the public internet without proper production settings.
+
+<a id="web"></a>
+
+## 🌐 Web UI
+
+- **Thai / English** toggle
+- **Data sources** panel: catalog links vs verified imported charts
+- **10/10** brands with at least one verified slot (current KPI)
+
+<a id="connect"></a>
+
+## 🧩 Integration
+
+REST on the same port as the UI (default `8000`).
+
+```bash
+curl -s http://127.0.0.1:8000/api/v1/recommend \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "gender": "women",
+    "unit": "cm",
+    "measurements": {"height": 165, "chest": 90, "waist": 74, "hip": 98},
+    "brand_id": 1,
+    "category": "tops",
+    "fit_preference": "regular"
+  }'
+```
+
+Use real `brand_id` values from `GET /api/v1/brands`.
+
+| Route | Purpose |
+| --- | --- |
+| `GET /api/v1/brands?q=` | List/search brands |
+| `GET /api/v1/brands/{id}/charts` | Charts for brand |
+| `POST /api/v1/recommend` | Size recommendation |
+| `GET /api/v1/convert?...` | Rough shoe conversion |
+| `POST /api/v1/feedback` | Feedback stub |
+| `POST /api/v1/admin/charts/import` | CSV/XLSX import (no auth in dev) |
+
+<a id="brands"></a>
+
+## 📊 Brands and coverage
+
+Standard **7 slots:** men/women tops & pants, women dress, men/women shoes.
+
+Zara: **7/7** from sample-product Product Measurements (flat garment / usable shoe length) — not a central body chart.
+
+Import policy: see `app/official_charts.py` — no guessed numbers without units.
+
+<a id="tests"></a>
+
+## 🧪 Tests
+
+```bash
+pytest -q
+```
+
+<a id="structure"></a>
+
+## 🏗️ Project structure
+
+| Path | Role |
+| --- | --- |
+| `config/` | Django settings & URLs |
+| `sizemate/` | Models, views, seed |
+| `app/` | Official charts, catalog, services, UI assets |
+| `sizemate.db` | SQLite |
+
+Stack: **Django 5**, Jinja2, pandas.
+
+## 📍 Status
+
+| Area | Status |
+| --- | --- |
+| Web UI + API | ✅ |
+| 10 brands with ≥1 verified slot | ✅ |
+| Zara 7/7 garment/product charts | ✅ |
+| Django migration (from FastAPI) | ✅ |
+| Auth / production hardening | 📅 planned |
+
+## ❓ FAQ
+
+**Internet required?** For install and opening brand URLs; recommendations run locally.
+
+**Why does Zara use garment numbers?** Product Measurements on PDPs are flat garment cm; recommender uses `measurement_type=garment` with ease adjustment.
+
+**Are shoe conversions exact?** Approximate only — always check the product page.
+
+## 🖼️ Brand logos
+
+Assets under `app/static/brands/` — Simple Icons, Wikimedia, COS favicon derivative; trademarks belong to respective owners.
