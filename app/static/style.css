@@ -71,11 +71,13 @@ body {
   background: #fff;
   border: 1px solid rgba(6, 111, 209, 0.12);
   box-shadow: 0 2px 8px rgba(30, 45, 64, 0.06);
+  display: flex;
+  justify-content: center;
 }
 
 .measure-guide-figure {
   display: block;
-  width: 100%;
+  width: auto;
   max-width: 100%;
   height: auto;
   margin: 0 auto;
@@ -83,11 +85,12 @@ body {
 }
 
 #foot-measure-guide-figure {
-  max-height: 220px;
+  width: 100%;
+  max-height: 420px;
 }
 
 #measure-guide-figure {
-  max-height: 280px;
+  max-height: 460px;
 }
 
 .measure-guide-steps {
