@@ -26,71 +26,81 @@ body {
   color: #fff;
 }
 
+.measure-guide-card.sources-card {
+  border: 1px dashed var(--tblr-border-color);
+  background: var(--tblr-bg-surface-secondary);
+  overflow: hidden;
+}
+
+.measure-guide-card.sources-card:not(:has(.collapse.show)) .sources-panel-toggle.accordion-button {
+  border-radius: calc(var(--tblr-border-radius) - 1px);
+}
+
+#body-measure-guide-panel.show .measure-guide-panel,
+#foot-measure-guide-panel.show .measure-guide-panel {
+  background: var(--tblr-bg-surface);
+}
+
+.measure-input-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.measure-input-pills .form-selectgroup-item {
+  flex: 1 1 12rem;
+  margin: 0;
+}
+
+.measure-input-pills .form-selectgroup-label {
+  width: 100%;
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.measure-guide-layout {
+  margin-top: 0.25rem;
+}
+
 .measure-guide-figure-wrap {
-  margin: 0 0 1rem;
-  padding: 0.75rem 0.5rem 0.5rem;
+  margin: 0;
+  padding: 0.75rem;
   border-radius: 12px;
-  background: linear-gradient(180deg, #f8fbfe 0%, #fff 100%);
+  background: #fff;
   border: 1px solid rgba(6, 111, 209, 0.12);
-  box-shadow: 0 1px 2px rgba(30, 45, 64, 0.04);
+  box-shadow: 0 2px 8px rgba(30, 45, 64, 0.06);
 }
 
 .measure-guide-figure {
   display: block;
   width: 100%;
-  max-width: min(340px, 100%);
+  max-width: 100%;
   height: auto;
   margin: 0 auto;
-}
-
-#foot-measure-guide-figure,
-#measure-guide-figure {
-  min-height: 140px;
   object-fit: contain;
 }
 
-.measure-guide-figure-caption {
-  margin: 0.5rem 0 0;
-  padding: 0 0.25rem;
-  text-align: center;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--tblr-secondary, #626976);
-  line-height: 1.4;
+#foot-measure-guide-figure {
+  max-height: 220px;
 }
 
-.measure-guide-legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 1rem;
-  margin: 0.5rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.7rem;
-  font-weight: 600;
+#measure-guide-figure {
+  max-height: 280px;
 }
 
-.measure-guide-legend li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
+.measure-guide-steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--tblr-body-color, #1e293b);
 }
 
-.measure-guide-legend .dot {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 999px;
-  flex-shrink: 0;
+.measure-guide-steps li + li {
+  margin-top: 0.45rem;
 }
-
-.measure-guide-legend .dot--chest { background: #066fd1; }
-.measure-guide-legend .dot--waist { background: #e85d4c; }
-.measure-guide-legend .dot--hip { background: #2fb344; }
-.measure-guide-legend .dot--width { background: #066fd1; }
-.measure-guide-legend .dot--length { background: #e85d4c; }
-.measure-guide-legend .dot--foot { background: #066fd1; }
-.measure-guide-legend .dot--insole { background: #e85d4c; }
 
 .brand-select-control {
   position: relative;
