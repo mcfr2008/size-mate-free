@@ -168,7 +168,12 @@ def _brand_id(client, name: str) -> int:
 
 
 def test_measurement_guide_svg_assets_exist():
-    for name in ("body-torso.svg", "garment-flat.svg", "foot-length.svg", "shoe-insole.svg"):
+    for name in (
+        "body-measures-cc.svg",
+        "foot-mondopoint.svg",
+        "garment-flat.svg",
+        "shoesize-chart-en.svg",
+    ):
         path = finders.find(f"measure-guides/{name}")
         assert path is not None, name
 

@@ -130,44 +130,59 @@
                         </div>
                       </div>
 
-                      <div id="measure-context" class="mb-3">
-                        <div class="alert alert-yellow-lt py-2 px-3 mb-2 small" id="measure-hint-banner" role="status" hidden></div>
-                        <div id="measurement-input-field" class="mb-3" hidden>
-                          <label class="form-label" data-i18n="measurementInputLabel">ค่าที่กรอกในฟอร์ม</label>
-                          <div class="form-selectgroup">
-                            <label class="form-selectgroup-item">
-                              <input type="radio" name="measurement_input" value="body" class="form-selectgroup-input" checked>
-                              <span class="form-selectgroup-label" id="measurement-input-body-label" data-i18n="measurementInputBody">รอบร่างกาย (ระบบปรับ ease ให้)</span>
-                            </label>
-                            <label class="form-selectgroup-item">
-                              <input type="radio" name="measurement_input" value="garment_flat" class="form-selectgroup-input">
-                              <span class="form-selectgroup-label" id="measurement-input-garment-label" data-i18n="measurementInputGarment">ขนาดเสื้อราบจากหน้าสินค้า (cm)</span>
-                            </label>
-                          </div>
-                        </div>
-                      </div>
-
                       <div id="body-fields">
                         <div class="hr-text" data-i18n="bodyMeasurements">สัดส่วนของคุณ</div>
-                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                          <div class="text-secondary" data-i18n="optionalMeasurements">ไม่จำเป็นต้องกรอกทุกช่อง ระบบจะใช้เฉพาะข้อมูลที่กรอก</div>
-                          <button class="btn btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#measure-guide" aria-controls="measure-guide" id="measure-guide-toggle">
-                            <i class="ti ti-ruler icon me-1"></i><span data-i18n="howToMeasure">วิธีวัด</span>
+                        <p class="text-secondary small mb-3" data-i18n="optionalMeasurements">ไม่จำเป็นต้องกรอกทุกช่อง ระบบจะใช้เฉพาะข้อมูลที่กรอก</p>
+                        <div class="card measure-guide-card sources-card mb-4">
+                          <button
+                            type="button"
+                            class="sources-panel-toggle accordion-button collapsed w-100 shadow-none border-0"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#body-measure-guide-panel"
+                            aria-expanded="false"
+                            aria-controls="body-measure-guide-panel"
+                            id="body-measure-guide-toggle"
+                            data-i18n-aria="measureGuideToggleLabel"
+                          >
+                            <span class="avatar avatar-sm bg-azure-lt text-azure flex-shrink-0" aria-hidden="true">
+                              <i class="ti ti-ruler-measure"></i>
+                            </span>
+                            <span class="flex-grow-1 min-width-0 text-start">
+                              <span class="d-block fw-semibold text-body" data-i18n="howToMeasure">วิธีวัด</span>
+                              <span class="d-block small text-secondary fw-normal text-truncate" id="measure-guide-toggle-summary" data-i18n="measureGuideIntroCollapsed">ไดอะแกรม ขั้นตอน และลิงก์ตามแบรนด์</span>
+                            </span>
                           </button>
-                        </div>
-                        <div class="collapse mb-3" id="measure-guide">
-                          <div class="alert alert-info mb-0" id="measure-guide-panel">
-                            <figure class="measure-guide-figure-wrap">
-                              <img class="measure-guide-figure" id="measure-guide-figure" alt="" src="/static/measure-guides/body-torso.svg" width="300" height="380">
-                              <figcaption class="measure-guide-figure-caption" id="measure-guide-figure-caption"></figcaption>
-                              <ul class="measure-guide-legend" id="measure-guide-legend" hidden></ul>
-                            </figure>
-                            <div class="fw-semibold mb-1" id="measure-guide-kind" hidden></div>
-                            <ul class="mb-2 ps-3" id="measure-guide-steps"></ul>
-                            <p class="small mb-0 text-secondary" id="measure-guide-match-note"></p>
-                            <div class="d-flex flex-wrap gap-3 mt-2">
-                              <a class="small" id="measure-guide-help" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
-                              <a class="small" id="measure-guide-source" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+                          <div class="collapse" id="body-measure-guide-panel">
+                            <div class="card-body measure-guide-panel pt-3">
+                              <div class="alert alert-yellow-lt py-2 px-3 small mb-3" id="body-measure-hint" role="status" hidden></div>
+                              <div class="mb-3" id="body-measurement-input-field" hidden>
+                                <label class="form-label mb-2" data-i18n="measurementInputLabel">ค่าที่กรอกในฟอร์ม</label>
+                                <div class="form-selectgroup form-selectgroup-pills measure-input-pills">
+                                  <label class="form-selectgroup-item flex-fill">
+                                    <input type="radio" name="measurement_input" value="body" class="form-selectgroup-input" checked>
+                                    <span class="form-selectgroup-label measurement-input-body-label" data-i18n="measurementInputBody">รอบร่างกาย (ระบบปรับ ease ให้)</span>
+                                  </label>
+                                  <label class="form-selectgroup-item flex-fill">
+                                    <input type="radio" name="measurement_input" value="garment_flat" class="form-selectgroup-input">
+                                    <span class="form-selectgroup-label measurement-input-garment-label" data-i18n="measurementInputGarment">ขนาดเสื้อราบจากหน้าสินค้า (cm)</span>
+                                  </label>
+                                </div>
+                              </div>
+                              <div class="row g-4 align-items-start measure-guide-layout">
+                                <div class="col-lg-5">
+                                  <figure class="measure-guide-figure-wrap mb-0">
+                                    <img class="measure-guide-figure" id="measure-guide-figure" alt="" src="/static/measure-guides/body-measures-cc.svg" width="512" height="361" loading="lazy">
+                                  </figure>
+                                </div>
+                                <div class="col-lg-7">
+                                  <div class="badge bg-blue-lt mb-2" id="measure-guide-kind" hidden></div>
+                                  <ol class="measure-guide-steps ps-3 mb-3" id="measure-guide-steps"></ol>
+                                  <div class="d-flex flex-column flex-sm-row flex-wrap gap-2">
+                                    <a class="btn btn-sm btn-outline-primary" id="measure-guide-help" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+                                    <a class="btn btn-sm btn-outline-secondary" id="measure-guide-source" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+                                  </div>
+                                </div>
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -193,31 +208,63 @@
 
                       <div id="shoe-fields" hidden>
                         <div class="hr-text" data-i18n="footMeasurements">ขนาดเท้า</div>
-                        <div class="d-flex flex-wrap align-items-center justify-content-end gap-2 mb-2">
-                          <button class="btn btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#foot-measure-guide-collapse" aria-controls="foot-measure-guide-collapse">
-                            <i class="ti ti-ruler icon me-1"></i><span data-i18n="howToMeasure">วิธีวัด</span>
+                        <div class="card measure-guide-card sources-card mb-4">
+                          <button
+                            type="button"
+                            class="sources-panel-toggle accordion-button collapsed w-100 shadow-none border-0"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#foot-measure-guide-panel"
+                            aria-expanded="false"
+                            aria-controls="foot-measure-guide-panel"
+                            id="foot-measure-guide-toggle"
+                            data-i18n-aria="measureGuideToggleLabel"
+                          >
+                            <span class="avatar avatar-sm bg-azure-lt text-azure flex-shrink-0" aria-hidden="true">
+                              <i class="ti ti-ruler-measure"></i>
+                            </span>
+                            <span class="flex-grow-1 min-width-0 text-start">
+                              <span class="d-block fw-semibold text-body" data-i18n="howToMeasure">วิธีวัด</span>
+                              <span class="d-block small text-secondary fw-normal text-truncate" id="foot-measure-guide-toggle-summary" data-i18n="measureGuideIntroCollapsedFoot">วิธีวัดความยาวเท้าและลิงก์ตามแบรนด์</span>
+                            </span>
                           </button>
-                        </div>
-                        <div class="collapse show mb-3" id="foot-measure-guide-collapse">
-                        <div class="alert alert-info mb-0" id="foot-measure-guide-panel">
-                          <figure class="measure-guide-figure-wrap">
-                            <img class="measure-guide-figure" id="foot-measure-guide-figure" alt="" src="/static/measure-guides/foot-length.svg" width="360" height="220">
-                            <figcaption class="measure-guide-figure-caption" id="foot-measure-guide-figure-caption"></figcaption>
-                            <ul class="measure-guide-legend" id="foot-measure-guide-legend" hidden></ul>
-                          </figure>
-                          <div class="fw-semibold mb-1" id="foot-measure-guide-kind" hidden></div>
-                          <ul class="mb-2 ps-3" id="foot-measure-guide-steps"></ul>
-                          <p class="small mb-0 text-secondary" id="foot-measure-match-note"></p>
-                          <div class="d-flex flex-wrap gap-3 mt-2">
-                            <a class="small" id="foot-measure-help" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
-                            <a class="small" id="foot-measure-source" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+                          <div class="collapse" id="foot-measure-guide-panel">
+                            <div class="card-body measure-guide-panel pt-3">
+                              <div class="alert alert-yellow-lt py-2 px-3 small mb-3" id="foot-measure-hint" role="status" hidden></div>
+                              <div class="mb-3" id="foot-measurement-input-field" hidden>
+                                <label class="form-label mb-2" data-i18n="measurementInputLabel">ค่าที่กรอกในฟอร์ม</label>
+                                <div class="form-selectgroup form-selectgroup-pills measure-input-pills">
+                                  <label class="form-selectgroup-item flex-fill">
+                                    <input type="radio" name="measurement_input" value="body" class="form-selectgroup-input" checked>
+                                    <span class="form-selectgroup-label measurement-input-body-label" data-i18n="measurementInputBodyShoe">ความยาวเท้าที่วัดเอง</span>
+                                  </label>
+                                  <label class="form-selectgroup-item flex-fill">
+                                    <input type="radio" name="measurement_input" value="garment_flat" class="form-selectgroup-input">
+                                    <span class="form-selectgroup-label measurement-input-garment-label" data-i18n="measurementInputGarmentShoe">ความยาวจากหน้าสินค้า</span>
+                                  </label>
+                                </div>
+                              </div>
+                              <div class="row g-4 align-items-start measure-guide-layout">
+                                <div class="col-lg-5">
+                                  <figure class="measure-guide-figure-wrap mb-0">
+                                    <img class="measure-guide-figure" id="foot-measure-guide-figure" alt="" src="/static/measure-guides/foot-mondopoint.svg" width="1154" height="800" loading="lazy">
+                                  </figure>
+                                </div>
+                                <div class="col-lg-7">
+                                  <div class="badge bg-blue-lt mb-2" id="foot-measure-guide-kind" hidden></div>
+                                  <ol class="measure-guide-steps ps-3 mb-3" id="foot-measure-guide-steps"></ol>
+                                  <div class="d-flex flex-column flex-sm-row flex-wrap gap-2">
+                                    <a class="btn btn-sm btn-outline-primary" id="foot-measure-help" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+                                    <a class="btn btn-sm btn-outline-secondary" id="foot-measure-source" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
                           </div>
                         </div>
-                        </div>
                         <div class="row g-3">
-                          <div class="col-md-6">
+                          <div class="col-md-6 col-lg-5">
                             <label class="form-label" for="foot-length"><span data-field-label="foot_length" data-i18n="footLengthLabel">ความยาวเท้า</span> <span class="text-secondary unit-label">(cm)</span></label>
-                            <input class="form-control" id="foot-length" name="foot_length" data-measure="foot_length" data-min-cm="10" data-max-cm="40" type="number" inputmode="decimal" min="10" max="40" step="0.1" value="25" placeholder="25">
+                            <input class="form-control form-control-lg" id="foot-length" name="foot_length" data-measure="foot_length" data-min-cm="10" data-max-cm="40" type="number" inputmode="decimal" min="10" max="40" step="0.1" value="25" placeholder="25">
                           </div>
                         </div>
                       </div>
