@@ -770,17 +770,15 @@ function syncMeasurementInputField(guide) {
   }
 }
 
-function hintElementId(prefix) {
-  return prefix === "foot-measure-guide" ? "foot-measure-hint" : "body-measure-hint";
+function summaryElementId(prefix) {
+  return prefix === "foot-measure-guide" ? "foot-measure-guide-toggle-summary" : "measure-guide-toggle-summary";
 }
 
 function updateMeasureHint(prefix, guide) {
-  const banner = document.getElementById(hintElementId(prefix));
-  if (!banner) return;
+  const summary = document.getElementById(summaryElementId(prefix));
+  if (!summary) return;
   const isFootPanel = prefix === "foot-measure-guide";
   if (converterMode || (isFootPanel && guide.category !== "shoes") || (!isFootPanel && guide.category === "shoes")) {
-    banner.textContent = "";
-    banner.hidden = true;
     return;
   }
   let text = "";
@@ -797,8 +795,10 @@ function updateMeasureHint(prefix, guide) {
   if (guide.category === "shoes" && !text) {
     text = t("matchNoteFoot");
   }
-  banner.textContent = text;
-  banner.hidden = !text;
+  if (!text) {
+    text = guide.category === "shoes" ? t("measureGuideIntroCollapsedFoot") : t("measureGuideIntroCollapsed");
+  }
+  summary.textContent = text;
 }
 
 function selectedBrandName() {
@@ -865,11 +865,6 @@ function renderGuidePanel(prefix, guide) {
 
   const isFootPanel = prefix === "foot-measure-guide";
   if ((isFootPanel && guide.category !== "shoes") || (!isFootPanel && guide.category === "shoes")) {
-    const hint = document.getElementById(hintElementId(prefix));
-    if (hint) {
-      hint.textContent = "";
-      hint.hidden = true;
-    }
     return;
   }
 
@@ -1256,7 +1251,7 @@ document.querySelectorAll("[data-source-filter]").forEach(button => {
   });
 });
 
-function initCollapsiblePanel(panelId, toggleId, storageKey) {
+function initCollapsiblePanel(panelId, toggleId, storageKey, {defaultOpen = false} = {}) {
   const panel = document.getElementById(panelId);
   const toggle = document.getElementById(toggleId);
   if (!panel || !toggle) return;
@@ -1267,7 +1262,9 @@ function initCollapsiblePanel(panelId, toggleId, storageKey) {
     toggle.setAttribute("aria-expanded", String(open));
   };
 
-  if (storageKey && localStorage.getItem(storageKey) === "1" && window.bootstrap?.Collapse) {
+  const stored = storageKey ? localStorage.getItem(storageKey) : null;
+  const shouldOpen = stored === "1" || (defaultOpen && stored !== "0");
+  if (shouldOpen && window.bootstrap?.Collapse) {
     bootstrap.Collapse.getOrCreateInstance(panel, {toggle: false}).show();
   }
   syncToggle();
@@ -1283,8 +1280,12 @@ function initCollapsiblePanel(panelId, toggleId, storageKey) {
 }
 
 function initMeasureGuidePanels() {
-  initCollapsiblePanel("body-measure-guide-panel", "body-measure-guide-toggle", "sizemate.bodyMeasureGuideOpen");
-  initCollapsiblePanel("foot-measure-guide-panel", "foot-measure-guide-toggle", "sizemate.footMeasureGuideOpen");
+  initCollapsiblePanel("body-measure-guide-panel", "body-measure-guide-toggle", "sizemate.bodyMeasureGuideOpen", {
+    defaultOpen: true,
+  });
+  initCollapsiblePanel("foot-measure-guide-panel", "foot-measure-guide-toggle", "sizemate.footMeasureGuideOpen", {
+    defaultOpen: true,
+  });
 }
 
 function initSourcesPanelCollapse() {
