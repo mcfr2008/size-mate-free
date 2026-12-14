@@ -113,46 +113,7 @@
         <path d="M211.42 231.59h5.465" stroke-dashoffset="7" stroke-dasharray="4.717 4.717"/>
       </g>
       <g font-size="20" font-family="'DejaVu Sans'" text-anchor="middle" style="text-align:center">
-        <text>
-          <tspan y="44.94" x="439.605">Tour de tête</tspan>
-        </text>
-        <text>
-          <tspan y="96.94" x="439.605">Tour de cou</tspan>
-        </text>
-        <text>
-          <tspan y="125.94" x="439.605">Largeur des épaules</tspan>
-        </text>
-        <text>
-          <tspan y="172.64" x="439.605">Tour de poitrine</tspan>
-        </text>
-        <text>
-          <tspan y="205.84" x="439.605">Tour de dessous de poitrine</tspan>
-        </text>
-        <text>
-          <tspan y="236.74" x="439.605">Tour de taille</tspan>
-        </text>
-        <text>
-          <tspan y="261.14" x="439.605">Longueur de bras</tspan>
-        </text>
-        <text>
-          <tspan y="287.04" x="439.605">Tour de hanches</tspan>
-        </text>
-        <text>
-          <tspan y="322.44" x="439.605">Tour de main</tspan>
-        </text>
-        <text>
-          <tspan y="386.34" x="439.605">Longueur de jambe / pas</tspan>
-        </text>
-        <text>
-          <tspan y="452.04" x="439.605">Taille du corps</tspan>
-        </text>
-        <text>
-          <tspan y="610.54" x="439.605">Pointure</tspan>
-        </text>
-        <text>
-          <tspan y="585.84" x="439.605">Longueur de pied</tspan>
-        </text>
-      </g>
+        </g>
     </g>
     <g systemLanguage="en">
       <g stroke="#d2d2d2" stroke-linecap="round" fill="none" stroke-width="1.6">
@@ -187,88 +148,10 @@
         <path d="M211.42 231.59h5.465" stroke-dashoffset="7" stroke-dasharray="4.717 4.717"/>
       </g>
       <g font-size="20" font-family="'DejaVu Sans'" text-anchor="middle" style="text-align:center">
-        <text>
-          <tspan y="44.94" x="439.605">Head circumference</tspan>
-        </text>
-        <text>
-          <tspan y="96.94" x="439.605">Neck size</tspan>
-        </text>
-        <text>
-          <tspan y="125.94" x="439.605">Shoulder width</tspan>
-        </text>
-        <text>
-          <tspan y="172.64" x="439.605">Bust girth</tspan>
-        </text>
-        <text>
-          <tspan y="205.84" x="439.605">Underbust measurement</tspan>
-        </text>
-        <text>
-          <tspan y="236.74" x="439.605">Waist size</tspan>
-        </text>
-        <text>
-          <tspan y="261.14" x="439.605">Arm length</tspan>
-        </text>
-        <text>
-          <tspan y="287.04" x="439.605">Hip measurement</tspan>
-        </text>
-        <text>
-          <tspan y="322.44" x="439.605">Hand circumference</tspan>
-        </text>
-        <text>
-          <tspan y="386.34" x="439.605">Leg length / Inseam</tspan>
-        </text>
-        <text>
-          <tspan y="452.04" x="439.605">Body height</tspan>
-        </text>
-        <text>
-          <tspan y="610.54" x="439.605">Shoe size</tspan>
-        </text>
-        <text>
-          <tspan y="585.84" x="439.605">Foot length</tspan>
-        </text>
-      </g>
+        </g>
     </g>
     <g systemLanguage="de" font-size="20" font-family="'DejaVu Sans'" text-anchor="middle" style="text-align:center">
-      <text>
-        <tspan y="44.94" x="439.605">Kopfumfang</tspan>
-      </text>
-      <text>
-        <tspan y="96.94" x="439.605">Halsumfang</tspan>
-      </text>
-      <text>
-        <tspan y="125.94" x="439.605">Schulterbreite</tspan>
-      </text>
-      <text>
-        <tspan y="172.64" x="439.605">Brustumfang</tspan>
-      </text>
-      <text>
-        <tspan y="205.84" x="439.605">Unterbrustumfang</tspan>
-      </text>
-      <text>
-        <tspan y="236.74" x="439.605">Taillenumfang</tspan>
-      </text>
-      <text>
-        <tspan y="261.14" x="439.605">Armlänge</tspan>
-      </text>
-      <text>
-        <tspan y="287.04" x="439.605">Hüftumfang</tspan>
-      </text>
-      <text>
-        <tspan y="322.44" x="439.605">Handumfang</tspan>
-      </text>
-      <text>
-        <tspan y="386.34" x="439.605">Bein- / Schrittlänge</tspan>
-      </text>
-      <text>
-        <tspan y="452.04" x="439.605">Körpergröße</tspan>
-      </text>
-      <text>
-        <tspan y="610.54" x="439.605">Schuhgröße</tspan>
-      </text>
-      <text>
-        <tspan y="585.84" x="439.605">Fußlänge</tspan>
-      </text>
-    </g>
+      </g>
     <g>
       <g stroke="#d2d2d2" stroke-linecap="round" fill="none" stroke-width="1.6">
         <path d="M198.94 38.81h137.17m207.56 0h146.02" stroke-dasharray="4.8 4.8"/>
@@ -302,46 +185,7 @@
         <path d="M211.42 231.59h5.465" stroke-dashoffset="7" stroke-dasharray="4.717 4.717"/>
       </g>
       <g font-size="20" font-family="'DejaVu Sans'" text-anchor="middle" style="text-align:center">
-        <text>
-          <tspan y="44.94" x="439.605">Head circumference</tspan>
-        </text>
-        <text>
-          <tspan y="96.94" x="439.605">Neck size</tspan>
-        </text>
-        <text>
-          <tspan y="125.94" x="439.605">Shoulder width</tspan>
-        </text>
-        <text>
-          <tspan y="172.64" x="439.605">Bust girth</tspan>
-        </text>
-        <text>
-          <tspan y="205.84" x="439.605">Underbust measurement</tspan>
-        </text>
-        <text>
-          <tspan y="236.74" x="439.605">Waist size</tspan>
-        </text>
-        <text>
-          <tspan y="261.14" x="439.605">Arm length</tspan>
-        </text>
-        <text>
-          <tspan y="287.04" x="439.605">Hip measurement</tspan>
-        </text>
-        <text>
-          <tspan y="322.44" x="439.605">Hand circumference</tspan>
-        </text>
-        <text>
-          <tspan y="386.34" x="439.605">Leg length / Inseam</tspan>
-        </text>
-        <text>
-          <tspan y="452.04" x="439.605">Body height</tspan>
-        </text>
-        <text>
-          <tspan y="610.54" x="439.605">Shoe size</tspan>
-        </text>
-        <text>
-          <tspan y="585.84" x="439.605">Foot length</tspan>
-        </text>
-      </g>
+        </g>
     </g>
   </switch>
 </svg>
