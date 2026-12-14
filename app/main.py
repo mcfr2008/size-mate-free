@@ -207,8 +207,8 @@ BRAND_RESEARCH = {
         ],
     },
     "Uniqlo": {
-        "status": "checked",
-        "status_key": "researchCheckedStatus",
+        "status": "partial",
+        "status_key": "researchPartialStatus",
         "detail_key": "researchUniqloDetail",
         "sources": [
             {
@@ -235,6 +235,21 @@ BRAND_RESEARCH = {
                 "label_key": "researchUniqloThWomenChartSource",
                 "label_th": "ตารางไซต์ผู้หญิง — ไทย",
                 "url": "https://www.uniqlo.com/th/en/size/sizechart.html?path=women",
+            },
+            {
+                "label_key": "researchUniqloJpMenDimensionSource",
+                "label_th": "ヌード寸法 (สัดส่วนร่างกาย) — ญี่ปุ่น",
+                "url": "https://www.uniqlo.com/jp/ja/size/dimension_men.html",
+            },
+            {
+                "label_key": "researchUniqloJpWomenDimensionSource",
+                "label_th": "ヌード寸法 (สัดส่วนร่างกาย) — ญี่ปุ่น",
+                "url": "https://www.uniqlo.com/jp/ja/size/dimension_women.html",
+            },
+            {
+                "label_key": "researchUniqloJpShoeSizeSource",
+                "label_th": "ตารางรองเท้า (対応サイズ cm) — ญี่ปุ่น",
+                "url": "https://www.uniqlo.com/jp/ja/size/451108_size.html",
             },
         ],
     },

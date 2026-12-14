@@ -93,7 +93,7 @@ def test_home_page_shows_research_progress_separately_from_app_charts():
     assert "sources-panel" in response.text
     assert 'data-i18n="sourcesTabImported"' in response.text
     assert "sources-slot-list" in response.text
-    assert "7/10" in response.text
+    assert "8/10" in response.text
     assert 'data-i18n="partialSampleNote"' in response.text
     assert "https://www.nike.com/size-fit/womens-tops-alpha" in response.text
     assert "https://www.nike.com/size-fit/mens-tops-alpha" in response.text
@@ -164,12 +164,40 @@ def test_recommend_api_does_not_use_sample_chart():
         "gender": "men",
         "unit": "cm",
         "measurements": {"height": 175, "chest": 97, "waist": 85},
-        "brand_id": _brand_id("Uniqlo"),
+        "brand_id": _brand_id("Zara"),
         "category": "tops",
         "fit_preference": "regular",
     })
     assert response.status_code == 404
     assert response.json()["detail"] == "Verified chart not found"
+
+
+def test_recommend_uniqlo_uses_japan_body_chart():
+    response = client.post("/api/v1/recommend", json={
+        "gender": "men",
+        "unit": "cm",
+        "measurements": {"height": 175, "chest": 97, "waist": 85},
+        "brand_id": _brand_id("Uniqlo"),
+        "category": "tops",
+        "fit_preference": "regular",
+    })
+    assert response.status_code == 200
+    assert response.json()["chart_source"]["url"] == (
+        "https://www.uniqlo.com/jp/ja/size/dimension_men.html"
+    )
+
+    uniqlo_shoes = client.post("/api/v1/recommend", json={
+        "gender": "women",
+        "unit": "cm",
+        "measurements": {"foot_length": 25.0},
+        "brand_id": _brand_id("Uniqlo"),
+        "category": "shoes",
+        "fit_preference": "regular",
+    })
+    assert uniqlo_shoes.status_code == 200
+    assert uniqlo_shoes.json()["chart_source"]["url"] == (
+        "https://www.uniqlo.com/jp/ja/size/451108_size.html"
+    )
 
 
 def test_recommend_uses_official_chart_for_matching_gender():
