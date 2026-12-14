@@ -87,24 +87,24 @@ _RAW_BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
     ),
     "New Balance": _rows(
         (
-            ("tops", "men", "US", "https://www.newbalance.com/sizechart-apparel.html"),
-            ("tops", "women", "US", "https://www.newbalance.com/sizechart-apparel.html"),
-            ("pants", "men", "US", "https://www.newbalance.com/sizechart-apparel.html"),
-            ("pants", "women", "US", "https://www.newbalance.com/sizechart-apparel.html"),
+            ("tops", "men", "ES", "https://www.newbalance.com/es/customercare-sizeguide-apparel.html"),
+            ("tops", "women", "ES", "https://www.newbalance.com/es/customercare-sizeguide-apparel.html"),
+            ("pants", "men", "ES", "https://www.newbalance.com/es/customercare-sizeguide-apparel.html"),
+            ("pants", "women", "ES", "https://www.newbalance.com/es/customercare-sizeguide-apparel.html"),
             ("shoes", "men", "US", "https://www.newbalance.com/size-guide.html"),
             ("shoes", "women", "US", "https://www.newbalance.com/size-guide.html"),
-            ("dress", "women", "US", "https://www.newbalance.com/sizechart-apparel.html"),
+            ("dress", "women", "ES", "https://www.newbalance.com/es/customercare-sizeguide-apparel.html"),
         )
     ),
     "ASICS": _rows(
         (
-            ("tops", "men", "UK", "https://www.asics.com/gb/en-gb/customer-service/size-fit-guide/"),
-            ("tops", "women", "UK", "https://www.asics.com/gb/en-gb/customer-service/size-fit-guide/"),
+            ("tops", "men", "NZ", "https://www.asics.com/nz/en-nz/size-guide"),
+            ("tops", "women", "NZ", "https://www.asics.com/nz/en-nz/size-guide"),
             ("pants", "men", "US", "https://www.asics.com/us/en-us/aligned-size-charts/"),
             ("pants", "women", "US", "https://www.asics.com/us/en-us/aligned-size-charts/"),
-            ("shoes", "men", "US", "https://www.asics.com/us/en-us/aligned-size-charts/"),
-            ("shoes", "women", "US", "https://www.asics.com/us/en-us/aligned-size-charts/"),
-            ("dress", "women", "UK", "https://www.asics.com/gb/en-gb/customer-service/size-fit-guide/"),
+            ("shoes", "men", "NZ", "https://www.asics.com/nz/en-nz/size-guide"),
+            ("shoes", "women", "NZ", "https://www.asics.com/nz/en-nz/size-guide"),
+            ("dress", "women", "NZ", "https://www.asics.com/nz/en-nz/size-guide"),
         )
     ),
     "Levi's": _rows(
@@ -120,22 +120,26 @@ _RAW_BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
     ),
     "Uniqlo": _rows(
         (
-            ("tops", "men", "TH", "https://www.uniqlo.com/th/en/size/sizechart.html?path=men"),
-            ("tops", "women", "TH", "https://www.uniqlo.com/th/en/size/sizechart.html?path=women"),
-            ("pants", "men", "TH", "https://www.uniqlo.com/th/en/size/sizechart.html?path=men"),
-            ("pants", "women", "TH", "https://www.uniqlo.com/th/en/size/sizechart.html?path=women"),
-            ("dress", "women", "TH", "https://www.uniqlo.com/th/en/size/sizechart.html?path=women"),
-            ("shoes", "men", "TH", "https://faq-th.uniqlo.com/articles/en_US/Knowledge/How-to-check-compare-the-size-chart"),
-            ("shoes", "women", "TH", "https://faq-th.uniqlo.com/articles/en_US/Knowledge/How-to-check-compare-the-size-chart"),
+            ("tops", "men", "JP", "https://www.uniqlo.com/jp/ja/size/dimension_men.html"),
+            ("tops", "women", "JP", "https://www.uniqlo.com/jp/ja/size/dimension_women.html"),
+            ("pants", "men", "JP", "https://www.uniqlo.com/jp/ja/size/dimension_men.html"),
+            ("pants", "women", "JP", "https://www.uniqlo.com/jp/ja/size/dimension_women.html"),
+            ("dress", "women", "JP", "https://www.uniqlo.com/jp/ja/size/dimension_women.html"),
+            ("shoes", "men", "JP", "https://www.uniqlo.com/jp/ja/size/451108_size.html"),
+            ("shoes", "women", "JP", "https://www.uniqlo.com/jp/ja/size/451108_size.html"),
         )
     ),
-    "Zara": _hub("https://www.zara.com/th/en/help-center/SizeGuide", "TH")
-    + _hub("https://www.zara.com/us/en/help-center/SizeGuide", "US"),
-    "COS": _hub("https://www.cos.com/en_gbp/customer-service/size-guide.html", "UK")
-    + _rows(
+    "Zara": _hub("https://www.zara.com/th/en/help-center/MySize", "TH")
+    + _hub("https://www.zara.com/ww/en/help-center/MySize", "INT"),
+    "COS": _rows(
         (
-            ("tops", "men", "US", "https://www.cos.com/en_usd/customer-service/size-guide.html"),
-            ("tops", "women", "US", "https://www.cos.com/en_usd/customer-service/size-guide.html"),
+            ("tops", "men", "JP", "https://www.cos.com/ja-jp/customer-service/size-guide"),
+            ("tops", "women", "JP", "https://www.cos.com/ja-jp/customer-service/size-guide"),
+            ("pants", "men", "JP", "https://www.cos.com/ja-jp/customer-service/size-guide"),
+            ("pants", "women", "JP", "https://www.cos.com/ja-jp/customer-service/size-guide"),
+            ("dress", "women", "JP", "https://www.cos.com/ja-jp/customer-service/size-guide"),
+            ("shoes", "women", "TH", "https://th.cos.com/th_en/size-guide-see"),
+            ("shoes", "men", "AE", "https://ae.cos.com/en/fragments/pdp/size-guide/size-guide-men"),
         )
     ),
 }
@@ -148,9 +152,9 @@ _BRAND_SLOT_FALLBACK: dict[str, tuple[str, str]] = {
     "New Balance": ("US", "https://www.newbalance.com/sizechart-apparel.html"),
     "ASICS": ("US", "https://www.asics.com/us/en-us/aligned-size-charts/"),
     "Levi's": ("US", "https://www.levi.com/US/en_US/info/sizeguide"),
-    "Uniqlo": ("TH", "https://www.uniqlo.com/th/en/size/sizechart.html"),
-    "Zara": ("TH", "https://www.zara.com/th/en/help-center/SizeGuide"),
-    "COS": ("UK", "https://www.cos.com/en_gbp/customer-service/size-guide.html"),
+    "Uniqlo": ("JP", "https://www.uniqlo.com/jp/ja/size/dimension_men.html"),
+    "Zara": ("TH", "https://www.zara.com/th/en/help-center/MySize"),
+    "COS": ("JP", "https://www.cos.com/ja-jp/customer-service/size-guide"),
 }
 
 
