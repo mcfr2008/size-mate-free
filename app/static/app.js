@@ -36,7 +36,9 @@ const translations = {
     hipLabel: "รอบสะโพก",
     guideKindBody: "ตารางอ้างอิง: รอบร่างกาย (body measurements)",
     guideKindGarment: "ตารางอ้างอิง: ขนาดเสื้อผ้าราบบนพื้น (flat garment)",
-    guideOfficialChartLink: "เปิดตารางต้นทางของแบรนด์",
+    guideOfficialChartLink: "ตารางที่นำเข้าในแอป (หมวดนี้)",
+    guideBrandMeasureLink: "วิธีวัดตามไกด์แบรนด์",
+    measureHintNoChart: "ยังไม่มีตารางยืนยันในหมวดนี้ — ใช้วิธีวัดด้านล่างหรือลิงก์แบรนด์ก่อนสั่งซื้อ",
     matchNoteBody: "กรอกค่าร่างกายตามขั้นตอน — ระบบเทียบกับตารางที่นำเข้าในหมวดนี้",
     matchNoteGarmentZara: "ตาราง Zara เป็นขนาดชิ้นราบ: ให้กรอกรอบร่างกายตามด้านล่าง ระบบปรับ ease ก่อนเทียบกับตาราง",
     matchNoteFoot: "วัดความยาวเท้าเป็นเซนติเมตร แล้วเทียบกับตารางรองเท้าของแบรนด์",
@@ -280,7 +282,9 @@ const translations = {
     hipLabel: "Hips",
     guideKindBody: "Chart basis: body measurements",
     guideKindGarment: "Chart basis: flat garment dimensions",
-    guideOfficialChartLink: "Open brand size chart",
+    guideOfficialChartLink: "Imported chart used in this app (this slot)",
+    guideBrandMeasureLink: "How to measure (brand guide)",
+    measureHintNoChart: "No verified in-app chart for this slot — use the guide below or the brand link before buying.",
     matchNoteBody: "Enter body values below — we match the verified chart for this slot.",
     matchNoteGarmentZara: "Zara charts are flat garment cm — enter your body measurements; we apply ease before matching.",
     matchNoteFoot: "Enter foot length in cm to match this brand’s shoe chart.",
@@ -646,11 +650,38 @@ function applyMeasurementFieldLabels(overrides) {
   });
 }
 
+function updateMeasureHintBanner(guide) {
+  const banner = document.getElementById("measure-hint-banner");
+  if (!banner) return;
+  if (converterMode || guide.category === "shoes") {
+    banner.hidden = true;
+    return;
+  }
+  let text = guide.match_note_key ? t(guide.match_note_key) : "";
+  if (guide.chart_available === false) {
+    text = `${t("measureHintNoChart")} ${text}`.trim();
+  }
+  banner.textContent = text;
+  banner.hidden = !text;
+}
+
+function bindGuideLink(element, url, labelKey) {
+  if (!element) return;
+  if (url) {
+    element.href = url;
+    element.textContent = t(labelKey);
+    element.hidden = false;
+  } else {
+    element.hidden = true;
+  }
+}
+
 function renderGuidePanel(prefix, guide) {
   const stepsEl = document.getElementById(`${prefix}-steps`);
   const kindEl = document.getElementById(`${prefix}-kind`);
   const noteEl = document.getElementById(`${prefix}-match-note`);
   const sourceEl = document.getElementById(`${prefix}-source`);
+  const helpEl = document.getElementById(`${prefix}-help`);
   if (!stepsEl || !noteEl) return;
 
   const stepKeys =
@@ -669,13 +700,10 @@ function renderGuidePanel(prefix, guide) {
 
   noteEl.textContent = guide.match_note_key ? t(guide.match_note_key) : "";
 
-  if (sourceEl && guide.source_url) {
-    sourceEl.href = guide.source_url;
-    sourceEl.textContent = t("guideOfficialChartLink");
-    sourceEl.hidden = false;
-  } else if (sourceEl) {
-    sourceEl.hidden = true;
-  }
+  bindGuideLink(helpEl, guide.how_to_measure_url, "guideBrandMeasureLink");
+  bindGuideLink(sourceEl, guide.source_url, "guideOfficialChartLink");
+
+  if (prefix === "measure-guide") updateMeasureHintBanner(guide);
 }
 
 async function refreshMeasurementGuide() {
@@ -690,9 +718,13 @@ async function refreshMeasurementGuide() {
     if (!response.ok) {
       lastMeasurementGuide = null;
       applyMeasurementFieldLabels({});
+      document.getElementById("measure-hint-banner")?.setAttribute("hidden", "");
       return;
     }
     lastMeasurementGuide = await response.json();
+    if (lastMeasurementGuide.chart_available === undefined) {
+      lastMeasurementGuide.chart_available = true;
+    }
     applyMeasurementFieldLabels(lastMeasurementGuide.field_labels || {});
     renderGuidePanel("measure-guide", lastMeasurementGuide);
     renderGuidePanel("foot-measure-guide", lastMeasurementGuide);

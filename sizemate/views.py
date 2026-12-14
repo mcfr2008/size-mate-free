@@ -6,7 +6,7 @@ from django.http import Http404, JsonResponse
 from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
-from app.measurement_guides import resolve_measurement_guide
+from app.measurement_guides import resolve_how_to_measure_url, resolve_measurement_guide
 from app.services.converter import convert_shoe_size
 from app.services.recommender import Range, recommend_size
 from app.services.units import to_cm
@@ -77,14 +77,13 @@ def measurement_guide(request, brand_id: int):
         return _json_error("Invalid category", 422)
 
     chart = pick_verified_chart(brand_id=brand.id, category=category, gender=gender)
-    if chart is None:
-        return _json_error("Verified chart not found", 404)
+    measurement_type = chart.measurement_type if chart is not None else "body"
 
     meta = resolve_measurement_guide(
         brand_name=brand.name,
         category=category,
         gender=gender,
-        measurement_type=chart.measurement_type,
+        measurement_type=measurement_type,
     )
     return JsonResponse(
         {
@@ -95,8 +94,12 @@ def measurement_guide(request, brand_id: int):
             "measurement_type": meta.measurement_type,
             "field_labels": meta.field_labels,
             "match_note_key": meta.match_note_key,
-            "source_url": chart.source_url,
-            "chart_region": chart.region,
+            "chart_available": chart is not None,
+            "source_url": chart.source_url if chart is not None else None,
+            "how_to_measure_url": resolve_how_to_measure_url(
+                brand_name=brand.name, category=category, gender=gender
+            ),
+            "chart_region": chart.region if chart is not None else None,
         }
     )
 
