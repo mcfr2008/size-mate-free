@@ -268,22 +268,37 @@ BRAND_RESEARCH = {
                 "label_th": "ศูนย์ช่วยเหลือตารางไซต์ — ไทย",
                 "url": "https://www.zara.com/th/en/help-center/SizeGuide",
             },
+            {
+                "label_key": "researchZaraMySizeSource",
+                "label_th": "What's My Size — ทางการ",
+                "url": "https://www.zara.com/ww/en/help-center/MySize",
+            },
         ],
     },
     "COS": {
-        "status": "checked",
-        "status_key": "researchCheckedStatus",
+        "status": "partial",
+        "status_key": "researchPartialStatus",
         "detail_key": "researchCosDetail",
         "sources": [
             {
-                "label_key": "researchCosUkSource",
-                "label_th": "ตารางไซต์ — UK",
-                "url": "https://www.cos.com/en_gbp/customer-service/size-guide.html",
+                "label_key": "researchCosJpApparelSource",
+                "label_th": "ตารางไซต์เสื้อผ้า (cm) — ญี่ปุ่น",
+                "url": "https://www.cos.com/ja-jp/customer-service/size-guide",
+            },
+            {
+                "label_key": "researchCosThShoesSource",
+                "label_th": "ตารางรองเท้าผู้หญิง (cm) — ไทย",
+                "url": "https://th.cos.com/th_en/size-guide-see",
+            },
+            {
+                "label_key": "researchCosAeMenShoesSource",
+                "label_th": "ตารางรองเท้าผู้ชาย (cm) — UAE",
+                "url": "https://ae.cos.com/en/fragments/pdp/size-guide/size-guide-men",
             },
             {
                 "label_key": "researchCosUsSource",
                 "label_th": "ตารางไซต์ — US",
-                "url": "https://www.cos.com/en_usd/customer-service/size-guide.html",
+                "url": "https://www.cos.com/en-us/customer-service/size-guide",
             },
         ],
     },
