@@ -348,6 +348,30 @@ BRAND_RESEARCH = {
             },
         ],
     },
+    "Decathlon": {
+        "status": "partial",
+        "status_key": "researchPartialStatus",
+        "detail_key": "researchDecathlonDetail",
+        "sources": [
+            {
+                "label_key": "researchDecathlonSource",
+                "label_th": "ตารางไซส์ — US (เสื้อผ้าเป็นนิ้ว รองเท้ามีซม.)",
+                "url": "https://www.decathlon.com/pages/size-guides",
+            },
+        ],
+    },
+    "Lacoste": {
+        "status": "partial",
+        "status_key": "researchPartialStatus",
+        "detail_key": "researchLacosteDetail",
+        "sources": [
+            {
+                "label_key": "researchLacosteSource",
+                "label_th": "ตารางไซส์ — US (มีแถวเซนติเมตร)",
+                "url": "https://www.lacoste.com/us/sizeguide",
+            },
+        ],
+    },
     "Gap": {
         "status": "partial",
         "status_key": "researchPartialStatus",

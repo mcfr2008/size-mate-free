@@ -218,6 +218,8 @@ _RAW_BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
             ("dress", "women", "JP", "https://www.gu-global.com/jp/ja/size/dimension_women.html"),
         )
     ),
+    "Decathlon": _hub("https://www.decathlon.com/pages/size-guides", "US"),
+    "Lacoste": _hub("https://www.lacoste.com/us/sizeguide", "US"),
     "Gap": _rows(
         (
             ("tops", "men", "UK", "https://www.gap.co.uk/size-guide"),
@@ -254,6 +256,8 @@ _BRAND_SLOT_FALLBACK: dict[str, tuple[str, str]] = {
     "MUJI": ("JP", "https://www.muji.com/jp/ja/store"),
     "GU": ("JP", "https://www.gu-global.com/jp/ja/size/dimension_men.html"),
     "Gap": ("UK", "https://www.gap.co.uk/size-guide"),
+    "Decathlon": ("US", "https://www.decathlon.com/pages/size-guides"),
+    "Lacoste": ("US", "https://www.lacoste.com/us/sizeguide"),
 }
 
 

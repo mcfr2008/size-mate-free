@@ -95,6 +95,14 @@ def test_new_brand_charts_keep_published_centimetres():
     assert ("chest", 99, 104) in gap_medium[1]
     assert ("chest", 88, 96) in muji_medium[1]
     assert ("waist", 76, 81) in gu_pants[1]
+    from app.official_charts import _inches
+
+    decathlon_medium = next(row for row in charts[("Decathlon", "tops", "men")].rows if row[0] == "M")
+    decathlon_shoe = next(row for row in charts[("Decathlon", "shoes", "men")].rows if row[0] == "EU 40")
+    lacoste_small = next(row for row in charts[("Lacoste", "tops", "men")].rows if row[0] == "S")
+    assert ("chest", *_inches(36.2, 37.4)) in decathlon_medium[1]
+    assert ("foot_length", 25.5, 25.5) in decathlon_shoe[1]
+    assert ("chest", 90, 93) in lacoste_small[1]
 
 
 def test_home_page(client):
@@ -114,7 +122,7 @@ def test_home_page_shows_research_progress_separately_from_app_charts(client):
     assert "sources-panel" in _text(response)
     assert 'data-i18n="sourcesTabImported"' in _text(response)
     assert "sources-slot-list" in _text(response)
-    assert "13/13" in _text(response)
+    assert "15/15" in _text(response)
     assert 'data-i18n="partialSampleNote"' in _text(response)
     assert "https://www.nike.com/size-fit/womens-tops-alpha" in _text(response)
     assert "https://www.nike.com/size-fit/mens-tops-alpha" in _text(response)
@@ -125,7 +133,7 @@ def test_home_page_shows_research_progress_separately_from_app_charts(client):
     assert 'data-source-filter="imported"' in _text(response)
     assert 'data-i18n="officialLinksTotal"' in _text(response)
     assert 'data-i18n="researchZaraDetail"' in _text(response)
-    assert _text(response).count("sources-brand-item") == 13
+    assert _text(response).count("sources-brand-item") == 15
 
 
 def test_brand_logos_are_served_from_local_assets(client):
@@ -145,6 +153,8 @@ def test_brand_logos_are_served_from_local_assets(client):
         "MUJI": "/static/brands/muji.svg",
         "GU": "/static/brands/gu.svg",
         "Gap": "/static/brands/gap.svg",
+        "Decathlon": "/static/brands/decathlon.svg",
+        "Lacoste": "/static/brands/lacoste.svg",
     }
     brands = {brand["name"]: brand for brand in _json(response)}
 

@@ -4,7 +4,7 @@
 
 ### Enter body measurements, get size suggestions from official brand charts — Thai/English UI
 
-Compare apparel and shoe sizes across **13 brands** using imported charts with **stated units**, plus rough cross-region shoe conversion and a data-sources panel showing verified coverage (**7 slots per brand**).
+Compare apparel and shoe sizes across **15 brands** using imported charts with **stated units**, plus rough cross-region shoe conversion and a data-sources panel showing verified coverage (**7 slots per brand**).
 
 ## 💡 What it helps with
 
@@ -81,7 +81,7 @@ Copy `.env.example` to `.env` (optional in dev). For production set `DJANGO_DEBU
 
 - **Thai / English** toggle
 - **Data sources** panel: catalog links vs verified imported charts
-- **13/13** brands with at least one verified slot (current KPI)
+- **15/15** brands with at least one verified slot (current KPI)
 
 <a id="connect"></a>
 
@@ -149,7 +149,7 @@ Stack: **Django 5**, Jinja2, pandas.
 | Area | Status |
 | --- | --- |
 | Web UI + API | ✅ |
-| 13 brands with ≥1 verified slot | ✅ |
+| 15 brands with ≥1 verified slot | ✅ |
 | Zara 7/7 garment/product charts | ✅ |
 | Brand-specific measure guides (pre-recommend) | ✅ |
 | Django migration (from FastAPI) | ✅ |

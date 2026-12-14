@@ -19,6 +19,8 @@ BRAND_NAMES = [
     ("MUJI", "JP", "JP nude measurements in cm"),
     ("GU", "JP", "JP nude measurements in cm"),
     ("Gap", "US", "UK chart prints cm beside inches"),
+    ("Decathlon", "FR", "US guide states inches; shoes print cm"),
+    ("Lacoste", "FR", "US guide prints cm beside inches"),
 ]
 
 BRAND_LOGOS = {
@@ -35,6 +37,8 @@ BRAND_LOGOS = {
     "MUJI": "/static/brands/muji.svg",
     "GU": "/static/brands/gu.svg",
     "Gap": "/static/brands/gap.svg",
+    "Decathlon": "/static/brands/decathlon.svg",
+    "Lacoste": "/static/brands/lacoste.svg",
 }
 
 

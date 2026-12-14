@@ -1057,6 +1057,8 @@ def official_charts() -> tuple[OfficialChart, ...]:
         *_muji_charts(),
         *_gu_charts(),
         *_gap_charts(),
+        *_decathlon_charts(),
+        *_lacoste_charts(),
     ]
     return tuple(charts)
 
@@ -1182,4 +1184,135 @@ def _gap_charts() -> list[OfficialChart]:
         OfficialChart("Gap", "tops", "women", "UK", url, women),
         OfficialChart("Gap", "pants", "women", "UK", url, _drop_measure(women, "chest")),
         OfficialChart("Gap", "dress", "women", "UK", url, women),
+    ]
+
+
+def _inch_measures(label: str, **ranges: tuple[float, float]):
+    measures = tuple(
+        (key, *_inches(low, high))
+        for key in ("chest", "waist", "hip")
+        if (pair := ranges.get(key)) is not None
+        for low, high in [pair]
+    )
+    return (label, measures)
+
+
+def _eu_foot_rows(pairs: tuple[tuple[float, float], ...]):
+    seen = set()
+    rows = []
+    for eu_size, centimeters in pairs:
+        label = f"EU {_label(eu_size)}"
+        if label in seen:
+            continue
+        seen.add(label)
+        rows.append(_point(label, centimeters))
+    return tuple(rows)
+
+
+def _decathlon_charts() -> list[OfficialChart]:
+    """Decathlon US size guide. Apparel inches are converted; shoe cm is copied as printed."""
+    url = "https://www.decathlon.com/pages/size-guides"
+    men_tops = (
+        _inch_measures("XS", chest=(33.1, 34.3), waist=(27.6, 28.7)),
+        _inch_measures("S", chest=(34.6, 35.8), waist=(29.1, 30.3)),
+        _inch_measures("M", chest=(36.2, 37.4), waist=(30.7, 31.9)),
+        _inch_measures("L", chest=(37.8, 40.6), waist=(32.3, 35.0)),
+        _inch_measures("XL", chest=(40.9, 44.5), waist=(35.4, 39.4)),
+        _inch_measures("2XL", chest=(44.9, 48.4), waist=(39.8, 43.7)),
+        _inch_measures("3XL", chest=(48.8, 53.1), waist=(44.1, 48.4)),
+    )
+    men_pants = (
+        _inch_measures("XS", waist=(26.0, 28.0), hip=(31.5, 33.5)),
+        _inch_measures("S", waist=(28.3, 30.3), hip=(33.9, 35.8)),
+        _inch_measures("M", waist=(30.7, 32.7), hip=(36.2, 38.2)),
+        _inch_measures("L", waist=(33.1, 35.0), hip=(38.6, 40.9)),
+        _inch_measures("XL", waist=(35.4, 38.2), hip=(41.3, 43.7)),
+        _inch_measures("2XL", waist=(38.6, 41.3), hip=(44.1, 46.5)),
+        _inch_measures("3XL", waist=(41.7, 44.5), hip=(46.9, 49.6)),
+    )
+    women_tops = (
+        _inch_measures("2XS", chest=(31.5, 32.7), waist=(22.8, 24.4)),
+        _inch_measures("XS", chest=(33.1, 34.3), waist=(24.4, 25.6)),
+        _inch_measures("S", chest=(34.6, 35.8), waist=(26.0, 27.2)),
+        _inch_measures("M", chest=(36.2, 37.4), waist=(27.6, 28.7)),
+        _inch_measures("L", chest=(37.8, 40.6), waist=(29.1, 33.1)),
+        _inch_measures("XL", chest=(40.9, 44.5), waist=(33.5, 37.8)),
+        _inch_measures("2XL", chest=(44.9, 48.4), waist=(38.2, 42.5)),
+    )
+    women_pants = (
+        _inch_measures("2XS", waist=(23.6, 24.8), hip=(31.1, 33.5)),
+        _inch_measures("XS", waist=(25.2, 26.8), hip=(33.5, 35.4)),
+        _inch_measures("S", waist=(27.2, 28.7), hip=(35.4, 37.8)),
+        _inch_measures("M", waist=(29.1, 31.1), hip=(37.8, 40.2)),
+        _inch_measures("L", waist=(31.5, 33.9), hip=(40.2, 42.5)),
+        _inch_measures("XL", waist=(34.3, 36.6), hip=(42.5, 44.9)),
+        _inch_measures("2XL", waist=(37.0, 39.4), hip=(44.9, 47.2)),
+    )
+    men_shoes = _eu_foot_rows((
+        (38.5, 24.5), (39, 24.5), (39.5, 25), (40, 25.5), (40.5, 25.5),
+        (41, 26), (41.5, 26.5), (42, 26.5), (42.5, 27), (43, 27.5),
+        (43.5, 27.5), (44, 28), (44.5, 28.5), (45, 28.5), (45.5, 29),
+        (46, 29.5), (46.5, 29.5),
+    ))
+    women_shoes = _eu_foot_rows((
+        (34, 20.8), (34.5, 21.3), (35, 22), (35.5, 22.5), (36, 22.5),
+        (36.5, 23), (37, 23.5), (38, 24), (38.5, 24.5), (39, 24.5),
+        (39.5, 25), (40, 25.5), (40.5, 25.5), (41, 26), (41.5, 26.5),
+        (42, 26.5),
+    ))
+    return [
+        OfficialChart("Decathlon", "tops", "men", "US", url, men_tops),
+        OfficialChart("Decathlon", "pants", "men", "US", url, men_pants),
+        OfficialChart("Decathlon", "tops", "women", "US", url, women_tops),
+        OfficialChart("Decathlon", "pants", "women", "US", url, women_pants),
+        OfficialChart("Decathlon", "dress", "women", "US", url, women_tops),
+        OfficialChart("Decathlon", "shoes", "men", "US", url, men_shoes),
+        OfficialChart("Decathlon", "shoes", "women", "US", url, women_shoes),
+    ]
+
+
+def _lacoste_charts() -> list[OfficialChart]:
+    """Centimetre rows printed on the Lacoste US size guide, next to the inch rows."""
+    url = "https://www.lacoste.com/us/sizeguide"
+    men = (
+        _measure_row("XS", ("chest", 87, 87), ("waist", 73, 73)),
+        _measure_row("S", ("chest", 90, 93), ("waist", 77, 81)),
+        _measure_row("M", ("chest", 97, 101), ("waist", 85, 89)),
+        _measure_row("L", ("chest", 105, 109), ("waist", 93, 97)),
+        _measure_row("XL", ("chest", 113, 117), ("waist", 101, 106)),
+        _measure_row("2XL", ("chest", 121, 125), ("waist", 111, 116)),
+        _measure_row("3XL", ("chest", 129, 129), ("waist", 121, 121)),
+        _measure_row("4XL", ("chest", 134, 134), ("waist", 126, 126)),
+        _measure_row("1XG", ("chest", 139, 139), ("waist", 131, 131)),
+        _measure_row("2XG", ("chest", 144, 144), ("waist", 136, 136)),
+    )
+    women = (
+        _measure_row("XS", ("chest", 78, 78), ("waist", 60, 60), ("hip", 86, 86)),
+        _measure_row("S", ("chest", 82, 86), ("waist", 64, 68), ("hip", 90, 94)),
+        _measure_row("M", ("chest", 90, 94), ("waist", 72, 76), ("hip", 98, 102)),
+        _measure_row("L", ("chest", 98, 102), ("waist", 80, 84), ("hip", 106, 110)),
+        _measure_row("XL", ("chest", 107, 112), ("waist", 89, 94), ("hip", 115, 120)),
+    )
+    men_shoes = (
+        _point("US 7", 24.6), _point("US 7.5", 25.1), _point("US 8", 25.4),
+        _point("US 8.5", 25.8), _point("US 9", 26.5), _point("US 9.5", 26.7),
+        _point("US 10", 27.1), _point("US 10.5", 27.8), _point("US 11", 28),
+        _point("US 11.5", 28.5), _point("US 12", 29.1), _point("US 12.5", 29.4),
+        _point("US 13", 30), _point("US 14", 30.5), _point("US 15", 31),
+    )
+    women_shoes = (
+        _point("US 5", 22.7), _point("US 5.5", 22.9), _point("US 6", 23.8),
+        _point("US 6.5", 24), _point("US 7", 24.3), _point("US 7.5", 25.1),
+        _point("US 8", 25.4), _point("US 8.5", 25.6), _point("US 9", 25.8),
+        _point("US 9.5", 26.3), _point("US 10", 26.7), _point("US 10.5", 27),
+        _point("US 11", 27.4),
+    )
+    return [
+        OfficialChart("Lacoste", "tops", "men", "US", url, men),
+        OfficialChart("Lacoste", "pants", "men", "US", url, _drop_measure(men, "chest")),
+        OfficialChart("Lacoste", "tops", "women", "US", url, women),
+        OfficialChart("Lacoste", "pants", "women", "US", url, _drop_measure(women, "chest")),
+        OfficialChart("Lacoste", "dress", "women", "US", url, women),
+        OfficialChart("Lacoste", "shoes", "men", "US", url, men_shoes),
+        OfficialChart("Lacoste", "shoes", "women", "US", url, women_shoes),
     ]
