@@ -38,9 +38,15 @@ body {
 .measure-guide-figure {
   display: block;
   width: 100%;
-  max-width: min(300px, 100%);
+  max-width: min(340px, 100%);
   height: auto;
   margin: 0 auto;
+}
+
+#foot-measure-guide-figure,
+#measure-guide-figure {
+  min-height: 140px;
+  object-fit: contain;
 }
 
 .measure-guide-figure-caption {

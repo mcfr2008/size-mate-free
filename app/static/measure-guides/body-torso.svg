@@ -1,53 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 360" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380" role="img" aria-labelledby="title desc">
   <title id="title">Body measurement guide</title>
-  <desc id="desc">Chest, waist, and hip measurement positions on a body outline</desc>
+  <desc id="desc">Chest waist hip with measuring tape bands</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f0f6fc"/>
-      <stop offset="100%" stop-color="#e7eef7"/>
+      <stop offset="0%" stop-color="#f4f8fc"/>
+      <stop offset="100%" stop-color="#eaf1f9"/>
     </linearGradient>
-    <linearGradient id="body" x1="140" y1="40" x2="140" y2="320" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#dfe6f0"/>
-      <stop offset="100%" stop-color="#c8d3e3"/>
+    <linearGradient id="body" x1="150" y1="40" x2="150" y2="320">
+      <stop offset="0%" stop-color="#e8edf4"/>
+      <stop offset="100%" stop-color="#d2dce9"/>
     </linearGradient>
-    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#066fd1" flood-opacity="0.08"/>
+    <linearGradient id="tape" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f6e05e"/>
+      <stop offset="50%" stop-color="#ecc94b"/>
+      <stop offset="100%" stop-color="#d69e2e"/>
+    </linearGradient>
+    <filter id="soft">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#066fd1" flood-opacity="0.1"/>
     </filter>
-    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <path d="M0,0 L8,4 L0,8 Z" fill="#066fd1"/>
-    </marker>
-    <marker id="arrow-coral" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <path d="M0,0 L8,4 L0,8 Z" fill="#e85d4c"/>
-    </marker>
-    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <path d="M0,0 L8,4 L0,8 Z" fill="#2fb344"/>
-    </marker>
   </defs>
-  <rect width="280" height="360" rx="16" fill="url(#bg)"/>
+  <rect width="300" height="380" rx="16" fill="url(#bg)"/>
   <g filter="url(#soft)">
-    <ellipse cx="140" cy="52" rx="28" ry="32" fill="url(#body)" stroke="#9aacc4" stroke-width="1.5"/>
-    <path fill="url(#body)" stroke="#9aacc4" stroke-width="1.5" stroke-linejoin="round"
-      d="M108 78c0 0-8 24-6 52 2 20 10 38 10 56 0 12-4 22-8 32h80c-4-10-8-20-8-32 0-18 8-36 10-56 2-28-6-52-6-52-12-6-24-6-36 0z"/>
-    <path fill="#eef2f8" stroke="#b8c5d8" stroke-width="1.2" d="M118 78c18-8 26-8 44 0v14c-22-6-44-6-44 0z"/>
+    <ellipse cx="150" cy="62" rx="30" ry="34" fill="url(#body)" stroke="#94a3b8" stroke-width="1.5"/>
+    <path fill="url(#body)" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round"
+      d="M115 92 C105 130 108 180 112 230 C114 268 108 300 104 330 H196 C192 300 186 268 188 230 C192 180 195 130 185 92 C165 82 135 82 115 92 Z"/>
+    <path fill="#f1f5f9" stroke="#cbd5e0" d="M125 92 C150 78 175 78 175 92 V108 C150 100 125 100 125 92 Z"/>
   </g>
-  <!-- chest -->
-  <ellipse cx="140" cy="118" rx="54" ry="14" fill="none" stroke="#066fd1" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.9"/>
-  <line x1="24" y1="118" x2="56" y2="118" stroke="#066fd1" stroke-width="2" marker-end="url(#arrow-blue)"/>
-  <line x1="224" y1="118" x2="256" y2="118" stroke="#066fd1" stroke-width="2" marker-end="url(#arrow-blue)"/>
-  <circle cx="24" cy="118" r="6" fill="#066fd1"/>
-  <!-- waist -->
-  <ellipse cx="140" cy="168" rx="42" ry="12" fill="none" stroke="#e85d4c" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.9"/>
-  <line x1="24" y1="168" x2="56" y2="168" stroke="#e85d4c" stroke-width="2" marker-end="url(#arrow-coral)"/>
-  <line x1="224" y1="168" x2="256" y2="168" stroke="#e85d4c" stroke-width="2" marker-end="url(#arrow-coral)"/>
-  <circle cx="24" cy="168" r="6" fill="#e85d4c"/>
-  <!-- hip -->
-  <ellipse cx="140" cy="222" rx="50" ry="14" fill="none" stroke="#2fb344" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.9"/>
-  <line x1="24" y1="222" x2="56" y2="222" stroke="#2fb344" stroke-width="2" marker-end="url(#arrow-green)"/>
-  <line x1="224" y1="222" x2="256" y2="222" stroke="#2fb344" stroke-width="2" marker-end="url(#arrow-green)"/>
-  <circle cx="24" cy="222" r="6" fill="#2fb344"/>
-  <g font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600">
-    <rect x="196" y="108" width="56" height="20" rx="6" fill="#066fd1" opacity="0.12"/>
-    <rect x="196" y="158" width="52" height="20" rx="6" fill="#e85d4c" opacity="0.12"/>
-    <rect x="196" y="212" width="44" height="20" rx="6" fill="#2fb344" opacity="0.12"/>
-  </g>
+  <!-- tapes -->
+  <ellipse cx="150" cy="128" rx="58" ry="16" fill="none" stroke="url(#tape)" stroke-width="7"/>
+  <ellipse cx="150" cy="128" rx="58" ry="16" fill="none" stroke="#066fd1" stroke-width="2.5" stroke-dasharray="1 0"/>
+  <rect x="194" y="120" width="14" height="16" rx="2" fill="#718096"/>
+  <ellipse cx="150" cy="182" rx="46" ry="13" fill="none" stroke="url(#tape)" stroke-width="7"/>
+  <ellipse cx="150" cy="182" rx="46" ry="13" fill="none" stroke="#e85d4c" stroke-width="2.5"/>
+  <rect x="190" y="174" width="14" height="16" rx="2" fill="#718096"/>
+  <ellipse cx="150" cy="238" rx="54" ry="15" fill="none" stroke="url(#tape)" stroke-width="7"/>
+  <ellipse cx="150" cy="238" rx="54" ry="15" fill="none" stroke="#2fb344" stroke-width="2.5"/>
+  <rect x="198" y="230" width="14" height="16" rx="2" fill="#718096"/>
+  <circle cx="52" cy="128" r="8" fill="#066fd1"/>
+  <circle cx="52" cy="182" r="8" fill="#e85d4c"/>
+  <circle cx="52" cy="238" r="8" fill="#2fb344"/>
 </svg>
