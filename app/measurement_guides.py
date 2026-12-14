@@ -1,0 +1,147 @@
+"""Brand- and chart-aware measurement guide keys for the recommend form."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class MeasurementGuideMeta:
+    guide_id: str
+    measurement_type: str
+    field_labels: dict[str, str]
+    match_note_key: str | None = None
+
+
+def resolve_measurement_guide(
+    *,
+    brand_name: str,
+    category: str,
+    gender: str,
+    measurement_type: str,
+) -> MeasurementGuideMeta:
+    if category == "shoes":
+        guide_id = "foot_standard"
+        if measurement_type == "garment":
+            guide_id = "foot_garment_product"
+        if brand_name in {"Nike", "Jordan"}:
+            guide_id = "foot_nike"
+        elif brand_name == "Adidas":
+            guide_id = "foot_adidas"
+        elif brand_name == "New Balance":
+            guide_id = "foot_new_balance"
+        elif brand_name == "ASICS":
+            guide_id = "foot_asics"
+        return MeasurementGuideMeta(
+            guide_id=guide_id,
+            measurement_type=measurement_type,
+            field_labels={},
+            match_note_key="matchNoteFoot" if measurement_type == "body" else "matchNoteFootGarment",
+        )
+
+    if measurement_type == "garment":
+        return MeasurementGuideMeta(
+            guide_id="garment_zara",
+            measurement_type="garment",
+            field_labels=_body_field_labels(gender),
+            match_note_key="matchNoteGarmentZara",
+        )
+
+    guide_id = "body_standard"
+    field_labels = _body_field_labels(gender)
+
+    if brand_name == "Nike" and gender == "women" and category in {"tops", "dress"}:
+        guide_id = "body_nike_women"
+        field_labels["chest"] = "bustLabel"
+    elif brand_name == "Nike" and gender == "men" and category == "tops":
+        guide_id = "body_nike_men_tops"
+    elif brand_name == "Adidas":
+        guide_id = "body_adidas"
+    elif brand_name == "Uniqlo":
+        guide_id = "body_uniqlo"
+    elif brand_name == "Levi's" and category == "pants":
+        guide_id = "body_levis_pants"
+    elif brand_name == "H&M":
+        guide_id = "body_hm"
+    elif brand_name == "COS":
+        guide_id = "body_cos"
+    elif brand_name == "Zara":
+        guide_id = "body_zara_fallback"
+    elif brand_name == "ASICS" and gender == "women" and category == "tops":
+        guide_id = "body_asics_women"
+        field_labels["chest"] = "bustLabel"
+    elif brand_name == "Puma":
+        guide_id = "body_puma"
+
+    return MeasurementGuideMeta(
+        guide_id=guide_id,
+        measurement_type=measurement_type,
+        field_labels=field_labels,
+        match_note_key="matchNoteBody",
+    )
+
+
+def _body_field_labels(gender: str) -> dict[str, str]:
+    labels = {
+        "height": "heightLabel",
+        "chest": "chestLabel",
+        "waist": "waistLabel",
+        "hip": "hipLabel",
+    }
+    if gender == "women":
+        labels["chest"] = "chestWomenLabel"
+    return labels
+
+
+GUIDE_STEP_KEYS: dict[str, tuple[str, ...]] = {
+    "body_standard": (
+        "guideBodyStandard1",
+        "guideBodyStandard2",
+        "guideBodyStandard3",
+    ),
+    "body_nike_women": (
+        "guideBodyNikeWomen1",
+        "guideBodyNikeWomen2",
+        "guideBodyNikeWomen3",
+    ),
+    "body_nike_men_tops": (
+        "guideBodyNikeMen1",
+        "guideBodyNikeMen2",
+        "guideBodyStandard3",
+    ),
+    "body_adidas": (
+        "guideBodyAdidas1",
+        "guideBodyStandard2",
+        "guideBodyStandard3",
+    ),
+    "body_uniqlo": (
+        "guideBodyUniqlo1",
+        "guideBodyUniqlo2",
+        "guideBodyStandard3",
+    ),
+    "body_levis_pants": (
+        "guideBodyLevis1",
+        "guideBodyLevis2",
+        "guideBodyStandard3",
+    ),
+    "body_hm": ("guideBodyHm1", "guideBodyStandard2", "guideBodyStandard3"),
+    "body_cos": ("guideBodyCos1", "guideBodyStandard2", "guideBodyStandard3"),
+    "body_zara_fallback": ("guideBodyZaraFallback1", "guideBodyStandard2"),
+    "body_asics_women": (
+        "guideBodyAsicsWomen1",
+        "guideBodyNikeWomen2",
+        "guideBodyStandard3",
+    ),
+    "body_puma": ("guideBodyPuma1", "guideBodyStandard2", "guideBodyStandard3"),
+    "garment_zara": (
+        "guideGarmentZara1",
+        "guideGarmentZara2",
+        "guideGarmentZara3",
+    ),
+    "foot_standard": ("guideFootStandard1", "guideFootStandard2"),
+    "foot_garment_product": ("guideFootGarment1", "guideFootStandard2"),
+    "foot_nike": ("guideFootNike1", "guideFootStandard2"),
+    "foot_adidas": ("guideFootAdidas1", "guideFootStandard2"),
+    "foot_new_balance": ("guideFootNewBalance1", "guideFootStandard2"),
+    "foot_asics": ("guideFootAsics1", "guideFootStandard2"),
+}

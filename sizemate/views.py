@@ -6,11 +6,11 @@ from django.http import Http404, JsonResponse
 from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
-from django.db.models import Case, IntegerField, Value, When
-
+from app.measurement_guides import resolve_measurement_guide
 from app.services.converter import convert_shoe_size
 from app.services.recommender import Range, recommend_size
 from app.services.units import to_cm
+from sizemate.charts import pick_verified_chart
 from sizemate.home_context import build_home_context
 from sizemate.models import Brand, SizeChart, SizeChartRow, SizeMeasurement
 
@@ -64,6 +64,43 @@ def brand_charts(request, brand_id: int):
     )
 
 
+@require_GET
+def measurement_guide(request, brand_id: int):
+    try:
+        brand = Brand.objects.get(pk=brand_id)
+    except Brand.DoesNotExist as exc:
+        raise Http404("Brand not found") from exc
+
+    category = request.GET.get("category")
+    gender = request.GET.get("gender", "unisex")
+    if category not in {"tops", "pants", "dress", "shoes"}:
+        return _json_error("Invalid category", 422)
+
+    chart = pick_verified_chart(brand_id=brand.id, category=category, gender=gender)
+    if chart is None:
+        return _json_error("Verified chart not found", 404)
+
+    meta = resolve_measurement_guide(
+        brand_name=brand.name,
+        category=category,
+        gender=gender,
+        measurement_type=chart.measurement_type,
+    )
+    return JsonResponse(
+        {
+            "brand": brand.name,
+            "category": category,
+            "gender": gender,
+            "guide_id": meta.guide_id,
+            "measurement_type": meta.measurement_type,
+            "field_labels": meta.field_labels,
+            "match_note_key": meta.match_note_key,
+            "source_url": chart.source_url,
+            "chart_region": chart.region,
+        }
+    )
+
+
 def _json_error(message: str, status: int) -> JsonResponse:
     return JsonResponse({"detail": message}, status=status)
 
@@ -102,31 +139,10 @@ def recommend(request):
         if height is not None and (height < 50 or height > 250):
             return _json_error("Height must be between 50 and 250 cm", 422)
 
-    allowed_genders = [gender, "unisex"]
-    if gender == "unisex":
-        allowed_genders.append("men")
-
-    chart = (
-        SizeChart.objects.filter(
-            brand_id=brand.id,
-            category=category,
-            status="verified",
-            gender__in=allowed_genders,
-        )
-        .annotate(
-            gender_rank=Case(
-                When(gender=gender, then=Value(2)),
-                When(gender="unisex", then=Value(1)),
-                default=Value(0),
-                output_field=IntegerField(),
-            )
-        )
-        .order_by("-gender_rank", "-priority")
-        .prefetch_related("rows__measurements")
-        .first()
-    )
-    if chart is None:
+    picked = pick_verified_chart(brand_id=brand.id, category=category, gender=gender)
+    if picked is None:
         return _json_error("Verified chart not found", 404)
+    chart = SizeChart.objects.filter(pk=picked.pk).prefetch_related("rows__measurements").first()
 
     chart_rows = []
     for row in chart.rows.all():

@@ -30,8 +30,45 @@ const translations = {
     measureGuide: "วัดรอบอก รอบเอว และรอบสะโพก โดยให้สายวัดแนบลำตัวแต่ไม่รัดแน่น",
     heightLabel: "ส่วนสูง",
     chestLabel: "รอบอก",
+    chestWomenLabel: "รอบอก",
+    bustLabel: "รอบอก (Bust)",
     waistLabel: "รอบเอว",
     hipLabel: "รอบสะโพก",
+    guideKindBody: "ตารางอ้างอิง: รอบร่างกาย (body measurements)",
+    guideKindGarment: "ตารางอ้างอิง: ขนาดเสื้อผ้าราบบนพื้น (flat garment)",
+    guideOfficialChartLink: "เปิดตารางต้นทางของแบรนด์",
+    matchNoteBody: "กรอกค่าร่างกายตามขั้นตอน — ระบบเทียบกับตารางที่นำเข้าในหมวดนี้",
+    matchNoteGarmentZara: "ตาราง Zara เป็นขนาดชิ้นราบ: ให้กรอกรอบร่างกายตามด้านล่าง ระบบปรับ ease ก่อนเทียบกับตาราง",
+    matchNoteFoot: "วัดความยาวเท้าเป็นเซนติเมตร แล้วเทียบกับตารางรองเท้าของแบรนด์",
+    matchNoteFootGarment: "บางตารางรองเท้าอ้างถึงความยาวชิ้น — ยังกรอกความยาวเท้าจริงเหมือนเดิม",
+    guideBodyStandard1: "สวมชุดชั้นในบางๆ ยืนตรง ผ่อนคลายหายใจตามปกติ",
+    guideBodyStandard2: "รอบอก: วัดรอบส่วนที่กว้างที่สุดของหน้าอก สายวัดขนานพื้น",
+    guideBodyStandard3: "รอบเอว: วัดรอบเอวตามธรรมชาติ (มักอยู่เหนือสะดือเล็กน้อย) — รอบสะโพก: บริเวณกว้างที่สุดของสะโพก",
+    guideBodyNikeWomen1: "ตามตาราง Nike สำหรับท่อนบนผู้หญิง: ใช้รอบ Bust (กว้างสุดของหน้าอก) ไม่ใช่ขนาดใต้อ两臂",
+    guideBodyNikeWomen2: "รอบเอว: วัดบริเวณเอวตามธรรมชาติ — รอบสะโพก: กว้างสุดที่สะโพก",
+    guideBodyNikeWomen3: "ถ้ามีทั้งสามค่า จะได้คำแนะนำที่มั่นใจกว่า",
+    guideBodyNikeMen1: "ตามตาราง Nike ท่อนบนผู้ชาย: วัดรอบอกรอบส่วนที่กว้างที่สุดของหน้าอกหรือรอบหลัง",
+    guideBodyNikeMen2: "รอบเอวและรอบสะโพกวัดแนบผิว ไม่ดึงสายแน่น",
+    guideBodyAdidas1: "Adidas ใช้ค่ารอบร่างกาย — วัดยืนตรง สายวัดระดับกันเองทั้งตัว",
+    guideBodyUniqlo1: "Uniqlo ใช้มิติร่างกาย (body / ヌード寸法 ในภูมิภาคบางตลาด) ไม่ใช่ขนาดเสื้อราบ",
+    guideBodyUniqlo2: "ส่วนสูงช่วยเลือกความยาวเสื้อ/กางเกง — รอบอก/เอว/สะโพกเป็นหลักสำหรับไซต์",
+    guideBodyLevis1: "Levi's กางเกง: รอบเอววัดตรงตำแหน่งที่กางเกงจะพาด (มักต่ำกว่าเอวธรรมชาติเล็กน้อย)",
+    guideBodyLevis2: "รอบสะโพก (seat): วัดรอบกว้างสุดที่สะโพกและต้นขา",
+    guideBodyHm1: "H&M: ใช้มิติร่างกายมาตรฐาน — วัดรอบอก เอว สะโพกตามแนวรอบตัว",
+    guideBodyCos1: "COS: วัดรอบร่างกายแนบผิว สอดคล้องกับไกด์ไซต์ทางการของแบรนด์",
+    guideBodyZaraFallback1: "หมวดนี้ยังไม่มีตารางยืนยันในแอป — ใช้วิธีวัดรอบร่างกายมาตรฐานจนกว่าจะมีตารางนำเข้า",
+    guideBodyAsicsWomen1: "ASICS เสื้อผู้หญิง: ตารางมักเรียก Bust — วัดรอบกว้างสุดของหน้าอก",
+    guideBodyPuma1: "Puma: วัดรอบร่างกายตามไกด์ทางการ — รอบอก เอว สะโพกในแนวรอบตัว",
+    guideGarmentZara1: "Zara แสดง Product Measurements เป็นเซนติเมตรของเสื้อวางราบ (เช่น ครึ่งรอบอก × 2)",
+    guideGarmentZara2: "ในฟอร์มนี้ให้กรอกรอบร่างกายจริงของคุณ (ไม่ใช่ขนาดชิ้น) ตามขั้นตอนด้านล่าง",
+    guideGarmentZara3: "ระบบจะปรับค่า ease ก่อนเทียบกับตาราง flat ของสินค้า",
+    guideFootStandard1: "ยืนบนพื้นแข็ง แบกน้ำหนักตามปกติ (ไม่เหยียบส้นเท้าลงแรง)",
+    guideFootStandard2: "วัดจากส้นเท้าถึงปลายนิ้วที่ยาวที่สุด — เย็นบ่ายมักยาวกว่า",
+    guideFootGarment1: "ตารางบางรุ่นอ้างถึงความยาวชิ้นรองเท้า — ให้วัดเท้าจริงแล้วกรอกความยาวที่ใช้สวม",
+    guideFootNike1: "Nike: วัดความยาวเท้าตามไกด์ size & fit — ยืนตรง ใช้เท้าที่ใหญ่กว่าถ้าวัดสองข้างไม่เท่า",
+    guideFootAdidas1: "Adidas: วัดความยาวจากส้นถึงนิ้วยาวสุด ตรงกับตารางรองเท้าทางการ",
+    guideFootNewBalance1: "New Balance: ความยาวเท้าเป็นหลัก — ความกว้างขึ้นกับรุ่น (ไม่กรอกในฟอร์มนี้)",
+    guideFootAsics1: "ASICS: วัดความยาวเท้าตามไกด์รองเท้าญี่ปุ่น/สากลของแบรนด์",
     footMeasurements: "ขนาดเท้า",
     footMeasureGuide: "ยืนบนพื้นราบ แล้ววัดจากส้นเท้าถึงปลายนิ้วที่ยาวที่สุด",
     footLengthLabel: "ความยาวเท้า",
@@ -237,8 +274,45 @@ const translations = {
     measureGuide: "Measure your chest, waist, and hips with the tape level and snug, but not tight.",
     heightLabel: "Height",
     chestLabel: "Chest",
+    chestWomenLabel: "Chest",
+    bustLabel: "Bust",
     waistLabel: "Waist",
     hipLabel: "Hips",
+    guideKindBody: "Chart basis: body measurements",
+    guideKindGarment: "Chart basis: flat garment dimensions",
+    guideOfficialChartLink: "Open brand size chart",
+    matchNoteBody: "Enter body values below — we match the verified chart for this slot.",
+    matchNoteGarmentZara: "Zara charts are flat garment cm — enter your body measurements; we apply ease before matching.",
+    matchNoteFoot: "Enter foot length in cm to match this brand’s shoe chart.",
+    matchNoteFootGarment: "Some shoe pages list insole/last length — still enter your actual foot length here.",
+    guideBodyStandard1: "Wear light underwear, stand straight, breathe normally.",
+    guideBodyStandard2: "Chest: measure around the fullest part, tape parallel to the floor.",
+    guideBodyStandard3: "Waist: natural waist — hips: fullest part of the seat/hips.",
+    guideBodyNikeWomen1: "Nike women’s tops use Bust at the fullest part of the chest, not under the arms only.",
+    guideBodyNikeWomen2: "Waist at natural waist; hip at the fullest point.",
+    guideBodyNikeWomen3: "All three values improve confidence when present.",
+    guideBodyNikeMen1: "Nike men’s tops: chest around the fullest part of chest/back.",
+    guideBodyNikeMen2: "Waist and hip: tape snug, not tight.",
+    guideBodyAdidas1: "Adidas body charts: stand straight; keep the tape level all around.",
+    guideBodyUniqlo1: "Uniqlo uses body measurements (ヌード寸法 in some regions), not flat garment lay-flat numbers.",
+    guideBodyUniqlo2: "Height helps length; chest/waist/hip drive alpha size.",
+    guideBodyLevis1: "Levi’s jeans: waist where the waistband will sit (often slightly below natural waist).",
+    guideBodyLevis2: "Seat/hip: fullest part across hips and upper thighs.",
+    guideBodyHm1: "H&M: standard body circumferences for chest, waist, and hip.",
+    guideBodyCos1: "COS: body measurements per the official size guide — tape close to skin.",
+    guideBodyZaraFallback1: "No verified in-app chart for this slot yet — use standard body measuring until imported.",
+    guideBodyAsicsWomen1: "ASICS women’s tops often label Bust — measure fullest chest.",
+    guideBodyPuma1: "Puma: body measurements per brand guide — chest, waist, hip around the body.",
+    guideGarmentZara1: "Zara Product Measurements are flat-lay cm (e.g. half-chest × 2 on the product page).",
+    guideGarmentZara2: "In this form, enter your real body measurements, not the garment numbers.",
+    guideGarmentZara3: "We apply ease before comparing to the flat chart.",
+    guideFootStandard1: "Stand on a hard floor with normal weight on the foot.",
+    guideFootStandard2: "Heel to longest toe — feet are often longer later in the day.",
+    guideFootGarment1: "If the product lists shoe piece length, still measure and enter your foot length.",
+    guideFootNike1: "Nike: per size & fit — stand straight; use the longer foot if sizes differ.",
+    guideFootAdidas1: "Adidas: heel to longest toe per the official shoe size chart.",
+    guideFootNewBalance1: "New Balance: foot length drives size; width varies by model (not in this form).",
+    guideFootAsics1: "ASICS: foot length per the brand’s official shoe fitting guide.",
     footMeasurements: "Foot measurements",
     footMeasureGuide: "Stand on a flat surface and measure from your heel to your longest toe.",
     footLengthLabel: "Foot length",
@@ -444,6 +518,37 @@ let converterFootLength = "25";
 
 const unitLabels = {cm: "cm", inch: "in", mm: "mm"};
 
+const MEASURE_GUIDE_STEP_KEYS = {
+  body_standard: ["guideBodyStandard1", "guideBodyStandard2", "guideBodyStandard3"],
+  body_nike_women: ["guideBodyNikeWomen1", "guideBodyNikeWomen2", "guideBodyNikeWomen3"],
+  body_nike_men_tops: ["guideBodyNikeMen1", "guideBodyNikeMen2", "guideBodyStandard3"],
+  body_adidas: ["guideBodyAdidas1", "guideBodyStandard2", "guideBodyStandard3"],
+  body_uniqlo: ["guideBodyUniqlo1", "guideBodyUniqlo2", "guideBodyStandard3"],
+  body_levis_pants: ["guideBodyLevis1", "guideBodyLevis2", "guideBodyStandard3"],
+  body_hm: ["guideBodyHm1", "guideBodyStandard2", "guideBodyStandard3"],
+  body_cos: ["guideBodyCos1", "guideBodyStandard2", "guideBodyStandard3"],
+  body_zara_fallback: ["guideBodyZaraFallback1", "guideBodyStandard2"],
+  body_asics_women: ["guideBodyAsicsWomen1", "guideBodyNikeWomen2", "guideBodyStandard3"],
+  body_puma: ["guideBodyPuma1", "guideBodyStandard2", "guideBodyStandard3"],
+  garment_zara: ["guideGarmentZara1", "guideGarmentZara2", "guideGarmentZara3"],
+  foot_standard: ["guideFootStandard1", "guideFootStandard2"],
+  foot_garment_product: ["guideFootGarment1", "guideFootStandard2"],
+  foot_nike: ["guideFootNike1", "guideFootStandard2"],
+  foot_adidas: ["guideFootAdidas1", "guideFootStandard2"],
+  foot_new_balance: ["guideFootNewBalance1", "guideFootStandard2"],
+  foot_asics: ["guideFootAsics1", "guideFootStandard2"],
+};
+
+const DEFAULT_FIELD_LABEL_KEYS = {
+  height: "heightLabel",
+  chest: "chestLabel",
+  waist: "waistLabel",
+  hip: "hipLabel",
+  foot_length: "footLengthLabel",
+};
+
+let lastMeasurementGuide = null;
+
 function t(key, ...args) {
   const value = translations[language][key] ?? translations.en[key] ?? key;
   return typeof value === "function" ? value(...args) : value;
@@ -471,6 +576,12 @@ function applyLanguage() {
     const active = button.dataset.language === language;
     button.setAttribute("aria-pressed", String(active));
   });
+
+  applyMeasurementFieldLabels(lastMeasurementGuide?.field_labels || {});
+  if (lastMeasurementGuide) {
+    renderGuidePanel("measure-guide", lastMeasurementGuide);
+    renderGuidePanel("foot-measure-guide", lastMeasurementGuide);
+  }
 
   if (!resultCard.classList.contains("hidden")) {
     if (converterMode) {
@@ -527,7 +638,76 @@ function updateSelectedBrandLogo() {
   }
 }
 
-brandSelect.addEventListener("change", updateSelectedBrandLogo);
+function applyMeasurementFieldLabels(overrides) {
+  document.querySelectorAll("[data-field-label]").forEach(span => {
+    const field = span.dataset.fieldLabel;
+    const key = overrides[field] || DEFAULT_FIELD_LABEL_KEYS[field];
+    if (key) span.textContent = t(key);
+  });
+}
+
+function renderGuidePanel(prefix, guide) {
+  const stepsEl = document.getElementById(`${prefix}-steps`);
+  const kindEl = document.getElementById(`${prefix}-kind`);
+  const noteEl = document.getElementById(`${prefix}-match-note`);
+  const sourceEl = document.getElementById(`${prefix}-source`);
+  if (!stepsEl || !noteEl) return;
+
+  const stepKeys =
+    MEASURE_GUIDE_STEP_KEYS[guide.guide_id] || MEASURE_GUIDE_STEP_KEYS.body_standard;
+  stepsEl.innerHTML = stepKeys.map(key => `<li>${escapeHtml(t(key))}</li>`).join("");
+
+  if (kindEl) {
+    if (guide.category === "shoes") {
+      kindEl.hidden = true;
+    } else {
+      kindEl.hidden = false;
+      kindEl.textContent =
+        guide.measurement_type === "garment" ? t("guideKindGarment") : t("guideKindBody");
+    }
+  }
+
+  noteEl.textContent = guide.match_note_key ? t(guide.match_note_key) : "";
+
+  if (sourceEl && guide.source_url) {
+    sourceEl.href = guide.source_url;
+    sourceEl.textContent = t("guideOfficialChartLink");
+    sourceEl.hidden = false;
+  } else if (sourceEl) {
+    sourceEl.hidden = true;
+  }
+}
+
+async function refreshMeasurementGuide() {
+  if (converterMode || !brandSelect?.value) return;
+  const brandId = Number(brandSelect.value);
+  const gender = document.querySelector("#gender").value;
+  const isShoes = categoryInput.value === "shoes";
+  const category = isShoes ? "shoes" : document.querySelector("#clothing-category").value;
+  const params = new URLSearchParams({category, gender});
+  try {
+    const response = await fetch(`/api/v1/brands/${brandId}/measurement-guide?${params}`);
+    if (!response.ok) {
+      lastMeasurementGuide = null;
+      applyMeasurementFieldLabels({});
+      return;
+    }
+    lastMeasurementGuide = await response.json();
+    applyMeasurementFieldLabels(lastMeasurementGuide.field_labels || {});
+    renderGuidePanel("measure-guide", lastMeasurementGuide);
+    renderGuidePanel("foot-measure-guide", lastMeasurementGuide);
+  } catch {
+    lastMeasurementGuide = null;
+    applyMeasurementFieldLabels({});
+  }
+}
+
+brandSelect.addEventListener("change", () => {
+  updateSelectedBrandLogo();
+  refreshMeasurementGuide();
+});
+document.querySelector("#gender").addEventListener("change", refreshMeasurementGuide);
+document.querySelector("#clothing-category").addEventListener("change", refreshMeasurementGuide);
 
 function setCategory(category) {
   tabs.forEach(tab => {
@@ -560,6 +740,7 @@ function setCategory(category) {
   } else {
     showEmptyResult();
   }
+  refreshMeasurementGuide();
 }
 
 tabs.forEach(tab => tab.addEventListener("click", () => setCategory(tab.dataset.category)));
@@ -853,3 +1034,4 @@ bindBrandLogoFallbacks();
 updateSelectedBrandLogo();
 initSourcesPanelCollapse();
 applyLanguage();
+refreshMeasurementGuide();
