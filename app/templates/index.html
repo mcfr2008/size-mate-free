@@ -139,6 +139,19 @@
                           </button>
                         </div>
                         <div class="alert alert-yellow-lt py-2 px-3 mb-2 small" id="measure-hint-banner" role="status"></div>
+                        <div class="col-12" id="measurement-input-field" hidden>
+                          <label class="form-label" data-i18n="measurementInputLabel">ค่าที่กรอกในฟอร์ม</label>
+                          <div class="form-selectgroup">
+                            <label class="form-selectgroup-item">
+                              <input type="radio" name="measurement_input" value="body" class="form-selectgroup-input" checked>
+                              <span class="form-selectgroup-label" data-i18n="measurementInputBody">รอบร่างกาย (ระบบปรับ ease ให้)</span>
+                            </label>
+                            <label class="form-selectgroup-item">
+                              <input type="radio" name="measurement_input" value="garment_flat" class="form-selectgroup-input">
+                              <span class="form-selectgroup-label" data-i18n="measurementInputGarment">ขนาดเสื้อราบจากหน้าสินค้า (cm)</span>
+                            </label>
+                          </div>
+                        </div>
                         <div class="collapse mb-3" id="measure-guide">
                           <div class="alert alert-info mb-0" id="measure-guide-panel">
                             <div class="fw-semibold mb-1" id="measure-guide-kind" hidden></div>

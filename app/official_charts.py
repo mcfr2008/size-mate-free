@@ -16,6 +16,7 @@ class OfficialChart:
     source_url: str
     rows: tuple[tuple[str, tuple[tuple[str, float, float], ...]], ...]
     measurement_type: str = "body"
+    garment_ease_cm: float = 0.0
 
 
 def _label(value: float) -> str:
@@ -857,6 +858,7 @@ def _zara_garment_charts() -> list[OfficialChart]:
         _point("EU 45", 29.0),
     )
     garment = "garment"
+    zara_ease = 4.0
     return [
         OfficialChart(
             "Zara",
@@ -866,6 +868,7 @@ def _zara_garment_charts() -> list[OfficialChart]:
             dress_url,
             dress_rows,
             measurement_type=garment,
+            garment_ease_cm=zara_ease,
         ),
         OfficialChart(
             "Zara",
@@ -875,6 +878,7 @@ def _zara_garment_charts() -> list[OfficialChart]:
             tops_url,
             tops_rows,
             measurement_type=garment,
+            garment_ease_cm=zara_ease,
         ),
         OfficialChart(
             "Zara",
@@ -884,6 +888,7 @@ def _zara_garment_charts() -> list[OfficialChart]:
             pants_url,
             pants_rows,
             measurement_type=garment,
+            garment_ease_cm=zara_ease,
         ),
         OfficialChart(
             "Zara",
@@ -893,6 +898,7 @@ def _zara_garment_charts() -> list[OfficialChart]:
             men_tops_url,
             men_tops_rows,
             measurement_type=garment,
+            garment_ease_cm=zara_ease,
         ),
         OfficialChart(
             "Zara",
@@ -902,6 +908,7 @@ def _zara_garment_charts() -> list[OfficialChart]:
             men_pants_url,
             men_pants_rows,
             measurement_type=garment,
+            garment_ease_cm=zara_ease,
         ),
         OfficialChart(
             "Zara",
@@ -911,6 +918,7 @@ def _zara_garment_charts() -> list[OfficialChart]:
             women_shoes_url,
             women_shoes_rows,
             measurement_type=garment,
+            garment_ease_cm=zara_ease,
         ),
         OfficialChart(
             "Zara",
@@ -920,6 +928,7 @@ def _zara_garment_charts() -> list[OfficialChart]:
             men_shoes_url,
             men_shoes_rows,
             measurement_type=garment,
+            garment_ease_cm=zara_ease,
         ),
     ]
 

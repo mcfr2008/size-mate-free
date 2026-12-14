@@ -30,10 +30,14 @@ def recommend_size(
     category: str,
     fit: str = "regular",
     measurement_type: str = "body",
+    measurement_input: str = "body",
+    garment_ease_cm: float = 4.0,
 ) -> list[dict]:
     weights = CATEGORY_WEIGHTS[category]
     results = []
-    ease_shift = 0.0 if measurement_type == "body" else 4.0
+    ease_shift = 0.0
+    if measurement_type == "garment" and measurement_input == "body":
+        ease_shift = garment_ease_cm
 
     for row in chart_rows:
         total = 0.0
