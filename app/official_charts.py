@@ -819,6 +819,43 @@ def _zara_garment_charts() -> list[OfficialChart]:
         _zara_flat_row("M", waist=31.0, hip=44.5),
         _zara_flat_row("L", waist=32.5, hip=46.5),
     )
+    men_tops_url = "https://www.zara.com/th/en/basic-medium-weight-t-shirt--02-p01887411.html"
+    men_tops_rows = (
+        _zara_flat_row("S", chest=53.0),
+        _zara_flat_row("M", chest=55.0),
+        _zara_flat_row("L", chest=57.0),
+        _zara_flat_row("XL", chest=59.0),
+        _zara_flat_row("XXL", chest=61.0),
+    )
+    men_pants_url = "https://www.zara.com/th/en/relaxed-fit-pleated-trousers-p05070805.html"
+    men_pants_rows = (
+        _zara_flat_row("EU 36 (US 29)", waist=40.5, hip=54.5),
+        _zara_flat_row("EU 38 (US 30)", waist=41.5, hip=56.5),
+        _zara_flat_row("EU 40 (US 31)", waist=42.5, hip=58.5),
+        _zara_flat_row("EU 42 (US 32)", waist=43.5, hip=60.5),
+        _zara_flat_row("EU 44 (US 34)", waist=44.5, hip=62.5),
+    )
+    women_shoes_url = "https://www.zara.com/th/en/bow-heeled-shoes-p13237810.html"
+    women_shoes_rows = (
+        _point("EU 35", 23.0),
+        _point("EU 36", 23.5),
+        _point("EU 37", 24.0),
+        _point("EU 38", 24.5),
+        _point("EU 39", 25.5),
+        _point("EU 40", 26.0),
+        _point("EU 41", 26.5),
+        _point("EU 42", 27.5),
+    )
+    men_shoes_url = "https://www.zara.com/th/en/leather-shoes-p12481820.html"
+    men_shoes_rows = (
+        _point("EU 39", 25.5),
+        _point("EU 40", 26.0),
+        _point("EU 41", 26.5),
+        _point("EU 42", 27.0),
+        _point("EU 43", 27.5),
+        _point("EU 44", 28.5),
+        _point("EU 45", 29.0),
+    )
     garment = "garment"
     return [
         OfficialChart(
@@ -846,6 +883,42 @@ def _zara_garment_charts() -> list[OfficialChart]:
             "TH",
             pants_url,
             pants_rows,
+            measurement_type=garment,
+        ),
+        OfficialChart(
+            "Zara",
+            "tops",
+            "men",
+            "TH",
+            men_tops_url,
+            men_tops_rows,
+            measurement_type=garment,
+        ),
+        OfficialChart(
+            "Zara",
+            "pants",
+            "men",
+            "TH",
+            men_pants_url,
+            men_pants_rows,
+            measurement_type=garment,
+        ),
+        OfficialChart(
+            "Zara",
+            "shoes",
+            "women",
+            "TH",
+            women_shoes_url,
+            women_shoes_rows,
+            measurement_type=garment,
+        ),
+        OfficialChart(
+            "Zara",
+            "shoes",
+            "men",
+            "TH",
+            men_shoes_url,
+            men_shoes_rows,
             measurement_type=garment,
         ),
     ]

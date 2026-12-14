@@ -164,13 +164,15 @@ def test_recommend_api_does_not_use_sample_chart():
     response = client.post("/api/v1/recommend", json={
         "gender": "men",
         "unit": "cm",
-        "measurements": {"height": 175, "chest": 97, "waist": 85},
+        "measurements": {"height": 175, "chest": 45, "waist": 85},
         "brand_id": _brand_id("Zara"),
         "category": "tops",
         "fit_preference": "regular",
     })
-    assert response.status_code == 404
-    assert response.json()["detail"] == "Verified chart not found"
+    assert response.status_code == 200
+    body = response.json()
+    assert "example.com" not in body["chart_source"]["url"]
+    assert "basic-medium-weight-t-shirt" in body["chart_source"]["url"]
 
 
 def test_recommend_zara_women_dress_uses_flat_garment_chart():
@@ -186,6 +188,21 @@ def test_recommend_zara_women_dress_uses_flat_garment_chart():
     body = response.json()
     assert "long-satin-dress-p07871061" in body["chart_source"]["url"]
     assert body["recommendations"][0]["size"] == "XS"
+
+
+def test_recommend_zara_men_shoes_uses_product_measurements():
+    response = client.post("/api/v1/recommend", json={
+        "gender": "men",
+        "unit": "cm",
+        "measurements": {"foot_length": 26.5},
+        "brand_id": _brand_id("Zara"),
+        "category": "shoes",
+        "fit_preference": "regular",
+    })
+    assert response.status_code == 200
+    body = response.json()
+    assert "leather-shoes-p12481820" in body["chart_source"]["url"]
+    assert body["recommendations"][0]["size"] == "EU 41"
 
 
 def test_recommend_zara_women_tops_uses_flat_garment_chart():
