@@ -122,6 +122,11 @@ def resolve_how_to_measure_url(*, brand_name: str, category: str, gender: str) -
         "COS": "https://www.cos.com/en/customer-service/size-guide",
         "Puma": "https://www.puma.com/us/en/help/size-charts",
         "Zara": "https://www.zara.com/th/en/help/size-guide",
+        "MUJI": "https://faq.muji.com/%E5%A9%A6%E4%BA%BA%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%AE%E3%82%B5%E3%82%A4%E3%82%BA-65efa1696084160025ad6786",
+        "GU": "https://www.gu-global.com/jp/ja/size/dimension_men.html",
+        "Gap": "https://www.gap.co.uk/size-guide",
+        "Decathlon": "https://www.decathlon.com/pages/size-guides",
+        "Lacoste": "https://www.lacoste.com/us/sizeguide",
     }
     return static.get(brand_name)
 

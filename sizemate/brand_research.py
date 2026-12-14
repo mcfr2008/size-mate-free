@@ -309,6 +309,81 @@ BRAND_RESEARCH = {
             },
         ],
     },
+    "MUJI": {
+        "status": "partial",
+        "status_key": "researchPartialStatus",
+        "detail_key": "researchMujiDetail",
+        "sources": [
+            {
+                "label_key": "researchMujiMenSource",
+                "label_th": "ตารางตัวผู้ชาย — FAQ ญี่ปุ่น",
+                "url": "https://faq.muji.com/%E7%B4%B3%E5%A3%AB%E3%82%A6%E3%82%A7%E3%82%A2%E3%83%BB%E3%82%A4%E3%83%B3%E3%83%8A%E3%83%BC%E3%83%BB%E3%83%9B%E3%83%BC%E3%83%A0%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%AE%E3%82%B5%E3%82%A4%E3%82%BA-65efb5484441d000233543ab",
+            },
+            {
+                "label_key": "researchMujiWomenSource",
+                "label_th": "ตารางตัวผู้หญิง — FAQ ญี่ปุ่น",
+                "url": "https://faq.muji.com/%E5%A9%A6%E4%BA%BA%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%AE%E3%82%B5%E3%82%A4%E3%82%BA-65efa1696084160025ad6786",
+            },
+        ],
+    },
+    "GU": {
+        "status": "partial",
+        "status_key": "researchPartialStatus",
+        "detail_key": "researchGuDetail",
+        "sources": [
+            {
+                "label_key": "researchGuMenSource",
+                "label_th": "ตารางตัวผู้ชาย — ญี่ปุ่น",
+                "url": "https://www.gu-global.com/jp/ja/size/dimension_men.html",
+            },
+            {
+                "label_key": "researchGuWomenSource",
+                "label_th": "ตารางตัวผู้หญิง — ญี่ปุ่น",
+                "url": "https://www.gu-global.com/jp/ja/size/dimension_women.html",
+            },
+            {
+                "label_key": "researchGuPantsSource",
+                "label_th": "กางเกงผู้ชาย ปรับช่วงเอวปี 2026",
+                "url": "https://faq.gu-global.com/articles/Knowledge/100001846/",
+            },
+        ],
+    },
+    "Decathlon": {
+        "status": "partial",
+        "status_key": "researchPartialStatus",
+        "detail_key": "researchDecathlonDetail",
+        "sources": [
+            {
+                "label_key": "researchDecathlonSource",
+                "label_th": "ตารางไซส์ — US (เสื้อผ้าเป็นนิ้ว รองเท้ามีซม.)",
+                "url": "https://www.decathlon.com/pages/size-guides",
+            },
+        ],
+    },
+    "Lacoste": {
+        "status": "partial",
+        "status_key": "researchPartialStatus",
+        "detail_key": "researchLacosteDetail",
+        "sources": [
+            {
+                "label_key": "researchLacosteSource",
+                "label_th": "ตารางไซส์ — US (มีแถวเซนติเมตร)",
+                "url": "https://www.lacoste.com/us/sizeguide",
+            },
+        ],
+    },
+    "Gap": {
+        "status": "partial",
+        "status_key": "researchPartialStatus",
+        "detail_key": "researchGapDetail",
+        "sources": [
+            {
+                "label_key": "researchGapUkSource",
+                "label_th": "ตารางไซส์ — UK (มีคอลัมน์ซม.)",
+                "url": "https://www.gap.co.uk/size-guide",
+            },
+        ],
+    },
     "Levi's": {
         "status": "partial",
         "status_key": "researchPartialStatus",

@@ -16,6 +16,11 @@ BRAND_NAMES = [
     ("New Balance", "US", "width varies by model"),
     ("ASICS", "JP", "Asian fit may run narrow"),
     ("Puma", "DE", "typically runs standard"),
+    ("MUJI", "JP", "JP nude measurements in cm"),
+    ("GU", "JP", "JP nude measurements in cm"),
+    ("Gap", "US", "UK chart prints cm beside inches"),
+    ("Decathlon", "FR", "US guide states inches; shoes print cm"),
+    ("Lacoste", "FR", "US guide prints cm beside inches"),
 ]
 
 BRAND_LOGOS = {
@@ -29,6 +34,11 @@ BRAND_LOGOS = {
     "New Balance": "/static/brands/newbalance.svg",
     "ASICS": "/static/brands/asics.svg",
     "Puma": "/static/brands/puma.svg",
+    "MUJI": "/static/brands/muji.svg",
+    "GU": "/static/brands/gu.svg",
+    "Gap": "/static/brands/gap.svg",
+    "Decathlon": "/static/brands/decathlon.svg",
+    "Lacoste": "/static/brands/lacoste.svg",
 }
 
 
@@ -90,12 +100,22 @@ def upsert_official_charts() -> None:
 @transaction.atomic
 def seed_database() -> None:
     if Brand.objects.exists():
-        for brand in Brand.objects.all():
-            if brand.name in BRAND_LOGOS and (
-                not brand.logo_url or brand.logo_url.startswith("/static/brands/")
-            ):
-                brand.logo_url = BRAND_LOGOS[brand.name]
-                brand.save(update_fields=["logo_url"])
+        existing = {brand.name: brand for brand in Brand.objects.all()}
+        for name, region, fit_note in BRAND_NAMES:
+            logo = BRAND_LOGOS[name]
+            brand = existing.get(name)
+            if brand is None:
+                Brand.objects.create(
+                    name=name,
+                    origin_region=region,
+                    fit_note=fit_note,
+                    logo_url=logo,
+                )
+                continue
+            if not brand.logo_url or brand.logo_url.startswith("/static/brands/"):
+                if brand.logo_url != logo:
+                    brand.logo_url = logo
+                    brand.save(update_fields=["logo_url"])
         SizeChart.objects.filter(source_url__contains="example.com").update(
             source_type="sample",
             status="draft",

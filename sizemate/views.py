@@ -13,11 +13,17 @@ from app.services.recommender import Range, recommend_size
 from app.services.units import to_cm
 from sizemate.charts import pick_verified_chart
 from sizemate.home_context import build_home_context
+from sizemate.provenance import SOURCE
 from sizemate.models import Brand, SizeChart, SizeChartRow, SizeMeasurement
 
 
 def home(request):
     return render(request, "index.html", build_home_context())
+
+
+@require_GET
+def source_notice(request):
+    return JsonResponse(SOURCE)
 
 
 @require_GET

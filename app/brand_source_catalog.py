@@ -175,6 +175,60 @@ _RAW_BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
             ),
         )
     ),
+    "MUJI": _rows(
+        (
+            (
+                "tops",
+                "men",
+                "JP",
+                "https://faq.muji.com/%E7%B4%B3%E5%A3%AB%E3%82%A6%E3%82%A7%E3%82%A2%E3%83%BB%E3%82%A4%E3%83%B3%E3%83%8A%E3%83%BC%E3%83%BB%E3%83%9B%E3%83%BC%E3%83%A0%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%AE%E3%82%B5%E3%82%A4%E3%82%BA-65efb5484441d000233543ab",
+            ),
+            (
+                "tops",
+                "women",
+                "JP",
+                "https://faq.muji.com/%E5%A9%A6%E4%BA%BA%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%AE%E3%82%B5%E3%82%A4%E3%82%BA-65efa1696084160025ad6786",
+            ),
+            (
+                "pants",
+                "men",
+                "JP",
+                "https://faq.muji.com/%E7%B4%B3%E5%A3%AB%E3%82%A6%E3%82%A7%E3%82%A2%E3%83%BB%E3%82%A4%E3%83%B3%E3%83%8A%E3%83%BC%E3%83%BB%E3%83%9B%E3%83%BC%E3%83%A0%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%AE%E3%82%B5%E3%82%A4%E3%82%BA-65efb5484441d000233543ab",
+            ),
+            (
+                "pants",
+                "women",
+                "JP",
+                "https://faq.muji.com/%E5%A9%A6%E4%BA%BA%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%AE%E3%82%B5%E3%82%A4%E3%82%BA-65efa1696084160025ad6786",
+            ),
+            (
+                "dress",
+                "women",
+                "JP",
+                "https://faq.muji.com/%E5%A9%A6%E4%BA%BA%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%AE%E3%82%B5%E3%82%A4%E3%82%BA-65efa1696084160025ad6786",
+            ),
+        )
+    ),
+    "GU": _rows(
+        (
+            ("tops", "men", "JP", "https://www.gu-global.com/jp/ja/size/dimension_men.html"),
+            ("tops", "women", "JP", "https://www.gu-global.com/jp/ja/size/dimension_women.html"),
+            ("pants", "men", "JP", "https://faq.gu-global.com/articles/Knowledge/100001846/"),
+            ("pants", "women", "JP", "https://www.gu-global.com/jp/ja/size/dimension_women.html"),
+            ("dress", "women", "JP", "https://www.gu-global.com/jp/ja/size/dimension_women.html"),
+        )
+    ),
+    "Decathlon": _hub("https://www.decathlon.com/pages/size-guides", "US"),
+    "Lacoste": _hub("https://www.lacoste.com/us/sizeguide", "US"),
+    "Gap": _rows(
+        (
+            ("tops", "men", "UK", "https://www.gap.co.uk/size-guide"),
+            ("tops", "women", "UK", "https://www.gap.co.uk/size-guide"),
+            ("pants", "men", "UK", "https://www.gap.co.uk/size-guide"),
+            ("pants", "women", "UK", "https://www.gap.co.uk/size-guide"),
+            ("dress", "women", "UK", "https://www.gap.co.uk/size-guide"),
+        )
+    ),
     "COS": _rows(
         (
             ("tops", "men", "JP", "https://www.cos.com/ja-jp/customer-service/size-guide"),
@@ -199,6 +253,11 @@ _BRAND_SLOT_FALLBACK: dict[str, tuple[str, str]] = {
     "Uniqlo": ("JP", "https://www.uniqlo.com/jp/ja/size/dimension_men.html"),
     "Zara": ("TH", "https://www.zara.com/th/en/help-center/MySize"),
     "COS": ("JP", "https://www.cos.com/ja-jp/customer-service/size-guide"),
+    "MUJI": ("JP", "https://www.muji.com/jp/ja/store"),
+    "GU": ("JP", "https://www.gu-global.com/jp/ja/size/dimension_men.html"),
+    "Gap": ("UK", "https://www.gap.co.uk/size-guide"),
+    "Decathlon": ("US", "https://www.decathlon.com/pages/size-guides"),
+    "Lacoste": ("US", "https://www.lacoste.com/us/sizeguide"),
 }
 
 

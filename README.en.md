@@ -4,7 +4,7 @@
 
 ### Enter body measurements, get size suggestions from official brand charts — Thai/English UI
 
-Compare apparel and shoe sizes across **10 brands** using imported charts with **stated units**, plus rough cross-region shoe conversion and a data-sources panel showing verified coverage (**7 slots per brand**).
+Compare apparel and shoe sizes across **15 brands** using imported charts with **stated units**, plus rough cross-region shoe conversion and a data-sources panel showing verified coverage (**7 slots per brand**).
 
 ## 💡 What it helps with
 
@@ -14,6 +14,7 @@ SizeMate stores **only numbers copied from official sources** and uses them for 
 | Situation | SizeMate |
 | --- | --- |
 | Buying Nike tops online | Suggests size from Nike US tops chart |
+| A Uniqlo medium already fits, buying another brand | Pick the worn brand and size, then the brand to buy |
 | Matching Adidas shoes to foot length | Suggests size + rough US/UK/EU/JP conversion |
 | Seeing import progress | Home “data sources” shows **X/7** per brand and catalog links |
 | Zara apparel | Uses **flat garment cm** from sample PDPs |
@@ -66,7 +67,12 @@ python manage.py runserver
 
 Or: `./scripts/restart-dev.sh` (migrate, seed, then run — frees port 8000 first)
 
-**3. Open** <http://127.0.0.1:8000>, pick brand/category/gender, enter measurements, recommend.
+**3. Open** <http://127.0.0.1:8000>. Pick category, gender, and the brand to buy.
+
+Two ways to get a size:
+
+- **Measure yourself.** The how-to-measure card opens and closes in the form.
+- **From a size that fits.** Pick a brand and size you already wear. SizeMate maps that chart onto the brand you want to buy.
 
 Press `Ctrl+C` in the terminal to stop.
 
@@ -80,8 +86,11 @@ Copy `.env.example` to `.env` (optional in dev). For production set `DJANGO_DEBU
 ## 🌐 Web UI
 
 - **Thai / English** toggle
+- **Measure yourself** or **from a size that fits**
+- Collapsible **how to measure** card, with a figure and brand-specific steps
 - **Data sources** panel: catalog links vs verified imported charts
-- **10/10** brands with at least one verified slot (current KPI)
+- Footer names **Kitipong Janpeng**, the GitHub source, and the **Tabler** template
+- **15/15** brands with at least one verified slot (current KPI)
 
 <a id="connect"></a>
 
@@ -106,9 +115,12 @@ Use real `brand_id` values from `GET /api/v1/brands`.
 
 | Route | Purpose |
 | --- | --- |
+| `GET /api/v1/source` | Author, canonical repository, and Tabler credit |
 | `GET /api/v1/brands?q=` | List/search brands |
 | `GET /api/v1/brands/{id}/charts` | Charts for brand |
-| `POST /api/v1/recommend` | Size recommendation |
+| `GET /api/v1/brands/{id}/sizes?category=&gender=` | Size labels on the verified chart |
+| `GET /api/v1/brands/{id}/measurement-guide?category=&gender=` | How to measure for that slot |
+| `POST /api/v1/recommend` | Size recommendation. Send `known_fit: {brand_id, size_label}` to start from a size that already fits |
 | `GET /api/v1/convert?...` | Rough shoe conversion |
 | `POST /api/v1/feedback` | Feedback stub |
 | `POST /api/v1/admin/charts/import` | CSV/XLSX import (no auth in dev) |
@@ -119,7 +131,13 @@ Use real `brand_id` values from `GET /api/v1/brands`.
 
 Standard **7 slots:** men/women tops & pants, women dress, men/women shoes.
 
-Zara: **7/7** from sample-product Product Measurements (flat garment / usable shoe length) — not a central body chart.
+| Brand | Notes |
+| --- | --- |
+| Nike, Adidas, H&M, PUMA, Levi's, New Balance, ASICS, COS, Uniqlo | Official charts for the region named in each source |
+| MUJI, GU | Japan body charts in cm for tops, pants, and dresses. No shoe chart yet |
+| Gap | UK guide centimetre columns for tops, pants, and dresses. No shoe chart yet |
+| Decathlon, Lacoste | All 7 slots from the US guide. Shoe lengths use printed centimetres. Decathlon apparel is converted from stated inches |
+| Zara | **7/7** from sample-product Product Measurements (flat garment cm, usable shoe length cm) — not a central body chart |
 
 Import policy: see `app/official_charts.py` — no guessed numbers without units.
 
@@ -149,12 +167,22 @@ Stack: **Django 5**, Jinja2, pandas.
 | Area | Status |
 | --- | --- |
 | Web UI + API | ✅ |
-| 10 brands with ≥1 verified slot | ✅ |
+| 15 brands with ≥1 verified slot | ✅ |
 | Zara 7/7 garment/product charts | ✅ |
 | Brand-specific measure guides (pre-recommend) | ✅ |
+| Match a new brand from a size that already fits | ✅ |
+| Author and Tabler credit (`LICENSE`, `NOTICE`, footer, `/api/v1/source`) | ✅ |
 | Django migration (from FastAPI) | ✅ |
 | Env-based production settings | ✅ |
 | Auth / login | 📅 planned |
+
+## Source
+
+SizeMate is by **Kitipong Janpeng**. The canonical repository is [github.com/mcfr2008/size-mate-free](https://github.com/mcfr2008/size-mate-free).
+
+The MIT license is in `LICENSE`. `NOTICE` lists the credits a copy or derivative must keep. The site footer and `GET /api/v1/source` point at the same origin.
+
+The interface uses [Tabler](https://github.com/tabler/tabler) (MIT, The Tabler Authors). Tabler Icons and IBM Plex Sans Thai are credited in `NOTICE`.
 
 ## ❓ FAQ
 
