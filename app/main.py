@@ -246,6 +246,11 @@ BRAND_RESEARCH = {
                 "label_th": "ヌード寸法 (สัดส่วนร่างกาย) — ญี่ปุ่น",
                 "url": "https://www.uniqlo.com/jp/ja/size/dimension_women.html",
             },
+            {
+                "label_key": "researchUniqloJpShoeSizeSource",
+                "label_th": "ตารางรองเท้า (対応サイズ cm) — ญี่ปุ่น",
+                "url": "https://www.uniqlo.com/jp/ja/size/451108_size.html",
+            },
         ],
     },
     "Zara": {

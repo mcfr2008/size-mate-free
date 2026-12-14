@@ -607,12 +607,31 @@ def _uniqlo_jp_charts() -> list[OfficialChart]:
         (48, 122.0),
     )
     men_pants = _waist_span(men_waist_points)
+    # JP product size page: 対応サイズ is the body foot length (cm) to pick that label.
+    shoes_url = "https://www.uniqlo.com/jp/ja/size/451108_size.html"
+    shoe_labels = (
+        22.5,
+        23.0,
+        23.5,
+        24.0,
+        24.5,
+        25.0,
+        25.5,
+        26.0,
+        26.5,
+        27.0,
+        27.5,
+        28.0,
+    )
+    shoe_rows = tuple(_point(f"JP {_label(size)}", size) for size in shoe_labels)
     return [
         OfficialChart("Uniqlo", "tops", "men", "JP", men_url, men_tops),
         OfficialChart("Uniqlo", "pants", "men", "JP", men_url, men_pants),
         OfficialChart("Uniqlo", "tops", "women", "JP", women_url, women_body),
         OfficialChart("Uniqlo", "pants", "women", "JP", women_url, women_pants),
         OfficialChart("Uniqlo", "dress", "women", "JP", women_url, women_body),
+        OfficialChart("Uniqlo", "shoes", "men", "JP", shoes_url, shoe_rows),
+        OfficialChart("Uniqlo", "shoes", "women", "JP", shoes_url, shoe_rows),
     ]
 
 

@@ -186,6 +186,19 @@ def test_recommend_uniqlo_uses_japan_body_chart():
         "https://www.uniqlo.com/jp/ja/size/dimension_men.html"
     )
 
+    uniqlo_shoes = client.post("/api/v1/recommend", json={
+        "gender": "women",
+        "unit": "cm",
+        "measurements": {"foot_length": 25.0},
+        "brand_id": _brand_id("Uniqlo"),
+        "category": "shoes",
+        "fit_preference": "regular",
+    })
+    assert uniqlo_shoes.status_code == 200
+    assert uniqlo_shoes.json()["chart_source"]["url"] == (
+        "https://www.uniqlo.com/jp/ja/size/451108_size.html"
+    )
+
 
 def test_recommend_uses_official_chart_for_matching_gender():
     women = client.post("/api/v1/recommend", json={
