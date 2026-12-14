@@ -200,59 +200,7 @@ Indonesian, Malay, Javanese
 	 
      <switch style="font-size:6.35px; text-align:end;text-anchor:end" transform="translate(77.404178,195.79168)" id="width-label">
 
-      <text id="width-en" systemLanguage="en"><tspan id="trsvg1">Width</tspan></text>
-      <text id="width-de" systemLanguage="de"><tspan id="trsvg2">Breite</tspan></text>
-	  <text id="width-nl" systemLanguage="nl"><tspan id="trsvg3">Breedte</tspan></text>
-	  
-      <text id="width-fr" systemLanguage="fr"><tspan id="trsvg4">Largeur</tspan></text>
-      <text id="width-es" systemLanguage="es"><tspan id="trsvg5">Anchura</tspan></text>
-      <text id="width-pt" systemLanguage="pt"><tspan id="trsvg6">Largura</tspan></text>
-      <text id="width-it" systemLanguage="it"><tspan id="trsvg7">Larghezza</tspan></text>
-      <text id="width-ro" systemLanguage="ro"><tspan id="trsvg8">Lățime</tspan></text>
-	  
-	  
- 	  <text id="width-is" systemLanguage="is"><tspan id="trsvg10">Breidd</tspan></text>
- 	  <text id="width-sv" systemLanguage="sv"><tspan id="trsvg11">Bredd</tspan></text>
-	  
-      <text id="width-el" systemLanguage="el"><tspan id="trsvg12">Πλάτος</tspan></text>
-
-      <text id="width-ru-uk-sr-mk-bg" systemLanguage="ru, uk, sr, mk, bg"><tspan id="trsvg13">Ширина</tspan></text>
-      <text id="width-be" systemLanguage="be"><tspan id="trsvg14">Шырыня</tspan></text>	  
- 	  <text id="width-hr-sl" systemLanguage="hr, sl"><tspan id="trsvg15">Širina</tspan></text>
-	  
-	  <text id="width-pl" systemLanguage="pl"><tspan id="trsvg16">Szerokość</tspan></text>
-	  <text id="width-cs" systemLanguage="cs"><tspan id="trsvg17">Šířka</tspan></text>
-	  <text id="width-sk" systemLanguage="sk"><tspan id="trsvg18">Šírka</tspan></text>
-	  
-	  <text id="width-lv" systemLanguage="lv"><tspan id="trsvg19">Platums</tspan></text>
-	  <text id="width-lt" systemLanguage="lt"><tspan id="trsvg20">Plotis</tspan></text>
-	  
-	  <text id="width-et" systemLanguage="et"><tspan id="trsvg21">Laius</tspan></text>
- 	  <text id="width-fi" systemLanguage="fi"><tspan id="trsvg22">Leveys</tspan></text>
- 	  <text id="width-hu" systemLanguage="hu"><tspan id="trsvg23">Szélesség</tspan></text>
- 
-      <text id="width-tr-az" systemLanguage="tr, az"><tspan id="trsvg24">Genişlik</tspan></text>
-      <text id="width-uz" systemLanguage="uz"><tspan id="trsvg25">Kenglik</tspan></text>
-      <text id="width-kk" systemLanguage="kk"><tspan id="trsvg26">Жалпақтық </tspan></text>
-
-      <text id="width-ar-fa" systemLanguage="ar, fa"><tspan id="trsvg27">عرض</tspan></text>
-      <text id="width-he" systemLanguage="he"><tspan id="trsvg28">רוחב</tspan></text>
-	  
-      <text id="width-zh" systemLanguage="zh"><tspan id="trsvg29">寬度</tspan></text>
-      <text id="width-ja" systemLanguage="ja"><tspan id="trsvg30">幅</tspan></text>
-      <text id="width-ko" systemLanguage="ko"><tspan id="trsvg31">폭</tspan></text>
-
-	  <text id="width-vi" systemLanguage="vi"><tspan id="trsvg32">Chiều rộng</tspan></text>
-
-	  <text id="width-hi" systemLanguage="hi"><tspan id="trsvg33">चौड़ाई</tspan></text>
-	  <text id="width-ur" systemLanguage="ur"><tspan id="trsvg34">چوڑائی</tspan></text>
-	  <text id="width-or" systemLanguage="or"><tspan id="trsvg35">ପ୍ରସ୍ଥ</tspan></text>
-      <text id="width-gu" systemLanguage="gu"><tspan id="trsvg36">પહોળાઈ</tspan></text>
-
-      <text id="width-id-ms-jv" systemLanguage="id, ms, jv"><tspan id="trsvg37">Lebar</tspan></text>
-
-      
-       <text id="width-nb-da" systemLanguage="nb"><tspan id="trsvg9">Bredde</tspan></text><text id="width-nb-da" systemLanguage="da"><tspan id="trsvg9">Bredde</tspan></text><text id="width-default-eu" systemLanguage="eu"><tspan id="trsvg38-eu">Zabalera</tspan></text><text id="width-default"><tspan id="trsvg38">Width</tspan></text></switch> 
+      <text id="width-default"><tspan id="trsvg38">Width</tspan></text></switch> 
 
     <use xlink:href="#width-label" id="width-label-bottom" style="text-align:end;text-anchor:end" transform="translate(-5,99.123389)"/>
 	   
@@ -261,67 +209,7 @@ Indonesian, Malay, Javanese
 	   
    <switch id="switch-length-label" transform="translate(25.673553,204.50689)" style="font-size:6.35px; text-align:end;text-anchor:end">
 
-	  <text id="length-en" systemLanguage="en"><tspan id="trsvg39">Length</tspan></text>
-      <text id="length-de" systemLanguage="de"><tspan id="trsvg40">Länge</tspan></text>
-	  <text id="length-nl" systemLanguage="nl"><tspan id="trsvg41">Lengte</tspan></text>
-
-      <text id="length-fr" systemLanguage="fr"><tspan id="trsvg42">Longueur</tspan></text>
-      <text id="length-es" systemLanguage="es"><tspan id="trsvg43">Longitud</tspan></text>
-      <text id="length-pt" systemLanguage="pt"><tspan id="trsvg44">Comprimento</tspan></text>
-      <text id="length-it" systemLanguage="it"><tspan id="trsvg45">Lunghezza</tspan></text>
-      <text id="length-ro" systemLanguage="ro"><tspan id="trsvg46">Lungime</tspan></text>
-
-	  <text id="length-nb" systemLanguage="nb"><tspan id="trsvg47">Lengde</tspan></text>
- 	  <text id="length-da" systemLanguage="da"><tspan id="trsvg48">Længde</tspan></text>
-	  <text id="length-is" systemLanguage="is"><tspan id="trsvg49">Lengd</tspan></text>
- 	  <text id="length-sv" systemLanguage="sv"><tspan id="trsvg50">Längd</tspan></text>
-
- 	  <text id="length-el" systemLanguage="el"><tspan id="trsvg51">Μήκος</tspan></text>
-
-      <text id="length-ru" systemLanguage="ru"><tspan id="trsvg52">Длина</tspan></text>
-      <text id="length-uk" systemLanguage="uk"><tspan id="trsvg53">Довжина</tspan></text>
-	  <text id="length-be" systemLanguage="be"><tspan id="trsvg54">Даўжыня</tspan></text>  	
-      <text id="length-sr" systemLanguage="sr"><tspan id="trsvg55">Дужина</tspan></text>
-      <text id="length-mk" systemLanguage="mk"><tspan id="trsvg56">Должина</tspan></text>
-      <text id="length-bg" systemLanguage="bg"><tspan id="trsvg57">Дължина́</tspan></text>
-      <text id="length-hr" systemLanguage="hr"><tspan id="trsvg58">Duljina</tspan></text>
-      <text id="length-sl" systemLanguage="sl"><tspan id="trsvg59">Dolžina</tspan></text>
-
-	  <text id="length-pl" systemLanguage="pl"><tspan id="trsvg60">Długość</tspan></text>
-	  <text id="length-cs" systemLanguage="cs"><tspan id="trsvg61">Délka</tspan></text>
-	  <text id="length-sk" systemLanguage="sk"><tspan id="trsvg62">Dĺžka</tspan></text>
-
-  	  <text id="length-lv" systemLanguage="lv"><tspan id="trsvg63">Garums</tspan></text>
-	  <text id="length-lt" systemLanguage="lt"><tspan id="trsvg64">Ilgis</tspan></text>
-
-	  <text id="length-et" systemLanguage="et"><tspan id="trsvg65">Pikkus</tspan></text>	  
- 	  <text id="length-fi" systemLanguage="fi"><tspan id="trsvg66">Pituus</tspan></text>
- 	  <text id="length-hu" systemLanguage="hu"><tspan id="trsvg67">Hossz</tspan></text>
-
-      <text id="length-tr" systemLanguage="tr"><tspan id="trsvg68">Uzunluk</tspan></text>
-      <text id="length-az" systemLanguage="az"><tspan id="trsvg69">Uzunluq</tspan></text>
-      <text id="length-uz" systemLanguage="uz"><tspan id="trsvg70">Uzunlik</tspan></text>
-      <text id="length-kk" systemLanguage="kk"><tspan id="trsvg71">Ұзындық</tspan></text>
-
-      
-      <text id="length-he" systemLanguage="he"><tspan id="trsvg73">אורך‎</tspan></text>
-
-      <text id="length-zh" systemLanguage="zh"><tspan id="trsvg74">长度</tspan></text>
-      <text id="length-ja" systemLanguage="ja"><tspan id="trsvg75">長さ</tspan></text>
-      <text id="length-ko" systemLanguage="ko"><tspan id="trsvg76">길이</tspan></text>
-
-      <text id="length-vi" systemLanguage="vi"><tspan id="trsvg77">Chiều dài</tspan></text>
-	  
-	  <text id="length-hi" systemLanguage="hi"><tspan id="trsvg78">लंबाई</tspan></text>
-	  <text id="length-ur" systemLanguage="ur"><tspan id="trsvg79">لمبائی</tspan></text>
-	  <text id="length-or" systemLanguage="or"><tspan id="trsvg80">ଦୈର୍ଘ୍ୟ</tspan></text>
-      <text id="length-gu" systemLanguage="gu"><tspan id="trsvg81">લંબાઈ</tspan></text>
-
-      <text id="length-id-ms" systemLanguage="id, ms"><tspan id="trsvg82">Panjang</tspan></text>
-      <text id="length-jv" systemLanguage="jv"><tspan id="trsvg83">Dawa</tspan></text>
-	  
-	  
-	   <text id="length-ar-fa" systemLanguage="ar"><tspan id="trsvg72">طُول‎</tspan></text><text id="length-ar-fa" systemLanguage="fa"><tspan id="trsvg72">طُول‎</tspan></text><text id="length-default-eu" systemLanguage="eu"><tspan id="trsvg84-eu">Luzera</tspan></text><text id="length-default"><tspan id="trsvg84">Length</tspan></text></switch>
+      <text id="length-default"><tspan id="trsvg84">Length</tspan></text></switch>
 
 </g>
 <g id="use-length-label" style="text-align:start;text-anchor:start">
@@ -332,66 +220,11 @@ Indonesian, Malay, Javanese
 	   
      <switch id="perimeter-label" transform="translate(135.81506, 196.8983)" style="font-size:6.35px;text-align:start;text-anchor:start">
 
-      <text id="perimeter-en" systemLanguage="en"><tspan id="trsvg85">Perimeter</tspan></text>
-      <text id="perimeter-de" systemLanguage="de"><tspan id="trsvg86">Umfang</tspan></text>
-	  <text id="perimeter-nl" systemLanguage="nl"><tspan id="trsvg87">Omtrek</tspan></text>
-      <text id="perimeter-fr" systemLanguage="fr"><tspan id="trsvg88">Périmètre</tspan></text>
-      
-      <text id="perimeter-it" systemLanguage="it"><tspan id="trsvg90">Perimetro</tspan></text>
-      <text id="perimeter-ro" systemLanguage="ro"><tspan id="trsvg91">Perimetru</tspan></text>
-
-	  <text id="perimeter-nb-sv" systemLanguage="nb, sv"><tspan id="trsvg92">Omkrets</tspan></text>	  
- 	  <text id="perimeter-da" systemLanguage="da"><tspan id="trsvg93">Omkreds</tspan></text>
- 	  <text id="perimeter-is" systemLanguage="is"><tspan id="trsvg94">Ummál</tspan></text>
-
- 	  <text id="perimeter-el" systemLanguage="el"><tspan id="trsvg95">Περίμετρος</tspan></text>
-
-      <text id="perimeter-ru-uk-kk" systemLanguage="ru, uk, kk"><tspan id="trsvg96">Периметр</tspan></text>
-      <text id="perimeter-be" systemLanguage="be"><tspan id="trsvg97">Перыметр</tspan></text>
-      <text id="perimeter-sr" systemLanguage="sr"><tspan id="trsvg98">Обим</tspan></text>
-      <text id="perimeter-mk" systemLanguage="mk"><tspan id="trsvg99">Периметар</tspan></text>
-      <text id="perimeter-bg" systemLanguage="bg"><tspan id="trsvg100">Периметър</tspan></text>
-      <text id="perimeter-hr" systemLanguage="hr"><tspan id="trsvg101">Opseg</tspan></text>	  
-	  <text id="perimeter-sl" systemLanguage="sl"><tspan id="trsvg102">Obseg</tspan></text>
-
-	  <text id="perimeter-pl" systemLanguage="pl"><tspan id="trsvg103">Obwód</tspan></text>
-	  <text id="perimeter-cs-sk" systemLanguage="cs, sk"><tspan id="trsvg104">Obvod</tspan></text>
-
-	  <text id="perimeter-lv" systemLanguage="lv"><tspan id="trsvg105">Perimetrs</tspan></text>
-	  <text id="perimeter-lt" systemLanguage="lt"><tspan id="trsvg106">Perimetras</tspan></text>
-
-	  <text id="perimeter-et" systemLanguage="et"><tspan id="trsvg107">Ümbermõõt</tspan></text>	  
- 	  <text id="perimeter-hu" systemLanguage="hu"><tspan id="trsvg108">Kerület</tspan></text>
- 	  <text id="perimeter-fi" systemLanguage="fi"><tspan id="trsvg109">Piiri</tspan></text>
-
-      <text id="perimeter-tr" systemLanguage="tr"><tspan id="trsvg110">Daire çevre</tspan></text>
-      <text id="perimeter-az-uz" systemLanguage="az, uz"><tspan id="trsvg111">Perimetr</tspan></text>
-
-      <text id="perimeter-ar-fa-ur" systemLanguage="ar, fa, ur"><tspan id="trsvg112">محيط</tspan></text>
-      <text id="perimeter-he" systemLanguage="he"><tspan id="trsvg113">היקף</tspan></text>	  
-
-      <text id="perimeter-zh" systemLanguage="zh"><tspan id="trsvg114">周长</tspan></text>
-      <text id="perimeter-ja" systemLanguage="ja"><tspan id="trsvg115">周長</tspan></text>
-      <text id="perimeter-ko" systemLanguage="ko"><tspan id="trsvg116">둘레</tspan></text>
-
-	  <text id="perimeter-vi" systemLanguage="vi"><tspan id="trsvg117">Chu vi</tspan></text>
-
-	  <text id="perimeter-hi" systemLanguage="hi"><tspan id="trsvg118">परिमाप</tspan></text>
-	  <text id="perimeter-or" systemLanguage="or"><tspan id="trsvg119">ପରିସିମା</tspan></text>
-      <text id="perimeter-gu" systemLanguage="gu"><tspan id="trsvg120">પરીમિતિ</tspan></text>
-
-      <text id="perimeter-id-ms-jv" systemLanguage="id, ms, jv"><tspan id="trsvg121">Keliling</tspan></text>
-
-      
-	   <text id="perimeter-es-pt" systemLanguage="es"><tspan id="trsvg89">Perímetro</tspan></text><text id="perimeter-es-pt" systemLanguage="pt"><tspan id="trsvg89">Perímetro</tspan></text><text id="perimeter-default-eu" systemLanguage="eu"><tspan id="trsvg122-eu">Perimetroa</tspan></text><text id="perimeter-default"><tspan id="trsvg122">Perimeter</tspan></text></switch> 
+      <text id="perimeter-default"><tspan id="trsvg122">Perimeter</tspan></text></switch> 
 	  	   
 
 	
-    <switch style="fill:none;font-weight:bold;font-size:8.46666622px;text-align:start;text-anchor:start"><text style="fill:none;font-weight:bold;font-size:8.46666622px;text-align:start;text-anchor:start" id="title-eu" systemLanguage="eu"><tspan id="label-Mondopoint-eu" x="4.547513" y="105.67965">Mondopoint</tspan>
-		 
-      <tspan id="foot-measurement-default-eu" y="116.26299" x="4.547513">oinaren neurketa</tspan>
-
-    </text><text style="fill:none;font-weight:bold;font-size:8.46666622px;text-align:start;text-anchor:start" id="title"><tspan id="label-Mondopoint" x="4.547513" y="105.67965">Mondopoint</tspan>
+    <switch style="fill:none;font-weight:bold;font-size:8.46666622px;text-align:start;text-anchor:start"><text style="fill:none;font-weight:bold;font-size:8.46666622px;text-align:start;text-anchor:start" id="title"><tspan id="label-Mondopoint" x="4.547513" y="105.67965">Mondopoint</tspan>
 		 
       <tspan id="foot-measurement-default" y="116.26299" x="4.547513">foot measurements</tspan>
 
