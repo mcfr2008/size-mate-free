@@ -45,6 +45,13 @@ const translations = {
     measurementInputLabel: "ค่าที่กรอกในฟอร์ม",
     measurementInputBody: "รอบร่างกาย (ระบบปรับ ease ให้)",
     measurementInputGarment: "ขนาดเสื้อราบจากหน้าสินค้า (cm)",
+    measurementInputBodyShoe: "ความยาวเท้าที่วัดเอง (ส้น → ปลายนิ้ว)",
+    measurementInputGarmentShoe: "ความยาวจาก Product Measurements บนหน้าสินค้า",
+    matchNoteFootZara: "Zara รองเท้า: ตารางเป็นความยาวชิ้นจากหน้าสินค้า — เลือกโหมดให้ตรงกับค่าที่กรอก",
+    guideFootZara1: "วัดเท้าตัวเอง: ยืนพื้นราบ แล้ววัดส้นถึงนิ้วยาวสุด (cm)",
+    guideFootZara2: "เทียบกับความยาวที่ Zara แสดงใน Product Measurements ของรุ่นนั้น",
+    guideFootZaraProduct1: "คัดลอกความยาว (cm) จาก Product Measurements บนหน้ารองเท้า Zara ที่เลือก",
+    guideFigureShoeInsole: "แผนภาพความยาวด้านในรองเท้าตามหน้าสินค้า",
     resultInputBody: ease => `ใช้รอบร่างกาย (+ ease ${ease} cm เมื่อเทียบตารางราบ)`,
     resultInputGarmentFlat: "ใช้ขนาดราบจากตารางสินค้า (ไม่ปรับ ease)",
     guideGarmentZaraFlat1: "เปิด Product Measurements บนหน้าสินค้า Zara แล้วคัดลอกค่า cm (รอบอก/เอว/สะโพกตามที่แสดง)",
@@ -302,6 +309,13 @@ const translations = {
     measurementInputLabel: "What you enter in the form",
     measurementInputBody: "Body measurements (we apply ease)",
     measurementInputGarment: "Flat garment cm from the product page",
+    measurementInputBodyShoe: "Your measured foot length (heel to toe)",
+    measurementInputGarmentShoe: "Length from product Product Measurements",
+    matchNoteFootZara: "Zara shoes: chart uses product-page length — pick the input mode that matches your number.",
+    guideFootZara1: "Measure yourself: stand on a flat floor, heel to longest toe (cm).",
+    guideFootZara2: "Compare with the length Zara lists in that product’s Product Measurements.",
+    guideFootZaraProduct1: "Copy the cm length from Product Measurements on the Zara shoe PDP.",
+    guideFigureShoeInsole: "Diagram: interior product length from the PDP",
     resultInputBody: ease => `Body input (+ ${ease} cm ease vs flat chart)`,
     resultInputGarmentFlat: "Flat product measurements (no ease)",
     guideGarmentZaraFlat1: "Copy cm from Zara Product Measurements on the PDP (chest/waist/hip as shown).",
@@ -564,6 +578,8 @@ const MEASURE_GUIDE_STEP_KEYS = {
   foot_adidas: ["guideFootAdidas1", "guideFootStandard2"],
   foot_new_balance: ["guideFootNewBalance1", "guideFootStandard2"],
   foot_asics: ["guideFootAsics1", "guideFootStandard2"],
+  foot_zara: ["guideFootZara1", "guideFootZara2"],
+  foot_zara_product: ["guideFootZaraProduct1", "guideFootZara2"],
 };
 
 const DEFAULT_FIELD_LABEL_KEYS = {
@@ -580,6 +596,7 @@ const MEASURE_GUIDE_FIGURES = {
   body: {src: "/static/measure-guides/body-torso.svg", altKey: "guideFigureBody"},
   garment_flat: {src: "/static/measure-guides/garment-flat.svg", altKey: "guideFigureGarment"},
   foot: {src: "/static/measure-guides/foot-length.svg", altKey: "guideFigureFoot"},
+  shoe_insole: {src: "/static/measure-guides/shoe-insole.svg", altKey: "guideFigureShoeInsole"},
 };
 
 function t(key, ...args) {
@@ -612,6 +629,7 @@ function applyLanguage() {
 
   applyMeasurementFieldLabels(lastMeasurementGuide?.field_labels || {});
   if (lastMeasurementGuide) {
+    updateMeasurementInputLabels(lastMeasurementGuide.category === "shoes");
     renderGuidePanel("measure-guide", lastMeasurementGuide);
     renderGuidePanel("foot-measure-guide", lastMeasurementGuide);
   }
@@ -684,22 +702,34 @@ function getActiveMeasurementInput() {
 }
 
 function resolveGuideStepId(guide) {
-  if (
-    guide.measurement_type === "garment" &&
-    getActiveMeasurementInput() === "garment_flat" &&
-    guide.category !== "shoes"
-  ) {
+  if (guide.measurement_type === "garment" && getActiveMeasurementInput() === "garment_flat") {
+    if (guide.category === "shoes") return "foot_zara_product";
     return "garment_zara_flat";
   }
   return guide.guide_id;
 }
 
+function updateMeasurementInputLabels(isShoes) {
+  const bodyLabel = document.getElementById("measurement-input-body-label");
+  const garmentLabel = document.getElementById("measurement-input-garment-label");
+  if (bodyLabel) {
+    bodyLabel.textContent = t(isShoes ? "measurementInputBodyShoe" : "measurementInputBody");
+  }
+  if (garmentLabel) {
+    garmentLabel.textContent = t(isShoes ? "measurementInputGarmentShoe" : "measurementInputGarment");
+  }
+}
+
 function syncMeasurementInputField(guide) {
   const field = document.getElementById("measurement-input-field");
+  const context = document.getElementById("measure-context");
   if (!field) return;
-  const show = Boolean(guide?.allows_garment_input) && guide.category !== "shoes";
+  const show = Boolean(guide?.allows_garment_input);
   field.hidden = !show;
-  if (!show) {
+  if (context) context.hidden = converterMode;
+  if (show) {
+    updateMeasurementInputLabels(guide.category === "shoes");
+  } else {
     const bodyRadio = field.querySelector('input[value="body"]');
     if (bodyRadio) bodyRadio.checked = true;
   }
@@ -708,12 +738,14 @@ function syncMeasurementInputField(guide) {
 function updateMeasureHintBanner(guide) {
   const banner = document.getElementById("measure-hint-banner");
   if (!banner) return;
-  if (converterMode || guide.category === "shoes") {
+  if (converterMode) {
     banner.hidden = true;
     return;
   }
   let text = "";
-  if (getActiveMeasurementInput() === "garment_flat") {
+  if (guide.category === "shoes" && guide.brand === "Zara") {
+    text = t("matchNoteFootZara");
+  } else if (getActiveMeasurementInput() === "garment_flat") {
     text = t("matchNoteGarmentFlat");
   } else if (guide.match_note_key) {
     text = t(guide.match_note_key);
@@ -729,11 +761,12 @@ function updateGuideFigure(prefix, guide) {
   const img = document.getElementById(`${prefix}-figure`);
   if (!img) return;
   let kind = "body";
-  if (guide.category === "shoes") kind = "foot";
-  else if (
-    guide.measurement_type === "garment" &&
-    getActiveMeasurementInput() === "garment_flat"
-  ) {
+  if (guide.category === "shoes") {
+    kind =
+      guide.measurement_type === "garment" && getActiveMeasurementInput() === "garment_flat"
+        ? "shoe_insole"
+        : "foot";
+  } else if (guide.measurement_type === "garment" && getActiveMeasurementInput() === "garment_flat") {
     kind = "garment_flat";
   }
   const meta = MEASURE_GUIDE_FIGURES[kind];
@@ -780,7 +813,7 @@ function renderGuidePanel(prefix, guide) {
   bindGuideLink(sourceEl, guide.source_url, "guideOfficialChartLink");
 
   updateGuideFigure(prefix, guide);
-  if (prefix === "measure-guide") updateMeasureHintBanner(guide);
+  updateMeasureHintBanner(guide);
 }
 
 async function refreshMeasurementGuide() {
@@ -845,6 +878,8 @@ function setCategory(category) {
   convertRegionField.hidden = !isConvert;
   brandField.hidden = isConvert;
   convertFields.hidden = !isConvert;
+  const measureContext = document.getElementById("measure-context");
+  if (measureContext) measureContext.hidden = isConvert;
   formCard.hidden = false;
   submitLabel.dataset.i18n = isConvert ? "convertButton" : "recommendButton";
   submitLabel.textContent = t(submitLabel.dataset.i18n);
