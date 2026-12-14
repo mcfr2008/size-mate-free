@@ -151,6 +151,7 @@ Stack: **Django 5**, Jinja2, pandas.
 | Web UI + API | ✅ |
 | 10 brands with ≥1 verified slot | ✅ |
 | Zara 7/7 garment/product charts | ✅ |
+| Brand-specific measure guides (pre-recommend) | ✅ |
 | Django migration (from FastAPI) | ✅ |
 | Env-based production settings | ✅ |
 | Auth / login | 📅 planned |

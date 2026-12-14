@@ -191,6 +191,7 @@ Stack: **Django 5**, Jinja2, pandas (import ตาราง)
 | ตัวแปร env สำหรับ production (`SECRET_KEY`, `ALLOWED_HOSTS`) | ✅ |
 | ล็อกอิน / auth | 📅 ยังไม่มี |
 | แสดง `measurement_type=garment` ในผลแนะนำ UI | ✅ |
+| วิธีวัดตามแบรนด์/หมวด (ก่อนกดแนะนำ) | ✅ |
 
 ## ❓ คำถามที่พบบ่อย
 

@@ -139,23 +139,28 @@
                           </button>
                         </div>
                         <div class="collapse mb-3" id="measure-guide">
-                          <div class="alert alert-info mb-0" data-i18n="measureGuide">วัดรอบอก รอบเอว และรอบสะโพก โดยให้สายวัดแนบลำตัวแต่ไม่รัดแน่น</div>
+                          <div class="alert alert-info mb-0" id="measure-guide-panel">
+                            <div class="fw-semibold mb-1" id="measure-guide-kind" hidden></div>
+                            <ul class="mb-2 ps-3" id="measure-guide-steps"></ul>
+                            <p class="small mb-0 text-secondary" id="measure-guide-match-note"></p>
+                            <a class="small d-inline-block mt-2" id="measure-guide-source" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+                          </div>
                         </div>
                         <div class="row g-3">
                           <div class="col-md-6">
-                            <label class="form-label" for="height"><span data-i18n="heightLabel">ส่วนสูง</span> <span class="text-secondary unit-label">(cm)</span></label>
+                            <label class="form-label" for="height"><span data-field-label="height" data-i18n="heightLabel">ส่วนสูง</span> <span class="text-secondary unit-label">(cm)</span></label>
                             <input class="form-control" id="height" name="height" data-measure="height" data-min-cm="50" data-max-cm="250" type="number" inputmode="decimal" min="50" max="250" step="0.1" value="175" placeholder="175">
                           </div>
                           <div class="col-md-6">
-                            <label class="form-label" for="chest"><span data-i18n="chestLabel">รอบอก</span> <span class="text-secondary unit-label">(cm)</span></label>
+                            <label class="form-label" for="chest"><span data-field-label="chest" data-i18n="chestLabel">รอบอก</span> <span class="text-secondary unit-label">(cm)</span></label>
                             <input class="form-control" id="chest" name="chest" data-measure="chest" type="number" inputmode="decimal" step="0.1" value="97" placeholder="97">
                           </div>
                           <div class="col-md-6">
-                            <label class="form-label" for="waist"><span data-i18n="waistLabel">รอบเอว</span> <span class="text-secondary unit-label">(cm)</span></label>
+                            <label class="form-label" for="waist"><span data-field-label="waist" data-i18n="waistLabel">รอบเอว</span> <span class="text-secondary unit-label">(cm)</span></label>
                             <input class="form-control" id="waist" name="waist" data-measure="waist" type="number" inputmode="decimal" step="0.1" value="85" placeholder="85">
                           </div>
                           <div class="col-md-6">
-                            <label class="form-label" for="hip"><span data-i18n="hipLabel">รอบสะโพก</span> <span class="text-secondary unit-label">(cm)</span></label>
+                            <label class="form-label" for="hip"><span data-field-label="hip" data-i18n="hipLabel">รอบสะโพก</span> <span class="text-secondary unit-label">(cm)</span></label>
                             <input class="form-control" id="hip" name="hip" data-measure="hip" type="number" inputmode="decimal" step="0.1" value="95" placeholder="95">
                           </div>
                         </div>
@@ -163,9 +168,14 @@
 
                       <div id="shoe-fields" hidden>
                         <div class="hr-text" data-i18n="footMeasurements">ขนาดเท้า</div>
-                        <p class="text-secondary" data-i18n="footMeasureGuide">ยืนบนพื้นราบ แล้ววัดจากส้นเท้าถึงปลายนิ้วที่ยาวที่สุด</p>
+                        <div class="alert alert-info" id="foot-measure-guide-panel">
+                          <div class="fw-semibold mb-1" id="foot-measure-guide-kind" hidden></div>
+                          <ul class="mb-2 ps-3" id="foot-measure-guide-steps"></ul>
+                          <p class="small mb-0 text-secondary" id="foot-measure-match-note"></p>
+                          <a class="small d-inline-block mt-2" id="foot-measure-source" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+                        </div>
                         <div class="col-md-6">
-                          <label class="form-label" for="foot-length"><span data-i18n="footLengthLabel">ความยาวเท้า</span> <span class="text-secondary unit-label">(cm)</span></label>
+                          <label class="form-label" for="foot-length"><span data-field-label="foot_length" data-i18n="footLengthLabel">ความยาวเท้า</span> <span class="text-secondary unit-label">(cm)</span></label>
                           <input class="form-control" id="foot-length" name="foot_length" data-measure="foot_length" data-min-cm="10" data-max-cm="40" type="number" inputmode="decimal" min="10" max="40" step="0.1" value="25" placeholder="25">
                         </div>
                       </div>

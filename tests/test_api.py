@@ -167,6 +167,31 @@ def _brand_id(client, name: str) -> int:
     return next(brand["id"] for brand in brands if brand["name"] == name)
 
 
+def test_measurement_guide_api_zara_garment(client):
+    zara_id = _brand_id(client, "Zara")
+    response = client.get(
+        f"/api/v1/brands/{zara_id}/measurement-guide",
+        {"category": "dress", "gender": "women"},
+    )
+    assert response.status_code == 200
+    body = _json(response)
+    assert body["guide_id"] == "garment_zara"
+    assert body["measurement_type"] == "garment"
+    assert body["source_url"].startswith("http")
+
+
+def test_measurement_guide_api_nike_women_bust(client):
+    nike_id = _brand_id(client, "Nike")
+    response = client.get(
+        f"/api/v1/brands/{nike_id}/measurement-guide",
+        {"category": "tops", "gender": "women"},
+    )
+    assert response.status_code == 200
+    body = _json(response)
+    assert body["guide_id"] == "body_nike_women"
+    assert body["field_labels"]["chest"] == "bustLabel"
+
+
 def test_recommend_api_does_not_use_sample_chart(client):
     response = _post_json(client, "/api/v1/recommend", {
         "gender": "men",
