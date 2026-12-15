@@ -6,6 +6,8 @@ and tables that do not state a unit stay out of this list.
 
 from dataclasses import dataclass
 
+from app.shoe_sources import GAP_JP, GU_HIGH_TOP, GU_OXFORD, MUJI_US
+
 
 @dataclass(frozen=True)
 class OfficialChart:
@@ -1054,6 +1056,7 @@ def official_charts() -> tuple[OfficialChart, ...]:
         *_uniqlo_jp_charts(),
         *_cos_charts(),
         *_zara_garment_charts(),
+        *_adult_shoe_charts(),
         *_muji_charts(),
         *_gu_charts(),
         *_gap_charts(),
@@ -1068,6 +1071,41 @@ def _drop_measure(rows, key: str):
         (label, tuple(measure for measure in measures if measure[0] != key))
         for label, measures in rows
     )
+
+
+def _adult_shoe_charts() -> list[OfficialChart]:
+    """Nominal cm sizes, not insole lengths. GU rows only apply to the cited models."""
+    muji = (
+        (22, 4, 5), (22.5, 4.5, 5.5), (23, 5, 6), (23.5, 5.5, 6.5),
+        (24, 6, 7), (24.5, 6.5, 7.5), (25, 7, 8), (25.5, 7.5, 8.5),
+        (26, 8, 9), (26.5, 8.5, 9.5), (27, 9, 10), (27.5, 9.5, 10.5),
+        (28, 10, 11), (28.5, 10.5, 11.5), (29, 11, 12),
+    )
+    return [
+        OfficialChart("MUJI", "shoes", "men", "US", MUJI_US,
+                      tuple(_point(f"US {_label(m)}", cm) for cm, m, _ in muji)),
+        OfficialChart("MUJI", "shoes", "women", "US", MUJI_US,
+                      tuple(_point(f"US {_label(w)}", cm) for cm, _, w in muji)),
+        # Japan Shoe Size column in GU US product charts.
+        OfficialChart("GU", "shoes", "men", "US", GU_HIGH_TOP, (
+            _point("US 7", 25), _point("US 8", 26), _point("US 9", 27),
+            _point("US 10", 28), _point("US 11", 29),
+        )),
+        OfficialChart("GU", "shoes", "women", "US", GU_OXFORD, (
+            _point("US 5.5", 22.5), _point("US 6.5", 23.5), _point("US 7.5", 24.5),
+            _point("US 8", 25), _point("US 8.5", 25.5),
+        )),
+        # Gap Japan explicitly jumps from 24 to 26 cm in the men's table.
+        OfficialChart("Gap", "shoes", "men", "JP", GAP_JP, (
+            _point("Gap 6", 23), _point("Gap 7", 24), _point("Gap 8", 26),
+            _point("Gap 9", 27), _point("Gap 10", 28), _point("Gap 11", 28.5),
+            _point("Gap 12", 29.5), _point("Gap 13", 30.5),
+        )),
+        OfficialChart("Gap", "shoes", "women", "JP", GAP_JP, (
+            _point("Gap 5", 22), _point("Gap 6", 23), _point("Gap 7", 24),
+            _point("Gap 8", 25), _point("Gap 9", 26), _point("Gap 10", 27),
+        )),
+    ]
 
 
 def _muji_charts() -> list[OfficialChart]:

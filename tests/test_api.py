@@ -635,3 +635,77 @@ def test_us_shoe_conversion_round_trip(client):
     )
     assert response.status_code == 200
     assert _json(response)["JP/CM"] == "25.0"
+
+
+@pytest.mark.parametrize("invalid", [
+    {"unit": "feet"},
+    {"gender": "typo"},
+    {"category": []},
+    {"fit_preference": "typo"},
+    {"measurement_input": []},
+    {"measurements": []},
+    {"measurements": {"chest": "90"}},
+    {"measurements": {"chest": True}},
+    {"measurements": {"chest": -1}},
+    {"measurements": {"chest": float("nan")}},
+    {"measurements": {"chest": float("inf")}},
+    {"known_fit": {}},
+    {"known_fit": ["M"]},
+    {"known_fit": {"brand_id": 1}},
+])
+def test_recommend_rejects_invalid_input(client, invalid):
+    payload = {
+        "brand_id": _brand_id(client, "Nike"),
+        "category": "tops",
+        "gender": "men",
+        "measurements": {"chest": 90},
+        **invalid,
+    }
+    assert _post_json(client, "/api/v1/recommend", payload).status_code == 422
+
+
+@pytest.mark.parametrize(("measurements", "reason"), [
+    ({"height": 170}, "insufficient_measurements"),
+    ({"chest": 250}, "outside_chart"),
+])
+def test_no_match_does_not_suggest_first_size(client, measurements, reason):
+    response = _post_json(client, "/api/v1/recommend", {
+        "brand_id": _brand_id(client, "Nike"),
+        "gender": "men",
+        "category": "tops",
+        "measurements": measurements,
+    })
+    assert response.status_code == 200
+    body = _json(response)
+    assert body["no_match_reason"] == reason
+    assert [item["size"] for item in body["recommendations"]] == ["Unknown"]
+
+
+@pytest.mark.parametrize("name,gender,cm,size,source", [
+    ("GU", "men", 27, "US 9", "gu-global.com/us/en/products/E360224"),
+    ("GU", "women", 24.5, "US 7.5", "gu-global.com/us/en/products/E360846"),
+    ("Gap", "men", 28.5, "Gap 11", "gap.co.jp/"),
+    ("Gap", "women", 25, "Gap 8", "gap.co.jp/"),
+    ("MUJI", "men", 26.5, "US 8.5", "muji.us/"),
+    ("MUJI", "women", 26.5, "US 9.5", "muji.us/"),
+])
+def test_official_shoe_sizes(client, name, gender, cm, size, source):
+    response = _post_json(client, "/api/v1/recommend", {
+        "brand_id": _brand_id(client, name), "category": "shoes", "gender": gender,
+        "measurements": {"foot_length": cm},
+    })
+    assert response.status_code == 200
+    body = _json(response)
+    assert source in body["chart_source"]["url"]
+    assert body["recommendations"][0]["size"] == size
+    assert body["recommendations"][0]["confidence"] == 100
+
+
+@pytest.mark.parametrize("size", ["nan", "inf", "1e308"])
+def test_convert_rejects_nonfinite_size(client, size):
+    response = client.get("/api/v1/convert", {"category": "shoes", "size": size})
+    assert response.status_code == 422
+
+
+def test_feedback_requires_object(client):
+    assert client.post("/api/v1/feedback", data="[]", content_type="application/json").status_code == 422

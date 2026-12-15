@@ -127,6 +127,21 @@
                               {% endfor %}
                             </select>
                           </div>
+                          <details class="mt-2" id="compare-brands">
+                            <summary class="text-primary fw-medium"><span data-i18n="compareMore">เทียบกับแบรนด์อื่น</span> <span class="badge bg-blue-lt" id="compare-count"></span></summary>
+                            <div class="d-flex gap-3 my-2">
+                              <button type="button" class="btn btn-sm" id="compare-all" data-i18n="compareAll">เลือกทั้งหมด</button>
+                              <button type="button" class="btn btn-sm" id="compare-clear" data-i18n="compareClear">ล้างตัวเลือก</button>
+                            </div>
+                            <div class="row g-2">
+                              {% for brand in brands %}
+                              <label class="col-6 col-md-4">
+                                <input type="checkbox" class="form-check-input me-1" name="compare_brand" value="{{ brand.id }}" data-name="{{ brand.name }}">
+                                {{ brand.name }}
+                              </label>
+                              {% endfor %}
+                            </div>
+                          </details>
                         </div>
                       </div>
 

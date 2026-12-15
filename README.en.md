@@ -134,8 +134,8 @@ Standard **7 slots:** men/women tops & pants, women dress, men/women shoes.
 | Brand | Notes |
 | --- | --- |
 | Nike, Adidas, H&M, PUMA, Levi's, New Balance, ASICS, COS, Uniqlo | Official charts for the region named in each source |
-| MUJI, GU | Japan body charts in cm for tops, pants, and dresses. No shoe chart yet |
-| Gap | UK guide centimetre columns for tops, pants, and dresses. No shoe chart yet |
+| MUJI, GU | Japan body charts in cm for tops, pants, and dresses. Shoes use MUJI US and model-specific GU US charts (High Top Sneakers and Oxford) |
+| Gap | UK guide centimetre columns for tops, pants, and dresses. Shoes use Gap Japan |
 | Decathlon, Lacoste | All 7 slots from the US guide. Shoe lengths use printed centimetres. Decathlon apparel is converted from stated inches |
 | Zara | **7/7** from sample-product Product Measurements (flat garment cm, usable shoe length cm) — not a central body chart |
 

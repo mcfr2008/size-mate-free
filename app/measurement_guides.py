@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from app.shoe_sources import SHOE_GUIDES
+
 
 @dataclass(frozen=True)
 class MeasurementGuideMeta:
@@ -97,6 +99,8 @@ def _body_field_labels(gender: str) -> dict[str, str]:
 
 def resolve_how_to_measure_url(*, brand_name: str, category: str, gender: str) -> str | None:
     """Official brand pages that explain how to measure (may differ from imported chart URL)."""
+    if category == "shoes" and brand_name in SHOE_GUIDES:
+        return SHOE_GUIDES[brand_name]["women" if gender == "women" else "men"]
     slot = (category, gender)
     nike: dict[tuple[str, str], str] = {
         ("tops", "women"): "https://www.nike.com/size-fit/womens-tops-alpha",
