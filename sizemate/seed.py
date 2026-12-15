@@ -20,6 +20,8 @@ BRAND_NAMES = [
     ("GU", "JP", "JP nude measurements in cm"),
     ("Gap", "US", "UK chart prints cm beside inches"),
     ("Decathlon", "FR", "US guide states inches; shoes print cm"),
+    ("Warrix", "TH", "2024/25 Cheer Jersey garment measurements"),
+    ("Nanyang", "TH", "2019 KHYA flip-flops foot-length ranges"),
     ("Lacoste", "FR", "US guide prints cm beside inches"),
 ]
 
@@ -102,7 +104,7 @@ def seed_database() -> None:
     if Brand.objects.exists():
         existing = {brand.name: brand for brand in Brand.objects.all()}
         for name, region, fit_note in BRAND_NAMES:
-            logo = BRAND_LOGOS[name]
+            logo = BRAND_LOGOS.get(name)
             brand = existing.get(name)
             if brand is None:
                 Brand.objects.create(
@@ -129,7 +131,7 @@ def seed_database() -> None:
             name=name,
             origin_region=region,
             fit_note=fit_note,
-            logo_url=BRAND_LOGOS[name],
+            logo_url=BRAND_LOGOS.get(name),
         )
 
     brands = {brand.name: brand for brand in Brand.objects.all()}

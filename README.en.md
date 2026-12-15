@@ -4,7 +4,7 @@
 
 ### Enter body measurements, get size suggestions from official brand charts — Thai/English UI
 
-Compare apparel and shoe sizes across **15 brands** using imported charts with **stated units**, plus rough cross-region shoe conversion and a data-sources panel showing verified coverage (**7 slots per brand**).
+Compare apparel and shoe sizes across **17 brands** using imported charts with **stated units**, plus rough cross-region shoe conversion and a data-sources panel showing verified coverage (**7 slots per brand**).
 
 ## 💡 What it helps with
 
@@ -90,7 +90,7 @@ Copy `.env.example` to `.env` (optional in dev). For production set `DJANGO_DEBU
 - Collapsible **how to measure** card, with a figure and brand-specific steps
 - **Data sources** panel: catalog links vs verified imported charts
 - Footer names **Kitipong Janpeng**, the GitHub source, and the **Tabler** template
-- **15/15** brands with at least one verified slot (current KPI)
+- **17/17** brands with at least one verified slot (current KPI)
 
 <a id="connect"></a>
 
@@ -136,6 +136,8 @@ Standard **7 slots:** men/women tops & pants, women dress, men/women shoes.
 | Nike, Adidas, H&M, PUMA, Levi's, New Balance, ASICS, COS, Uniqlo | Official charts for the region named in each source |
 | MUJI, GU | Japan body charts in cm for tops, pants, and dresses. Shoes use MUJI US and model-specific GU US charts (High Top Sneakers and Oxford) |
 | Gap | UK guide centimetre columns for tops, pants, and dresses. Shoes use Gap Japan |
+| Warrix | Thailand 2024/25 Cheer Jersey WA-243FBATH53, garment chest converted from inches to cm |
+| Nanyang | 2019 KHYA flip-flops, foot-length ranges in cm |
 | Decathlon, Lacoste | All 7 slots from the US guide. Shoe lengths use printed centimetres. Decathlon apparel is converted from stated inches |
 | Zara | **7/7** from sample-product Product Measurements (flat garment cm, usable shoe length cm) — not a central body chart |
 
@@ -167,7 +169,7 @@ Stack: **Django 5**, Jinja2, pandas.
 | Area | Status |
 | --- | --- |
 | Web UI + API | ✅ |
-| 15 brands with ≥1 verified slot | ✅ |
+| 17 brands with ≥1 verified slot | ✅ |
 | Zara 7/7 garment/product charts | ✅ |
 | Brand-specific measure guides (pre-recommend) | ✅ |
 | Match a new brand from a size that already fits | ✅ |

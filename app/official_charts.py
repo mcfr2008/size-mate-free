@@ -7,6 +7,7 @@ and tables that do not state a unit stay out of this list.
 from dataclasses import dataclass
 
 from app.shoe_sources import GAP_JP, GU_HIGH_TOP, GU_OXFORD, MUJI_US
+from app.thai_sources import NANYANG_KHYA, WARRIX_CHEER
 
 
 @dataclass(frozen=True)
@@ -1057,6 +1058,7 @@ def official_charts() -> tuple[OfficialChart, ...]:
         *_cos_charts(),
         *_zara_garment_charts(),
         *_adult_shoe_charts(),
+        *_thai_charts(),
         *_muji_charts(),
         *_gu_charts(),
         *_gap_charts(),
@@ -1071,6 +1073,27 @@ def _drop_measure(rows, key: str):
         (label, tuple(measure for measure in measures if measure[0] != key))
         for label, measures in rows
     )
+
+
+def _thai_charts() -> list[OfficialChart]:
+    cheer_chest_inches = (
+        ("XS", 34), ("S", 36), ("M", 38), ("L", 40), ("XL", 42),
+        ("2L", 44), ("3L", 46), ("5L", 50), ("7L", 54),
+    )
+    cheer_rows = tuple(
+        (size, (("chest", *_inches_point(chest)),))
+        for size, chest in cheer_chest_inches
+    )
+    khya_ranges = (("S", 21, 23), ("M", 23, 25), ("L", 25, 27), ("XL", 27, 29))
+    khya_rows = tuple(
+        (size, (("foot_length", low, high),))
+        for size, low, high in khya_ranges
+    )
+    return [
+        OfficialChart("Warrix", "tops", "unisex", "TH", WARRIX_CHEER, cheer_rows,
+                      measurement_type="garment"),
+        OfficialChart("Nanyang", "shoes", "unisex", "TH", NANYANG_KHYA, khya_rows),
+    ]
 
 
 def _adult_shoe_charts() -> list[OfficialChart]:

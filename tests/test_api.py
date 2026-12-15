@@ -137,7 +137,7 @@ def test_home_page_shows_research_progress_separately_from_app_charts(client):
     assert "sources-panel" in _text(response)
     assert 'data-i18n="sourcesTabImported"' in _text(response)
     assert "sources-slot-list" in _text(response)
-    assert "15/15" in _text(response)
+    assert f"{len(BRAND_NAMES)}/{len(BRAND_NAMES)}" in _text(response)
     assert 'data-i18n="partialSampleNote"' in _text(response)
     assert "https://www.nike.com/size-fit/womens-tops-alpha" in _text(response)
     assert "https://www.nike.com/size-fit/mens-tops-alpha" in _text(response)
@@ -148,7 +148,7 @@ def test_home_page_shows_research_progress_separately_from_app_charts(client):
     assert 'data-source-filter="imported"' in _text(response)
     assert 'data-i18n="officialLinksTotal"' in _text(response)
     assert 'data-i18n="researchZaraDetail"' in _text(response)
-    assert _text(response).count("sources-brand-item") == 15
+    assert _text(response).count("sources-brand-item") == len(BRAND_NAMES)
 
 
 def test_brand_logos_are_served_from_local_assets(client):
@@ -709,3 +709,21 @@ def test_convert_rejects_nonfinite_size(client, size):
 
 def test_feedback_requires_object(client):
     assert client.post("/api/v1/feedback", data="[]", content_type="application/json").status_code == 422
+
+
+@pytest.mark.parametrize("gender", ["men", "women", "unisex"])
+@pytest.mark.parametrize("brand,category,measurements,best,measurement_type,model", [
+    ("Warrix", "tops", {"chest": 97}, "L", "garment", "WA-243FBATH53"),
+    ("Nanyang", "shoes", {"foot_length": 24}, "M", "body", "KHYA"),
+])
+def test_thai_model_charts(client, gender, brand, category, measurements, best, measurement_type, model):
+    response = _post_json(client, "/api/v1/recommend", {
+        "brand_id": _brand_id(client, brand), "category": category, "gender": gender,
+        "measurements": measurements,
+    })
+    assert response.status_code == 200
+    body = _json(response)
+    assert body["recommendations"][0]["size"] == best
+    assert body["chart_source"]["region"] == "TH"
+    assert body["chart_source"]["measurement_type"] == measurement_type
+    assert model in body["chart_source"]["model"]
