@@ -66,10 +66,21 @@ def build_home_context() -> dict:
             }
         )
 
+    verified_slots = {
+        brand_id: {
+            (source["category"], gender)
+            for source in sources
+            for gender in (
+                ("men", "women") if source["gender"] == "unisex" else (source["gender"],)
+            )
+        }
+        for brand_id, sources in chart_sources.items()
+    }
+
     brand_coverage = []
     verified_chart_total = 0
     for brand in brands:
-        verified_keys = {(source["category"], source["gender"]) for source in chart_sources[brand.id]}
+        verified_keys = verified_slots[brand.id]
         slots = []
         verified_count = 0
         for category, gender, label_key in COVERAGE_SLOTS:
@@ -93,7 +104,7 @@ def build_home_context() -> dict:
     official_link_total = 0
     brands_with_import = 0
     for brand in brands:
-        verified_keys = {(source["category"], source["gender"]) for source in chart_sources[brand.id]}
+        verified_keys = verified_slots[brand.id]
         if verified_keys:
             brands_with_import += 1
         catalog_rows = []

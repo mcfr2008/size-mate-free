@@ -13,6 +13,7 @@ from app.services.known_fit import body_from_worn_size, size_comparison
 from app.services.recommender import CATEGORY_WEIGHTS, FIT_SHIFT_CM, Range, recommend_size
 from app.services.units import to_cm
 from app.shoe_sources import SHOE_MODELS
+from app.thai_sources import THAI_CHART_MODELS
 from sizemate.charts import pick_verified_chart
 from sizemate.home_context import build_home_context
 from sizemate.provenance import SOURCE
@@ -294,7 +295,7 @@ def recommend(request):
                 "region": chart.region,
                 "updated": chart.effective_date.isoformat(),
                 "url": chart.source_url,
-                "model": SHOE_MODELS.get(chart.source_url),
+                "model": SHOE_MODELS.get(chart.source_url) or THAI_CHART_MODELS.get(chart.source_url),
                 "measurement_type": chart.measurement_type,
                 "measurement_input": measurement_input,
                 "garment_ease_cm": garment_ease if chart.measurement_type == "garment" else 0,

@@ -1,6 +1,26 @@
 """Brand research and coverage slot metadata."""
 
+from app.thai_sources import NANYANG_KHYA, WARRIX_CHEER
+
 BRAND_RESEARCH = {
+    "Warrix": {
+        "status": "partial",
+        "status_key": "researchPartialStatus",
+        "detail_key": "researchWarrixDetail",
+        "sources": [
+            {"label_key": "researchWarrixSource", "label_th": "ตารางเสื้อเชียร์ 2024/25",
+             "url": WARRIX_CHEER},
+        ],
+    },
+    "Nanyang": {
+        "status": "partial",
+        "status_key": "researchPartialStatus",
+        "detail_key": "researchNanyangDetail",
+        "sources": [
+            {"label_key": "researchNanyangSource", "label_th": "ตารางรองเท้าแตะ KHYA",
+             "url": NANYANG_KHYA},
+        ],
+    },
     "Adidas": {
         "status": "partial",
         "status_key": "researchPartialStatus",

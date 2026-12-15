@@ -31,6 +31,9 @@ async function test() {
     assert.equal(await rows.nth(1).getAttribute("aria-pressed"), "true");
     assert.equal(await page.innerText("#result-title"), "Size comparison");
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const rowFor = name => rows.filter({has: page.getByText(name, {exact: true})});
+    assert.match(await rowFor("Warrix").innerText(), /L · .*WA-243FBATH53/s);
+    assert.match(await rowFor("Nanyang").innerText(), /No verified size chart/);
     await page.click("#compare-clear");
     await submit.click();
     await page.waitForSelector("#result-content .empty", {state: "detached"});
@@ -56,8 +59,8 @@ async function test() {
       assert.deepEqual(payload.measurements, {foot_length: 25});
     }
     assert.equal(responses.length, count * 3 + 1);
-    assert(responses.every(response => response.ok()));
-    const rowFor = name => rows.filter({has: page.getByText(name, {exact: true})});
+    assert.match(await rowFor("Nanyang").innerText(), /M · 100%.*KHYA/s);
+    assert.match(await rowFor("Warrix").innerText(), /No verified size chart/);
     assert.match(await rowFor("GU").innerText(), /High Top Sneakers/);
     assert.match(await rowFor("MUJI").innerText(), /US 7 · 100%/);
     assert.match(await rowFor("Gap").innerText(), /Gap 7.*Gap 8/s);
@@ -69,8 +72,13 @@ async function test() {
     assert.match(await rowFor("MUJI").innerText(), /US 8 · 100%/);
     assert.match(await rowFor("Gap").innerText(), /Gap 8 · 100%/);
     assert.equal(responses.length, count * 4 + 1);
-    assert(responses.every(response => response.ok()));
-    console.log(responses.length, "successful recommendations");
+    const missing = responses.filter(response => !response.ok());
+    assert.equal(missing.length, 4);
+    for (const response of missing) {
+      assert.equal(response.status(), 404);
+      assert.equal((await response.json()).detail, "Verified chart not found");
+    }
+    console.log(responses.length - missing.length, "successful recommendations,", missing.length, "expected missing charts");
     await page.evaluate(() => {
       document.querySelector("#recommend-form").requestSubmit();
       document.querySelector('[data-category="clothing"]').click();

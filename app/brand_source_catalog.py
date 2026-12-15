@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Any
 
 from app.shoe_sources import GAP_JP, GU_HIGH_TOP, GU_OXFORD, MUJI_US
+from app.thai_sources import NANYANG_KHYA, WARRIX_CHEER
 
 CatalogRow = dict[str, Any]
 
@@ -39,6 +40,14 @@ def _hub(url: str, region: str = "INT") -> list[CatalogRow]:
 
 
 _RAW_BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
+    "Warrix": _rows((
+        ("tops", "men", "TH", WARRIX_CHEER),
+        ("tops", "women", "TH", WARRIX_CHEER),
+    )),
+    "Nanyang": _rows((
+        ("shoes", "men", "TH", NANYANG_KHYA),
+        ("shoes", "women", "TH", NANYANG_KHYA),
+    )),
     "Nike": _rows(
         (
             ("tops", "women", "US", "https://www.nike.com/size-fit/womens-tops-alpha"),
@@ -251,6 +260,8 @@ _RAW_BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
 }
 
 _BRAND_SLOT_FALLBACK: dict[str, tuple[str, str]] = {
+    "Warrix": ("TH", "https://www.warrix.co.th/"),
+    "Nanyang": ("TH", "https://nanyang.co.th/"),
     "Nike": ("US", "https://www.nike.com/size-fit"),
     "Adidas": ("US", "https://www.adidas.com/us/help/size_charts"),
     "H&M": ("US", "https://www2.hm.com/en_us/customer-service/sizeguide.html"),
