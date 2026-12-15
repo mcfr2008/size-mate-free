@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from app.shoe_sources import GAP_JP, GU_HIGH_TOP, GU_OXFORD, MUJI_US
+
 CatalogRow = dict[str, Any]
 
 CATALOG_SLOTS = (
@@ -177,6 +179,8 @@ _RAW_BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
     ),
     "MUJI": _rows(
         (
+            ("shoes", "men", "US", MUJI_US),
+            ("shoes", "women", "US", MUJI_US),
             (
                 "tops",
                 "men",
@@ -211,6 +215,8 @@ _RAW_BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
     ),
     "GU": _rows(
         (
+            ("shoes", "men", "US", GU_HIGH_TOP),
+            ("shoes", "women", "US", GU_OXFORD),
             ("tops", "men", "JP", "https://www.gu-global.com/jp/ja/size/dimension_men.html"),
             ("tops", "women", "JP", "https://www.gu-global.com/jp/ja/size/dimension_women.html"),
             ("pants", "men", "JP", "https://faq.gu-global.com/articles/Knowledge/100001846/"),
@@ -222,6 +228,8 @@ _RAW_BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
     "Lacoste": _hub("https://www.lacoste.com/us/sizeguide", "US"),
     "Gap": _rows(
         (
+            ("shoes", "men", "JP", GAP_JP),
+            ("shoes", "women", "JP", GAP_JP),
             ("tops", "men", "UK", "https://www.gap.co.uk/size-guide"),
             ("tops", "women", "UK", "https://www.gap.co.uk/size-guide"),
             ("pants", "men", "UK", "https://www.gap.co.uk/size-guide"),

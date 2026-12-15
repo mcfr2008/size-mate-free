@@ -34,3 +34,11 @@ def test_garment_flat_skips_ease():
         measurement_input="garment_flat",
         garment_ease_cm=4.0,
     )[0]["size"] == "S"
+
+def test_equal_scores_prefer_more_measurements():
+    rows = [
+        {"size_label": "S", "measures": {"chest": Range(90, 94)}},
+        {"size_label": "M", "measures": {"chest": Range(94, 98), "waist": Range(80, 85)}},
+    ]
+    results = recommend_size({"chest": 94, "waist": 82}, rows, "tops")
+    assert [item["size"] for item in results] == ["M", "S"]

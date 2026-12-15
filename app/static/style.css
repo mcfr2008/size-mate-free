@@ -260,3 +260,17 @@ body {
     flex-wrap: nowrap;
   }
 }
+
+#compare-brands summary {
+  cursor: pointer;
+}
+
+#comparison-results {
+  max-height: min(42vh, 24rem);
+  overflow-y: auto;
+  scroll-padding-block: .5rem;
+}
+
+#comparison-results button {
+  flex-shrink: 0;
+}

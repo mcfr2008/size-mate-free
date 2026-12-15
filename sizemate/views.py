@@ -1,4 +1,5 @@
 import json
+import math
 from io import BytesIO
 
 import pandas as pd
@@ -9,8 +10,9 @@ from django.views.decorators.http import require_GET, require_POST
 from app.measurement_guides import resolve_how_to_measure_url, resolve_measurement_guide
 from app.services.converter import convert_shoe_size
 from app.services.known_fit import body_from_worn_size, size_comparison
-from app.services.recommender import CATEGORY_WEIGHTS, Range, recommend_size
+from app.services.recommender import CATEGORY_WEIGHTS, FIT_SHIFT_CM, Range, recommend_size
 from app.services.units import to_cm
+from app.shoe_sources import SHOE_MODELS
 from sizemate.charts import pick_verified_chart
 from sizemate.home_context import build_home_context
 from sizemate.provenance import SOURCE
@@ -139,8 +141,11 @@ def brand_sizes(request, brand_id: int):
 def recommend(request):
     try:
         payload = json.loads(request.body.decode("utf-8"))
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, UnicodeDecodeError):
         return _json_error("Invalid JSON body", 422)
+
+    if not isinstance(payload, dict):
+        return _json_error("Expected a JSON object", 422)
 
     brand_id = payload.get("brand_id")
     category = payload.get("category")
@@ -148,14 +153,36 @@ def recommend(request):
     unit = payload.get("unit", "cm")
     fit_preference = payload.get("fit_preference", "regular")
     measurement_input = payload.get("measurement_input", "body")
-    measurements = dict(payload.get("measurements") or {})
-    known_fit = payload.get("known_fit") or None
-    if measurement_input not in {"body", "garment_flat"}:
+    measurements = payload.get("measurements", {})
+    known_fit = payload.get("known_fit")
+    if not isinstance(category, str) or category not in CATEGORY_WEIGHTS:
+        return _json_error("Invalid category", 422)
+    if gender not in ("men", "women", "unisex"):
+        return _json_error("Invalid gender", 422)
+    if unit not in ("cm", "mm", "inch"):
+        return _json_error("Invalid unit", 422)
+    if not isinstance(fit_preference, str) or fit_preference not in FIT_SHIFT_CM:
+        return _json_error("Invalid fit_preference", 422)
+    if measurement_input not in ("body", "garment_flat"):
         return _json_error("Invalid measurement_input", 422)
+    if known_fit is not None:
+        if not isinstance(known_fit, dict) or not known_fit.get("brand_id") or not known_fit.get("size_label"):
+            return _json_error("known_fit requires brand_id and size_label", 422)
+    else:
+        if not isinstance(measurements, dict) or any(
+            type(value) not in (int, float) for value in measurements.values()
+        ):
+            return _json_error("Expected numeric measurements", 422)
+        try:
+            measurements = {key: to_cm(float(value), unit) for key, value in measurements.items()}
+        except OverflowError:
+            return _json_error("Measurement out of range", 422)
+        if any(value <= 0 or not math.isfinite(value) for value in measurements.values()):
+            return _json_error("Measurements must be positive finite numbers", 422)
 
     try:
         brand = Brand.objects.get(pk=brand_id)
-    except (Brand.DoesNotExist, TypeError):
+    except (Brand.DoesNotExist, TypeError, ValueError, OverflowError):
         return _json_error("Brand not found", 404)
 
     known_fit_meta = None
@@ -164,7 +191,7 @@ def recommend(request):
     if known_fit:
         try:
             worn_brand = Brand.objects.get(pk=known_fit.get("brand_id"))
-        except (Brand.DoesNotExist, TypeError, AttributeError):
+        except (Brand.DoesNotExist, TypeError, ValueError, OverflowError):
             return _json_error("Brand not found", 404)
         worn_size_label = str(known_fit.get("size_label") or "")
         worn_picked = pick_verified_chart(brand_id=worn_brand.id, category=category, gender=gender)
@@ -176,10 +203,6 @@ def recommend(request):
             return _json_error("Known size not found", 404)
         measurement_input = "body"
         known_fit_meta = {"brand": worn_brand.name, "size": worn_size_label}
-    elif category == "shoes" and "foot_length" in measurements:
-        measurements["foot_length"] = to_cm(measurements["foot_length"], unit)
-    else:
-        measurements = {key: to_cm(value, unit) for key, value in measurements.items()}
 
     if category == "shoes":
         foot = measurements.get("foot_length")
@@ -229,12 +252,21 @@ def recommend(request):
         garment_ease,
     )
     recommendations = [item for item in recommendations if item["coverage"] >= 0.5]
+    no_match_reason = None
     if not recommendations:
+        no_match_reason = "insufficient_measurements"
+    else:
+        recommendations = [item for item in recommendations if item["confidence"] > 0]
+        if not recommendations:
+            no_match_reason = "outside_chart"
+    if no_match_reason:
         recommendations = [{"size": "Unknown", "confidence": 0.0, "coverage": 0.0}]
 
     top = recommendations[0]
     note = None
-    if top["confidence"] < 60:
+    if no_match_reason == "insufficient_measurements":
+        note = "ข้อมูลสัดส่วนไม่เพียงพอสำหรับตารางนี้"
+    elif top["confidence"] < 60:
         note = "ไม่มีไซต์ที่พอดี"
     elif len(recommendations) > 1 and abs(top["confidence"] - recommendations[1]["confidence"]) <= 10:
         note = f"อยู่ระหว่าง {recommendations[1]['size']} และ {top['size']}"
@@ -257,17 +289,19 @@ def recommend(request):
             "brand": brand.name,
             "brand_logo_url": brand.logo_url,
             "known_fit": known_fit_meta,
-        "chart_source": {
-            "type": chart.source_type,
-            "region": chart.region,
-            "updated": chart.effective_date.isoformat(),
-            "url": chart.source_url,
-            "measurement_type": chart.measurement_type,
-            "measurement_input": measurement_input,
-            "garment_ease_cm": garment_ease if chart.measurement_type == "garment" else 0,
-        },
+            "chart_source": {
+                "type": chart.source_type,
+                "region": chart.region,
+                "updated": chart.effective_date.isoformat(),
+                "url": chart.source_url,
+                "model": SHOE_MODELS.get(chart.source_url),
+                "measurement_type": chart.measurement_type,
+                "measurement_input": measurement_input,
+                "garment_ease_cm": garment_ease if chart.measurement_type == "garment" else 0,
+            },
             "recommendations": recommendations[:3],
             "note": note,
+            "no_match_reason": no_match_reason,
             "conversions": conversions,
         }
     )
@@ -284,6 +318,8 @@ def convert_size(request):
         try:
             numeric = float(size)
         except ValueError:
+            return _json_error("Size must be numeric", 422)
+        if not math.isfinite(numeric * 10):
             return _json_error("Size must be numeric", 422)
         region = from_region.upper()
         cm = numeric
@@ -317,8 +353,10 @@ def convert_size(request):
 def feedback(request):
     try:
         payload = json.loads(request.body.decode("utf-8"))
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, UnicodeDecodeError):
         return _json_error("Invalid JSON body", 422)
+    if not isinstance(payload, dict):
+        return _json_error("Expected a JSON object", 422)
     fit_result = payload.get("fit_result", "fits")
     return JsonResponse({"received": True, "feedback": fit_result})
 

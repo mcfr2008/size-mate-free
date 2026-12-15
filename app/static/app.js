@@ -24,6 +24,14 @@ const translations = {
     inches: "นิ้ว (in)",
     millimeters: "มิลลิเมตร (mm)",
     brandLabel: "แบรนด์ที่อยากซื้อ",
+    modelOnly: "อ้างอิงเฉพาะรุ่น",
+    compareMore: "เทียบกับแบรนด์อื่น",
+    compareAll: "เลือกทั้งหมด",
+    compareClear: "ล้างตัวเลือก",
+    compareTitle: "เปรียบเทียบไซซ์",
+    compareHint: "เลือกแบรนด์เพื่อดูรายละเอียด",
+    compareFailed: "โหลดผลไม่ได้ ลองอีกครั้ง",
+    compareBody: "แบรนด์นี้ต้องใช้สัดส่วนร่างกาย",
     sizingModeLabel: "จะหาไซส์ยังไง",
     sizingModeMeasure: "วัดจากตัว",
     sizingModeKnown: "เทียบจากไซส์ที่ใส่ได้",
@@ -185,9 +193,9 @@ const translations = {
     researchZaraDetail: "ครบ 7 หมวดจาก Product Measurements บนหน้าสินค้าตัวอย่าง (เสื้อผ้า flat cm / รองเท้า usable length cm) — ไม่มีตารางร่างกายกลาง แต่ละ SKU อาจต่างกัน",
     researchCosDetail: "ตารางเสื้อผ้า cm จากญี่ปุ่น รองเท้าผู้หญิงจากไทย และรองเท้าผู้ชายจาก UAE ครบ 7 หมวดแล้ว แนะนำเทียบหน้าสินค้าด้วย",
     researchLevisDetail: "ตารางเสื้อ กางเกง เดรส และรองเท้าจาก Levi's US ถูกใช้แนะนำไซต์แล้ว (รองเท้าใช้คอลัมน์ mm/JP บนหน้าทางการ)",
-    researchMujiDetail: "ตารางตัวเปล่าเซนติเมตรจาก FAQ ญี่ปุ่นใช้กับเสื้อ กางเกง และเดรสแล้ว ยังไม่มีตารางรองเท้า",
-    researchGuDetail: "ตารางตัวเปล่าญี่ปุ่นใช้กับเสื้อและเดรส กางเกงผู้ชายใช้ช่วงเอวที่ปรับในปี 2026 ยังไม่มีตารางรองเท้า",
-    researchGapDetail: "ตาราง Gap UK ที่พิมพ์เซนติเมตรคู่กับนิ้วใช้กับเสื้อ กางเกง และเดรสแล้ว ยังไม่มีตารางรองเท้า",
+    researchMujiDetail: "ตารางตัวเปล่าเซนติเมตรจาก FAQ ญี่ปุ่นใช้กับเสื้อ กางเกง และเดรสแล้ว รองเท้าใช้ตาราง MUJI US",
+    researchGuDetail: "ตารางตัวเปล่าญี่ปุ่นใช้กับเสื้อและเดรส กางเกงผู้ชายใช้ช่วงเอวที่ปรับในปี 2026 รองเท้าอิงรุ่น High Top Sneakers และ Oxford ของ GU US",
+    researchGapDetail: "ตาราง Gap UK ที่พิมพ์เซนติเมตรคู่กับนิ้วใช้กับเสื้อ กางเกง และเดรสแล้ว รองเท้าใช้ตาราง Gap Japan",
     researchDecathlonDetail: "ตาราง Decathlon US ครบ 7 หมวด เสื้อผ้าแปลงจากนิ้วที่หน้าเว็บระบุ รองเท้าใช้คอลัมน์เซนติเมตรที่พิมพ์ไว้ กางเกงใช้คอลัมน์สะโพกล่าง",
     researchLacosteDetail: "ตาราง Lacoste US ครบ 7 หมวด จากแถวเซนติเมตรที่พิมพ์คู่กับนิ้ว ทั้งเสื้อผ้าและรองเท้า",
     researchCheckedDetail: "ตรวจหน้าเว็บทางการแล้ว แต่ยังเข้าถึงหรือยืนยันตารางขนาดที่ตรงหมวดไม่ได้ จึงยังไม่นับเป็นข้อมูลยืนยัน",
@@ -298,6 +306,8 @@ const translations = {
     errorFootLength: "ความยาวเท้าต้องอยู่ระหว่าง 10–40 เซนติเมตร",
     errorHeight: "ส่วนสูงต้องอยู่ระหว่าง 50–250 เซนติเมตร",
     errorNumeric: "กรุณากรอกตัวเลขสำหรับไซต์",
+    insufficientMeasurements: "ข้อมูลที่มีไม่พอสำหรับเทียบไซซ์ ลองเพิ่มสัดส่วนตามคู่มือหรือเลือกแบรนด์ที่มีตารางละเอียดขึ้น",
+    outsideChart: "ไม่พบไซซ์ใกล้เคียงในตารางนี้ ลองตรวจหน่วยวัดหรือเลือกแบรนด์อื่น",
     sizeUnavailable: "ไม่ระบุ",
     usMen: "US (ผู้ชาย)",
     usWomen: "US (ผู้หญิง)",
@@ -329,6 +339,14 @@ const translations = {
     inches: "Inches (in)",
     millimeters: "Millimeters (mm)",
     brandLabel: "Brand to buy",
+    modelOnly: "Model reference only",
+    compareMore: "Compare with other brands",
+    compareAll: "Select all",
+    compareClear: "Clear selection",
+    compareTitle: "Size comparison",
+    compareHint: "Select a brand for details",
+    compareFailed: "Could not load results. Try again.",
+    compareBody: "This brand requires body measurements.",
     sizingModeLabel: "How to find your size",
     sizingModeMeasure: "Measure yourself",
     sizingModeKnown: "From a size that fits",
@@ -490,9 +508,9 @@ const translations = {
     researchZaraDetail: "All 7 slots use sample-product Product Measurements (apparel flat cm / shoes usable length cm) — no central body chart; other SKUs may differ.",
     researchCosDetail: "All seven COS slots use verified cm charts: Japan apparel, Thailand women's footwear, and UAE men's footwear. Check product pages when fits vary.",
     researchLevisDetail: "Levi's US tops, pants, dresses, and footwear charts are used for recommendations (shoe foot length from the official mm/JP columns).",
-    researchMujiDetail: "MUJI's Japanese FAQ body chart in centimetres is used for tops, pants, and dresses. Footwear is not imported yet.",
-    researchGuDetail: "GU Japan's nude chart is used for tops and dresses. Men's pants use the 2026 waist ranges. Footwear is not imported yet.",
-    researchGapDetail: "The Gap UK guide's printed centimetre columns are used for tops, pants, and dresses. Footwear is not imported yet.",
+    researchMujiDetail: "MUJI's Japanese FAQ body chart in centimetres is used for tops, pants, and dresses. Shoes use the MUJI US size chart.",
+    researchGuDetail: "GU Japan's nude chart is used for tops and dresses. Men's pants use the 2026 waist ranges. Shoes use the GU US High Top Sneakers and Oxford charts.",
+    researchGapDetail: "The Gap UK guide's printed centimetre columns are used for tops, pants, and dresses. Shoes use the Gap Japan size guide.",
     researchDecathlonDetail: "All seven Decathlon US slots are used. Apparel inches are converted; shoe lengths use the printed centimetre column. Pants use the low-hip column.",
     researchLacosteDetail: "All seven Lacoste US slots use the centimetre rows printed beside the inch rows, for apparel and shoes.",
     researchCheckedDetail: "Official pages were checked, but a size chart for the relevant categories could not be accessed or verified, so these are not counted as verified findings.",
@@ -603,6 +621,8 @@ const translations = {
     errorFootLength: "Foot length must be between 10 and 40 centimeters.",
     errorHeight: "Height must be between 50 and 250 centimeters.",
     errorNumeric: "Enter a number for the size.",
+    insufficientMeasurements: "Too few measurements match this chart. Add measurements from the guide or try a brand with a more detailed chart.",
+    outsideChart: "No close size in this chart. Check the measurement units or try another brand.",
     sizeUnavailable: "Unavailable",
     usMen: "US (Men)",
     usWomen: "US (Women)",
@@ -635,6 +655,17 @@ let selectedUnit = unit.value;
 let language = localStorage.getItem("sizemate-language") === "en" ? "en" : "th";
 let converterMode = false;
 let lastRecommendation = null;
+let recommendationVersion = 0;
+
+function invalidateRecommendation() {
+  recommendationVersion++;
+  lastRecommendation = null;
+  if (!converterMode) showEmptyResult();
+}
+
+const recommendationForm = document.querySelector("#recommend-form");
+recommendationForm.addEventListener("input", invalidateRecommendation);
+
 let lastConversion = null;
 let converterFootLength = "25";
 
@@ -946,7 +977,9 @@ function renderGuidePanel(prefix, guide) {
   updateMeasureHint(prefix, guide);
 }
 
+let guideVersion = 0;
 async function refreshMeasurementGuide() {
+  const version = ++guideVersion;
   if (converterMode || !brandSelect?.value) return;
   const brandId = Number(brandSelect.value);
   const gender = document.querySelector("#gender").value;
@@ -955,15 +988,10 @@ async function refreshMeasurementGuide() {
   const params = new URLSearchParams({category, gender});
   try {
     const response = await fetch(`/api/v1/brands/${brandId}/measurement-guide?${params}`);
-    if (!response.ok) {
-      lastMeasurementGuide = buildFallbackGuide(category, gender);
-      syncMeasurementInputField(lastMeasurementGuide);
-      applyMeasurementFieldLabels({});
-      renderGuidePanel("measure-guide", lastMeasurementGuide);
-      renderGuidePanel("foot-measure-guide", lastMeasurementGuide);
-      return;
-    }
-    lastMeasurementGuide = await response.json();
+    if (!response.ok) throw new Error("Guide unavailable");
+    const guide = await response.json();
+    if (version !== guideVersion) return;
+    lastMeasurementGuide = guide;
     if (lastMeasurementGuide.chart_available === undefined) {
       lastMeasurementGuide.chart_available = true;
     }
@@ -972,6 +1000,7 @@ async function refreshMeasurementGuide() {
     renderGuidePanel("measure-guide", lastMeasurementGuide);
     renderGuidePanel("foot-measure-guide", lastMeasurementGuide);
   } catch {
+    if (version !== guideVersion) return;
     lastMeasurementGuide = buildFallbackGuide(category, gender);
     syncMeasurementInputField(lastMeasurementGuide);
     applyMeasurementFieldLabels({});
@@ -980,7 +1009,27 @@ async function refreshMeasurementGuide() {
   }
 }
 
+const compareInputs = [...document.querySelectorAll('input[name="compare_brand"]')];
+function syncComparison() {
+  for (const input of compareInputs) {
+    input.disabled = input.value === brandSelect.value;
+    input.closest("label").hidden = input.disabled;
+    if (input.disabled) input.checked = false;
+  }
+  const count = compareInputs.filter(input => input.checked).length;
+  document.querySelector("#compare-count").textContent = count ? "+" + count : "";
+}
+document.querySelector("#compare-brands").addEventListener("change", syncComparison);
+for (const id of ["compare-all", "compare-clear"]) {
+  document.getElementById(id).addEventListener("click", () => {
+    invalidateRecommendation();
+    for (const input of compareInputs) input.checked = id === "compare-all";
+    syncComparison();
+  });
+}
+syncComparison();
 brandSelect.addEventListener("change", () => {
+  syncComparison();
   updateSelectedBrandLogo();
   refreshMeasurementGuide();
 });
@@ -1022,7 +1071,9 @@ function currentCategory() {
   return categoryInput.value === "shoes" ? "shoes" : document.querySelector("#clothing-category").value;
 }
 
+let knownSizeVersion = 0;
 async function refreshKnownSizes() {
+  const version = ++knownSizeVersion;
   const sizeSelect = document.querySelector("#known-size");
   const knownBrand = document.querySelector("#known-brand");
   if (!sizeSelect || !knownBrand?.value || sizingMode() !== "known" || converterMode) return;
@@ -1035,6 +1086,7 @@ async function refreshKnownSizes() {
   try {
     const response = await fetch(`/api/v1/brands/${knownBrand.value}/sizes?${params}`);
     const body = response.ok ? await response.json() : {sizes: []};
+    if (version !== knownSizeVersion) return;
     const sizes = body.sizes || [];
     if (!sizes.length) {
       sizeSelect.innerHTML = `<option value="">${escapeHtml(t("knownSizeEmpty"))}</option>`;
@@ -1045,6 +1097,7 @@ async function refreshKnownSizes() {
       .join("");
     if (sizes.includes(previous)) sizeSelect.value = previous;
   } catch {
+    if (version !== knownSizeVersion) return;
     sizeSelect.innerHTML = `<option value="">${escapeHtml(t("knownSizeEmpty"))}</option>`;
   }
 }
@@ -1066,6 +1119,7 @@ function syncSizingMode() {
 }
 
 function setCategory(category) {
+  invalidateRecommendation();
   tabs.forEach(tab => {
     const active = tab.dataset.category === category;
     tab.classList.toggle("active", active);
@@ -1097,6 +1151,11 @@ function setCategory(category) {
     showEmptyResult();
   }
   syncSizingMode();
+  for (const panel of [bodyFields, shoeFields, convertFields]) {
+    panel.querySelectorAll('input[type="number"]').forEach(input => {
+      input.disabled = panel.hidden;
+    });
+  }
   refreshMeasurementGuide();
 }
 
@@ -1131,10 +1190,13 @@ document.querySelector("#recommend-form").addEventListener("submit", async event
     await submitConversion(submit);
     return;
   }
+  const version = ++recommendationVersion;
   const data = new FormData(form);
   const measurements = {};
-  for (const [key, value] of data.entries()) {
-    if (["height", "chest", "waist", "hip", "foot_length"].includes(key) && value !== "") {
+  const fields = currentCategory() === "shoes" ? ["foot_length"] : ["height", "chest", "waist", "hip"];
+  for (const key of fields) {
+    const value = data.get(key);
+    if (value !== null && value !== "") {
       measurements[key] = Number(value);
     }
   }
@@ -1160,15 +1222,39 @@ document.querySelector("#recommend-form").addEventListener("submit", async event
   resultCard.classList.remove("hidden");
   document.querySelector("#result-content").innerHTML = `<div class="empty"><div class="empty-icon"><i class="ti ti-loader-2"></i></div><p class="empty-title">${escapeHtml(t("resultPending"))}</p></div>`;
   try {
-    const response = await fetch("/api/v1/recommend", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify(payload),
-    });
-    const result = await response.json();
-    converterMode = false;
-    lastRecommendation = response.ok ? result : {error: result.detail};
-    renderResult(lastRecommendation);
+    const targets = [
+      compareInputs.find(input => input.value === String(payload.brand_id)),
+      ...compareInputs.filter(input => input.checked),
+    ];
+    if (!targets[0]) {
+      renderResult({error: "Brand not found"});
+      return;
+    }
+    const results = [];
+    // Bound simultaneous requests when comparing the entire catalog.
+    for (let i = 0; i < targets.length; i += 4) {
+      if (version !== recommendationVersion) return;
+      const batch = targets.slice(i, i + 4);
+      results.push(...await Promise.all(batch.map(async input => {
+        const brand = input.dataset.name;
+        try {
+          const response = await fetch("/api/v1/recommend", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({...payload, brand_id: Number(input.value)}),
+            signal: AbortSignal.timeout(15000),
+          });
+          const result = await response.json();
+          return response.ok ? result : {brand, error: result.detail || "compareFailed"};
+        } catch {
+          return {brand, error: "compareFailed"};
+        }
+      })));
+    }
+    if (version !== recommendationVersion) return;
+    const selected = Math.max(0, results.findIndex(item => !item.error && !item.no_match_reason));
+    lastRecommendation = results.length === 1 ? results[0] : {results, selected};
+    if (!converterMode) renderResult(lastRecommendation);
   } finally {
     submit.disabled = false;
     submit.removeAttribute("aria-busy");
@@ -1183,6 +1269,9 @@ function showEmptyResult() {
 
 function localizedError(error) {
   const errorKeys = {
+    compareFailed: "compareFailed",
+    "Garment measurements are only supported for garment charts": "compareBody",
+    "known_fit requires brand_id and size_label": "errorKnownSize",
     "Brand not found": "errorBrandNotFound",
     "Verified chart not found": "errorChartNotFound",
     "Known chart not found": "errorKnownChart",
@@ -1203,7 +1292,55 @@ function localizedNote(note) {
   return note;
 }
 
+function recommendationNote(result) {
+  let note = result.note ? localizedNote(result.note) : "";
+  if (result.no_match_reason === "insufficient_measurements") note = t("insufficientMeasurements");
+  if (result.no_match_reason === "outside_chart") note = t("outsideChart");
+  const model = result.chart_source?.model;
+  return model ? [t("modelOnly") + " " + model, note].filter(Boolean).join(" · ") : note;
+}
+
 function renderResult(result, shouldScroll = true) {
+  if (result.results) {
+    renderResult(result.results[result.selected], false);
+    resultTitle.textContent = t("compareTitle");
+    const list = document.createElement("div");
+    list.className = "list-group mb-3";
+    list.id = "comparison-results";
+    result.results.forEach((item, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "list-group-item list-group-item-action text-start";
+      button.setAttribute("aria-pressed", String(index === result.selected));
+      button.classList.toggle("active", index === result.selected);
+      const best = item.recommendations?.[0];
+      const summary = best && best.size !== "Unknown"
+        ? best.size + " · " + best.confidence + "%"
+        : t("sizeUnavailable");
+      button.innerHTML = `<span class="d-flex justify-content-between gap-2"><strong>${escapeHtml(item.brand)}</strong><span>${escapeHtml(summary)}</span></span>`;
+      if (item.error || item.note || item.chart_source?.model) {
+        const note = document.createElement("small");
+        note.textContent = item.error ? localizedError(item.error) : recommendationNote(item);
+        button.append(note);
+      }
+      button.addEventListener("click", () => {
+        result.selected = index;
+        renderResult(result, false);
+        const updated = document.querySelector("#comparison-results");
+        updated.querySelector("[aria-pressed=true]").focus({preventScroll: true});
+        updated.nextElementSibling?.scrollIntoView({block: "nearest"});
+      });
+      list.append(button);
+    });
+    const hint = document.createElement("p");
+    hint.className = "text-secondary small mb-2";
+    hint.textContent = t("compareHint");
+    document.querySelector("#result-content").prepend(hint, list);
+    const active = list.children[result.selected];
+    list.scrollTop = active.offsetTop - list.firstElementChild.offsetTop - list.clientHeight / 3;
+    if (shouldScroll) resultCard.scrollIntoView({behavior: "smooth", block: "start"});
+    return;
+  }
   const content = document.querySelector("#result-content");
   resultTitle.textContent = t("resultHeading");
   resultCard.classList.remove("hidden");
@@ -1249,7 +1386,7 @@ function renderResult(result, shouldScroll = true) {
   const updatedDate = Number.isNaN(effectiveDate.valueOf())
     ? result.chart_source.updated
     : effectiveDate.toLocaleDateString(language === "th" ? "th-TH" : "en-US", {day: "numeric", month: "short", year: "numeric"});
-  const note = result.note ? localizedNote(result.note) : "";
+  const note = recommendationNote(result);
   const comparison = result.known_fit?.comparison || [];
   const formatCm = value => {
     const rounded = Math.round(Number(value) * 10) / 10;

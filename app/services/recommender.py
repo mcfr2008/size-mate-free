@@ -61,4 +61,4 @@ def recommend_size(
                 }
             )
 
-    return sorted(results, key=lambda item: item["confidence"], reverse=True)
+    return sorted(results, key=lambda item: (item["confidence"], item["coverage"]), reverse=True)
