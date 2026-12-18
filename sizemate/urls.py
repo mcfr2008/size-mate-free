@@ -15,4 +15,5 @@ urlpatterns = [
     ),
     path("api/v1/recommend", views.recommend, name="recommend"),
     path("api/v1/convert", views.convert_size, name="convert_size"),
+    path("api/v1/ocr/measurements", views.read_measurement_image, name="read_measurement_image"),
 ]

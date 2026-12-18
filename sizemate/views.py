@@ -7,6 +7,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 from app.measurement_guides import resolve_how_to_measure_url, resolve_measurement_guide
 from app.services.converter import convert_shoe_size
+from app.services.ocr_measurements import OcrUnavailable, parse_measurements, read_image_text
 from app.services.known_fit import (
     body_from_worn_size,
     garment_ease_for_body_estimate,
@@ -395,3 +396,31 @@ def convert_size(request):
             cm = numeric / 10
         return JsonResponse(convert_shoe_size(cm * 10))
     return _json_error("Size conversion is only available for shoes", 422)
+
+
+_MAX_OCR_BYTES = 4 * 1024 * 1024
+
+
+@csrf_exempt
+@require_POST
+def read_measurement_image(request):
+    upload = request.FILES.get("file")
+    if upload is None or not upload.name:
+        return _json_error("Image file is required", 422)
+    if upload.size > _MAX_OCR_BYTES:
+        return _json_error("Image must be 4 MB or smaller", 422)
+    content = upload.read()
+    try:
+        text = read_image_text(content)
+    except OcrUnavailable:
+        return _json_error("Measurement reader is not installed", 503)
+    except ValueError:
+        return _json_error("Could not read image", 422)
+    parsed = parse_measurements(text)
+    return JsonResponse(
+        {
+            "text": text.strip(),
+            "measurements_cm": parsed["measurements_cm"],
+            "ambiguous": parsed["ambiguous"],
+        }
+    )

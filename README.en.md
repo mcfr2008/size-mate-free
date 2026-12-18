@@ -122,6 +122,7 @@ Use real `brand_id` values from `GET /api/v1/brands`.
 | `GET /api/v1/brands/{id}/measurement-guide?category=&gender=` | How to measure for that slot |
 | `POST /api/v1/recommend` | Size recommendation. Send `known_fit: {brand_id, size_label}` to start from a size that already fits |
 | `GET /api/v1/convert?...` | Rough shoe conversion |
+| `POST /api/v1/ocr/measurements` | Read labelled numbers from a chart or tag photo. The photo is not stored. Requires the `tesseract` program |
 
 <a id="brands"></a>
 
