@@ -35,6 +35,18 @@ def test_garment_flat_skips_ease():
         garment_ease_cm=4.0,
     )[0]["size"] == "S"
 
+def test_unstated_ease_is_not_filled_in():
+    rows = [{"size_label": "S", "measures": {"chest": Range(44, 44)}}]
+    top = recommend_size(
+        {"chest": 40},
+        rows,
+        "tops",
+        measurement_type="garment",
+        measurement_input="body",
+    )[0]
+    assert top["confidence"] < 100
+
+
 def test_equal_scores_prefer_more_measurements():
     rows = [
         {"size_label": "S", "measures": {"chest": Range(90, 94)}},

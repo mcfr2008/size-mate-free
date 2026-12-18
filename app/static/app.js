@@ -301,6 +301,10 @@ const translations = {
     measurementTypeGarment: "ตารางเสื้อผ้าราบ (garment) — เปรียบเทียบกับขนาดชิ้น ไม่ใช่รอบร่างกายโดยตรง",
     sampleWarning: "ข้อมูลนี้เป็นตัวอย่างสำหรับทดลองใช้ ไม่ใช่ตารางไซต์ที่แบรนด์รับรอง",
     noGoodFit: "ไม่พบไซต์ที่พอดี",
+    easeNotStatedWorn: (brand, size) => `${brand} ${size} เป็นขนาดเสื้อผ้า และแหล่งไม่ได้ระบุ ease จึงไม่ประมาณรอบร่างกาย และไม่นำไปเทียบแบรนด์อื่น`,
+    easeNotStatedTarget: brand => `ตาราง ${brand} เป็นขนาดเสื้อผ้า และแหล่งไม่ได้ระบุ ease จึงไม่ประมาณจากรอบร่างกาย`,
+    publishedSizeColumn: "ไซส์",
+    publishedRangeHeading: "ช่วงที่ตีพิมพ์ (cm)",
     betweenSizes: (first, second) => `อยู่ระหว่างไซต์ ${first} และ ${second}`,
     errorHeading: "ไม่สามารถแนะนำไซต์ได้",
     errorBrandNotFound: "ไม่พบแบรนด์ที่เลือก",
@@ -620,6 +624,10 @@ const translations = {
     measurementTypeGarment: "Flat garment chart — compares to garment dimensions, not body directly",
     sampleWarning: "This is sample data for trying the app, not a brand-verified size chart.",
     noGoodFit: "No close size match was found.",
+    easeNotStatedWorn: (brand, size) => `${brand} ${size} is a garment measurement and the source does not state ease, so body size is not estimated and it is not compared with other brands.`,
+    easeNotStatedTarget: brand => `${brand}'s chart is a garment measurement and the source does not state ease, so body size is not estimated.`,
+    publishedSizeColumn: "Size",
+    publishedRangeHeading: "Published range (cm)",
     betweenSizes: (first, second) => `Between sizes ${first} and ${second}.`,
     errorHeading: "Could not recommend a size",
     errorBrandNotFound: "The selected brand was not found.",
@@ -1301,6 +1309,11 @@ function localizedNote(note) {
 }
 
 function recommendationNote(result) {
+  if (result.note_key === "easeNotStated") {
+    return result.published_from === "worn"
+      ? t("easeNotStatedWorn", result.known_fit.brand, result.known_fit.size)
+      : t("easeNotStatedTarget", result.brand);
+  }
   let note = result.note ? localizedNote(result.note) : "";
   if (result.no_match_reason === "insufficient_measurements") note = t("insufficientMeasurements");
   if (result.no_match_reason === "outside_chart") note = t("outsideChart");
@@ -1387,8 +1400,8 @@ function renderResult(result, shouldScroll = true) {
   const inputSummary =
     result.chart_source.measurement_input === "garment_flat"
       ? t("resultInputGarmentFlat")
-      : result.chart_source.measurement_type === "garment"
-        ? t("resultInputBody", result.chart_source.garment_ease_cm ?? 4)
+      : result.chart_source.ease_stated
+        ? t("resultInputBody", result.chart_source.garment_ease_cm)
         : "";
   const effectiveDate = new Date(`${result.chart_source.updated}T00:00:00`);
   const updatedDate = Number.isNaN(effectiveDate.valueOf())
@@ -1401,6 +1414,17 @@ function renderResult(result, shouldScroll = true) {
     return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
   };
   const formatRange = range => `${formatCm(range.min)}–${formatCm(range.max)}`;
+  const hideScore = result.note_key === "easeNotStated";
+  const publishedRows = (result.published_sizes || []).map(item => {
+    const cells = Object.entries(item.measures).map(([key, range]) => {
+      const label = t(DEFAULT_FIELD_LABEL_KEYS[key] || key);
+      return `${escapeHtml(label)} ${escapeHtml(formatRange(range))}`;
+    }).join(", ");
+    return `<tr><td>${escapeHtml(item.size)}</td><td>${cells}</td></tr>`;
+  }).join("");
+  const publishedTable = hideScore && publishedRows
+    ? `<div class="table-responsive mb-3"><table class="table table-sm table-vcenter card-table"><thead><tr><th>${escapeHtml(t("publishedSizeColumn"))}</th><th>${escapeHtml(t("publishedRangeHeading"))}</th></tr></thead><tbody>${publishedRows}</tbody></table></div>`
+    : "";
   const comparisonRows = comparison.map(item => {
     const label = t(DEFAULT_FIELD_LABEL_KEYS[item.key] || item.key);
     return `<tr><td>${escapeHtml(label)}</td><td>${escapeHtml(formatRange(item.worn))}</td><td>${escapeHtml(formatRange(item.suggested))}</td></tr>`;
@@ -1421,15 +1445,16 @@ function renderResult(result, shouldScroll = true) {
     ${result.known_fit ? `<div class="alert alert-azure mb-3">${escapeHtml(t("knownFitResult", result.known_fit.brand, result.known_fit.size))}</div>` : ""}
     ${comparisonTable}
     ${note ? `<div class="alert alert-info">${escapeHtml(note)}</div>` : ""}
+    ${publishedTable}
     ${isSample ? `<div class="alert alert-warning">${escapeHtml(t("sampleWarning"))}</div>` : ""}
-    <div class="d-flex align-items-end justify-content-between gap-3 mb-3">
+    ${hideScore ? "" : `<div class="d-flex align-items-end justify-content-between gap-3 mb-3">
       <div class="display-4 mb-0">${escapeHtml(bestSize)}</div>
       <div class="text-end">
         <div class="text-secondary">${escapeHtml(t("closestScore"))}</div>
         <div class="h2 mb-0 text-primary">${bestConfidence}%</div>
       </div>
-    </div>
-    ${rows ? `<div class="list-group list-group-flush">${rows}</div>` : ""}
+    </div>`}
+    ${hideScore || !rows ? "" : `<div class="list-group list-group-flush">${rows}</div>`}
     ${conversions ? `<h3 class="h4 mt-3">${escapeHtml(t("equivalentSizes"))}</h3><div class="datagrid">${conversions}</div>` : ""}
     <p class="text-secondary small mt-3 mb-0">${escapeHtml(t("sourceHeading"))}: ${escapeHtml(sourceType)} · ${escapeHtml(t("regionLabel"))} ${escapeHtml(result.chart_source.region)}<br>
       ${escapeHtml(measureType)}<br>
