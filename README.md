@@ -150,7 +150,6 @@ curl -s http://127.0.0.1:8000/api/v1/recommend \
 | `GET /api/v1/brands/{id}/measurement-guide?category=&gender=` | วิธีวัดของหมวดนั้น |
 | `POST /api/v1/recommend` | แนะนำไซต์ ใส่ `known_fit: {brand_id, size_label}` เมื่อเทียบจากไซส์ที่ใส่ได้ |
 | `GET /api/v1/convert?category=shoes&from=US&size=9&gender=men` | แปลงไซต์รองเท้าคร่าวๆ |
-| `POST /api/v1/admin/charts/import` | นำเข้า CSV/XLSX (ไม่มี auth ในโหมด dev) |
 
 <a id="brands"></a>
 
@@ -194,7 +193,7 @@ pytest -q
 | `app/templates/` + `app/static/` | UI (Jinja2 + Tabler) |
 | `sizemate.db` | SQLite (สร้าง/อัปเดตเมื่อ migrate + seed) |
 
-Stack: **Django 5**, Jinja2, pandas (import ตาราง)
+Stack: **Django 5**, Jinja2
 
 ## 📍 ตอนนี้ทำถึงไหนแล้ว
 
@@ -218,7 +217,7 @@ Stack: **Django 5**, Jinja2, pandas (import ตาราง)
 ต้องต่อตอน `pip install` และเวลาเปิดลิงก์แบรนด์ในเบราว์เซอร์ การแนะนำไซต์ทำงานบนเครื่องคุณ
 
 **ทำไมแนะนำ Zara แล้วตัวเลขดูเหมือนเสื้อ ไม่ใช่ร่างกาย**
-Zara ใช้ **ความยาว/รอบเสื้อผ้าแบบวัดราบ (flat)** จากหน้าสินค้า เลือกได้ว่าจะกรอก **รอบร่างกาย** (ระบบปรับ ease ต่อตาราง) หรือ **ค่าจาก Product Measurements** โดยตรง
+Zara ใช้ **ความยาว/รอบเสื้อผ้าแบบวัดราบ (flat)** จากหน้าสินค้า เลือกได้ว่าจะกรอก **รอบร่างกาย** (ระบบปรับ ease เฉพาะเมื่อแหล่งระบุค่านี้) หรือ **ค่าจาก Product Measurements** โดยตรง ถ้าแหล่งไม่ได้ระบุ ease ระบบจะไม่เดา และแสดงช่วงที่ตีพิมพ์แทน
 
 **ไซต์รองเท้าแปลงแล้วใช้ซื้อได้เลยไหม**
 ค่าแปลงเป็น **ประมาณการ** ไซต์จริงขึ้นกับรุ่นและแบรนด์ — ควรเทียบกับตารางสินค้าที่ซื้อ
