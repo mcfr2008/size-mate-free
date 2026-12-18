@@ -1,11 +1,17 @@
 :root {
   --tblr-font-sans-serif: "IBM Plex Sans Thai", system-ui, sans-serif;
-  --tblr-primary: #066fd1;
-  --tblr-primary-rgb: 6, 111, 209;
+  --tblr-primary: #c2255c;
+  --tblr-primary-rgb: 194, 37, 92;
+  --tblr-brand: #c2255c;
 }
 
 body {
   font-family: var(--tblr-font-sans-serif);
+}
+
+::selection {
+  background: rgba(var(--tblr-primary-rgb), 0.22);
+  color: inherit;
 }
 
 [hidden] {
@@ -69,7 +75,7 @@ body {
   padding: 0.75rem;
   border-radius: 12px;
   background: #fff;
-  border: 1px solid rgba(6, 111, 209, 0.12);
+  border: 1px solid rgba(var(--tblr-primary-rgb), 0.16);
   box-shadow: 0 2px 8px rgba(30, 45, 64, 0.06);
   display: flex;
   justify-content: center;

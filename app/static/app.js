@@ -1442,7 +1442,7 @@ function renderResult(result, shouldScroll = true) {
 
   content.innerHTML = `
     <div class="d-flex align-items-center gap-2 mb-3">${brandLogo}<div class="h3 mb-0">${escapeHtml(result.brand)}</div></div>
-    ${result.known_fit ? `<div class="alert alert-azure mb-3">${escapeHtml(t("knownFitResult", result.known_fit.brand, result.known_fit.size))}</div>` : ""}
+    ${result.known_fit ? `<div class="alert alert-primary mb-3">${escapeHtml(t("knownFitResult", result.known_fit.brand, result.known_fit.size))}</div>` : ""}
     ${comparisonTable}
     ${note ? `<div class="alert alert-info">${escapeHtml(note)}</div>` : ""}
     ${publishedTable}

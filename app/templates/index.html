@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#066fd1">
+    <meta name="theme-color" content="#c2255c">
     <title>SizeMate — เลือกไซต์เสื้อผ้าและรองเท้า</title>
     <link rel="stylesheet" href="/static/vendor/ibm-plex-sans-thai/ibm-plex-sans-thai.css">
     <link rel="stylesheet" href="/static/vendor/tabler/css/tabler.min.css">
@@ -42,7 +42,7 @@
                 <div class="text-secondary mt-1" data-i18n="pageSubtitle">กรอกสัดส่วนของคุณ เพื่อดูไซต์แนะนำจากตารางของแต่ละแบรนด์</div>
               </div>
               <div class="col-auto">
-                <span class="badge bg-blue-lt">
+                <span class="badge bg-primary-lt">
                   <i class="ti ti-shirt icon me-1"></i><span data-i18n="productTypes">เสื้อผ้าและรองเท้า</span>
                 </span>
               </div>
@@ -128,7 +128,7 @@
                             </select>
                           </div>
                           <details class="mt-2" id="compare-brands">
-                            <summary class="text-primary fw-medium"><span data-i18n="compareMore">เทียบกับแบรนด์อื่น</span> <span class="badge bg-blue-lt" id="compare-count"></span></summary>
+                            <summary class="text-primary fw-medium"><span data-i18n="compareMore">เทียบกับแบรนด์อื่น</span> <span class="badge bg-primary-lt" id="compare-count"></span></summary>
                             <div class="d-flex gap-3 my-2">
                               <button type="button" class="btn btn-sm" id="compare-all" data-i18n="compareAll">เลือกทั้งหมด</button>
                               <button type="button" class="btn btn-sm" id="compare-clear" data-i18n="compareClear">ล้างตัวเลือก</button>
@@ -193,7 +193,7 @@
                             id="body-measure-guide-toggle"
                             data-i18n-aria="measureGuideToggleLabel"
                           >
-                            <span class="avatar avatar-sm bg-azure-lt text-azure flex-shrink-0" aria-hidden="true">
+                            <span class="avatar avatar-sm bg-primary-lt text-primary flex-shrink-0" aria-hidden="true">
                               <i class="ti ti-ruler-measure"></i>
                             </span>
                             <span class="flex-grow-1 min-width-0 text-start">
@@ -223,7 +223,7 @@
                                   </figure>
                                 </div>
                                 <div class="col-12">
-                                  <div class="badge bg-blue-lt mb-2" id="measure-guide-kind" hidden></div>
+                                  <div class="badge bg-primary-lt mb-2" id="measure-guide-kind" hidden></div>
                                   <ol class="measure-guide-steps ps-3 mb-3" id="measure-guide-steps"></ol>
                                   <div class="d-flex flex-column flex-sm-row flex-wrap gap-2">
                                     <a class="btn btn-sm btn-outline-primary" id="measure-guide-help" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
@@ -267,7 +267,7 @@
                             id="foot-measure-guide-toggle"
                             data-i18n-aria="measureGuideToggleLabel"
                           >
-                            <span class="avatar avatar-sm bg-azure-lt text-azure flex-shrink-0" aria-hidden="true">
+                            <span class="avatar avatar-sm bg-primary-lt text-primary flex-shrink-0" aria-hidden="true">
                               <i class="ti ti-ruler-measure"></i>
                             </span>
                             <span class="flex-grow-1 min-width-0 text-start">
@@ -297,7 +297,7 @@
                                   </figure>
                                 </div>
                                 <div class="col-12">
-                                  <div class="badge bg-blue-lt mb-2" id="foot-measure-guide-kind" hidden></div>
+                                  <div class="badge bg-primary-lt mb-2" id="foot-measure-guide-kind" hidden></div>
                                   <ol class="measure-guide-steps ps-3 mb-3" id="foot-measure-guide-steps"></ol>
                                   <div class="d-flex flex-column flex-sm-row flex-wrap gap-2">
                                     <a class="btn btn-sm btn-outline-primary" id="foot-measure-help" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
@@ -372,7 +372,7 @@
                   <div class="card mt-3">
                     <div class="card-body">
                       <div class="d-flex gap-3">
-                        <span class="avatar bg-azure-lt text-azure"><i class="ti ti-bulb"></i></span>
+                        <span class="avatar bg-primary-lt text-primary"><i class="ti ti-bulb"></i></span>
                         <div>
                           <h3 class="h3 mb-1" data-i18n="beforeBuying">ก่อนเลือกซื้อ</h3>
                           <p class="text-secondary mb-0" data-i18n="sizeNote">ไซต์อาจต่างกันตามแบรนด์และประเทศ ควรตรวจตารางไซต์ของสินค้าก่อนสั่งซื้อ</p>
@@ -395,7 +395,7 @@
                       id="data-sources-toggle"
                       data-i18n-aria="sourcesToggleLabel"
                     >
-                      <span class="avatar avatar-sm bg-azure-lt text-azure flex-shrink-0" aria-hidden="true">
+                      <span class="avatar avatar-sm bg-primary-lt text-primary flex-shrink-0" aria-hidden="true">
                         <i class="ti ti-world-download"></i>
                       </span>
                       <span class="flex-grow-1 min-width-0 text-start">
@@ -426,7 +426,7 @@
                         </div>
                       </div>
                       <div class="col-6 col-md-3">
-                        <div class="card card-sm bg-azure-lt">
+                        <div class="card card-sm bg-primary-lt">
                           <div class="card-body py-3">
                             <div class="subheader" data-i18n="officialLinksTotal">ลิงก์ทางการ</div>
                             <div class="h2 mb-0">{{ official_link_total | default(0) }}</div>
