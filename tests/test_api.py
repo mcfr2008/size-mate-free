@@ -712,16 +712,21 @@ def test_convert_rejects_nonfinite_size(client, size):
     assert response.status_code == 422
 
 
+def test_feedback_endpoint_is_removed(client):
+    response = client.post(
+        "/api/v1/feedback",
+        data='{"fit_result": "fits"}',
+        content_type="application/json",
+    )
+    assert response.status_code == 404
+
+
 @pytest.mark.parametrize("category", ["tops", "pants", "dress", ""])
 def test_non_shoe_conversion_is_refused(client, category):
     response = client.get("/api/v1/convert", {"category": category, "from": "US", "size": "M"})
     assert response.status_code == 422
     assert _json(response)["detail"] == "Size conversion is only available for shoes"
     assert "Approx." not in response.content.decode()
-
-
-def test_feedback_requires_object(client):
-    assert client.post("/api/v1/feedback", data="[]", content_type="application/json").status_code == 422
 
 
 def test_chart_import_is_closed(client):

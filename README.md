@@ -150,7 +150,6 @@ curl -s http://127.0.0.1:8000/api/v1/recommend \
 | `GET /api/v1/brands/{id}/measurement-guide?category=&gender=` | วิธีวัดของหมวดนั้น |
 | `POST /api/v1/recommend` | แนะนำไซต์ ใส่ `known_fit: {brand_id, size_label}` เมื่อเทียบจากไซส์ที่ใส่ได้ |
 | `GET /api/v1/convert?category=shoes&from=US&size=9&gender=men` | แปลงไซต์รองเท้าคร่าวๆ |
-| `POST /api/v1/feedback` | รับ feedback (เก็บใน memory / stub) |
 
 <a id="brands"></a>
 

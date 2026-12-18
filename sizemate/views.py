@@ -395,16 +395,3 @@ def convert_size(request):
             cm = numeric / 10
         return JsonResponse(convert_shoe_size(cm * 10))
     return _json_error("Size conversion is only available for shoes", 422)
-
-
-@csrf_exempt
-@require_POST
-def feedback(request):
-    try:
-        payload = json.loads(request.body.decode("utf-8"))
-    except (json.JSONDecodeError, UnicodeDecodeError):
-        return _json_error("Invalid JSON body", 422)
-    if not isinstance(payload, dict):
-        return _json_error("Expected a JSON object", 422)
-    fit_result = payload.get("fit_result", "fits")
-    return JsonResponse({"received": True, "feedback": fit_result})
