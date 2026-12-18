@@ -123,7 +123,6 @@ Use real `brand_id` values from `GET /api/v1/brands`.
 | `POST /api/v1/recommend` | Size recommendation. Send `known_fit: {brand_id, size_label}` to start from a size that already fits |
 | `GET /api/v1/convert?...` | Rough shoe conversion |
 | `POST /api/v1/feedback` | Feedback stub |
-| `POST /api/v1/admin/charts/import` | CSV/XLSX import (no auth in dev) |
 
 <a id="brands"></a>
 
@@ -162,7 +161,7 @@ pytest -q
 | `app/` | Official charts, catalog, services, UI assets |
 | `sizemate.db` | SQLite |
 
-Stack: **Django 5**, Jinja2, pandas.
+Stack: **Django 5**, Jinja2.
 
 ## 📍 Status
 
@@ -190,7 +189,7 @@ The interface uses [Tabler](https://github.com/tabler/tabler) (MIT, The Tabler A
 
 **Internet required?** For install and opening brand URLs; recommendations run locally.
 
-**Why does Zara use garment numbers?** Product Measurements on PDPs are flat garment cm; recommender uses `measurement_type=garment` with ease adjustment.
+**Why does Zara use garment numbers?** Product Measurements on PDPs are flat garment cm. Body input uses ease only when that chart states it. If the source does not state ease, SizeMate does not guess a size and shows the published ranges.
 
 **Are shoe conversions exact?** Approximate only — always check the product page.
 

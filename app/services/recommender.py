@@ -31,7 +31,7 @@ def recommend_size(
     fit: str = "regular",
     measurement_type: str = "body",
     measurement_input: str = "body",
-    garment_ease_cm: float = 4.0,
+    garment_ease_cm: float = 0.0,
 ) -> list[dict]:
     weights = CATEGORY_WEIGHTS[category]
     results = []
