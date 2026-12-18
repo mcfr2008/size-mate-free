@@ -711,6 +711,17 @@ def test_feedback_requires_object(client):
     assert client.post("/api/v1/feedback", data="[]", content_type="application/json").status_code == 422
 
 
+def test_chart_import_is_closed(client):
+    before = SizeChart.objects.count()
+    response = client.post(
+        "/api/v1/admin/charts/import",
+        data=b"brand,category,gender,size,measure_key,min_value,max_value\n",
+        content_type="text/csv",
+    )
+    assert response.status_code == 404
+    assert SizeChart.objects.count() == before
+
+
 @pytest.mark.parametrize("gender", ["men", "women", "unisex"])
 @pytest.mark.parametrize("brand,category,measurements,best,measurement_type,model", [
     ("Warrix", "tops", {"chest": 97}, "L", "garment", "WA-243FBATH53"),

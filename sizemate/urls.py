@@ -16,5 +16,4 @@ urlpatterns = [
     path("api/v1/recommend", views.recommend, name="recommend"),
     path("api/v1/convert", views.convert_size, name="convert_size"),
     path("api/v1/feedback", views.feedback, name="feedback"),
-    path("api/v1/admin/charts/import", views.import_charts, name="import_charts"),
 ]

@@ -123,7 +123,6 @@ Use real `brand_id` values from `GET /api/v1/brands`.
 | `POST /api/v1/recommend` | Size recommendation. Send `known_fit: {brand_id, size_label}` to start from a size that already fits |
 | `GET /api/v1/convert?...` | Rough shoe conversion |
 | `POST /api/v1/feedback` | Feedback stub |
-| `POST /api/v1/admin/charts/import` | CSV/XLSX import (no auth in dev) |
 
 <a id="brands"></a>
 
@@ -162,7 +161,7 @@ pytest -q
 | `app/` | Official charts, catalog, services, UI assets |
 | `sizemate.db` | SQLite |
 
-Stack: **Django 5**, Jinja2, pandas.
+Stack: **Django 5**, Jinja2.
 
 ## 📍 Status
 
