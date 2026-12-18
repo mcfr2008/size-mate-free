@@ -314,6 +314,16 @@ const translations = {
     easeNotStatedTarget: brand => `ตาราง ${brand} เป็นขนาดเสื้อผ้า และแหล่งไม่ได้ระบุ ease จึงไม่ประมาณจากรอบร่างกาย`,
     publishedSizeColumn: "ไซส์",
     publishedRangeHeading: "ช่วงที่ตีพิมพ์ (cm)",
+    pointedSize: size => `แถวที่ตรงกับตัวเลขที่กรอก: ${size}`,
+    thisRow: "แถวนี้",
+    edgeBelow: (label, cm) => `${label} ต่ำกว่าขอบล่าง ${cm} cm`,
+    edgeAbove: (label, cm) => `${label} สูงกว่าขอบบน ${cm} cm`,
+    edgeExact: label => `${label} ตรงกับค่าที่ตีพิมพ์`,
+    edgeOnLow: label => `${label} อยู่ที่ขอบล่างของช่วง`,
+    edgeOnHigh: label => `${label} อยู่ที่ขอบบนของช่วง`,
+    edgeInside: (label, low, high) => `${label} อยู่ในช่วง ห่างขอบล่าง ${low} cm และขอบบน ${high} cm`,
+    edgeEaseBasis: cm => `ระยะนี้เทียบหลังจากบวก ease ที่แหล่งระบุ ${cm} cm`,
+    edgeFitBasis: cm => `ความชอบไซส์เลื่อนตัวเลขไป ${cm} cm`,
     betweenSizes: (first, second) => `อยู่ระหว่างไซต์ ${first} และ ${second}`,
     errorHeading: "ไม่สามารถแนะนำไซต์ได้",
     errorBrandNotFound: "ไม่พบแบรนด์ที่เลือก",
@@ -646,6 +656,16 @@ const translations = {
     easeNotStatedTarget: brand => `${brand}'s chart is a garment measurement and the source does not state ease, so body size is not estimated.`,
     publishedSizeColumn: "Size",
     publishedRangeHeading: "Published range (cm)",
+    pointedSize: size => `Row matching the entered numbers: ${size}`,
+    thisRow: "This row",
+    edgeBelow: (label, cm) => `${label} is ${cm} cm under the lower edge`,
+    edgeAbove: (label, cm) => `${label} is ${cm} cm over the upper edge`,
+    edgeExact: label => `${label} matches the printed value`,
+    edgeOnLow: label => `${label} is on the lower edge of the range`,
+    edgeOnHigh: label => `${label} is on the upper edge of the range`,
+    edgeInside: (label, low, high) => `${label} is inside the range, ${low} cm from the lower edge and ${high} cm from the upper edge`,
+    edgeEaseBasis: cm => `Distance is measured after adding the ${cm} cm ease the source states`,
+    edgeFitBasis: cm => `The fit preference shifts the number by ${cm} cm`,
     betweenSizes: (first, second) => `Between sizes ${first} and ${second}.`,
     errorHeading: "Could not recommend a size",
     errorBrandNotFound: "The selected brand was not found.",
@@ -1408,9 +1428,7 @@ function renderResult(result, shouldScroll = true) {
       button.setAttribute("aria-pressed", String(index === result.selected));
       button.classList.toggle("active", index === result.selected);
       const best = item.recommendations?.[0];
-      const summary = best && best.size !== "Unknown"
-        ? best.size + " · " + best.confidence + "%"
-        : t("sizeUnavailable");
+      const summary = best && best.size !== "Unknown" ? best.size : t("sizeUnavailable");
       button.innerHTML = `<span class="d-flex justify-content-between gap-2"><strong>${escapeHtml(item.brand)}</strong><span>${escapeHtml(summary)}</span></span>`;
       if (item.error || item.note || item.chart_source?.model) {
         const note = document.createElement("small");
@@ -1444,11 +1462,7 @@ function renderResult(result, shouldScroll = true) {
   }
   const best = result.recommendations[0];
   const bestSize = !best || best.size === "Unknown" ? t("sizeUnavailable") : best.size;
-  const bestConfidence = best?.confidence ?? 0;
-  const rows = result.recommendations.slice(1).map(item => {
-    const size = item.size === "Unknown" ? t("sizeUnavailable") : item.size;
-    return `<div class="list-group-item d-flex align-items-center justify-content-between"><strong>${escapeHtml(size)}</strong><span class="text-primary fw-bold">${item.confidence}%</span></div>`;
-  }).join("");
+  const pointed = Boolean(best && best.size !== "Unknown");
   const conversionLabels = {
     "US Men": t("usMen"),
     "US Women": t("usWomen"),
@@ -1487,17 +1501,38 @@ function renderResult(result, shouldScroll = true) {
     return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
   };
   const formatRange = range => `${formatCm(range.min)}–${formatCm(range.max)}`;
-  const hideScore = result.note_key === "easeNotStated";
   const publishedRows = (result.published_sizes || []).map(item => {
     const cells = Object.entries(item.measures).map(([key, range]) => {
       const label = t(DEFAULT_FIELD_LABEL_KEYS[key] || key);
       return `${escapeHtml(label)} ${escapeHtml(formatRange(range))}`;
     }).join(", ");
-    return `<tr><td>${escapeHtml(item.size)}</td><td>${cells}</td></tr>`;
+    const marked = pointed && item.size === best.size;
+    const badge = marked
+      ? ` <span class="badge bg-primary-lt text-primary">${escapeHtml(t("thisRow"))}</span>`
+      : "";
+    return `<tr${marked ? ' class="table-active"' : ""}><td>${escapeHtml(item.size)}${badge}</td><td>${cells}</td></tr>`;
   }).join("");
-  const publishedTable = hideScore && publishedRows
+  const publishedTable = publishedRows
     ? `<div class="table-responsive mb-3"><table class="table table-sm table-vcenter card-table"><thead><tr><th>${escapeHtml(t("publishedSizeColumn"))}</th><th>${escapeHtml(t("publishedRangeHeading"))}</th></tr></thead><tbody>${publishedRows}</tbody></table></div>`
     : "";
+  const edgeLine = edge => {
+    const label = t(DEFAULT_FIELD_LABEL_KEYS[edge.key] || edge.key);
+    if (edge.position === "below") return t("edgeBelow", label, formatCm(edge.cm));
+    if (edge.position === "above") return t("edgeAbove", label, formatCm(edge.cm));
+    if (edge.position === "exact") return t("edgeExact", label);
+    if (edge.position === "on_low") return t("edgeOnLow", label);
+    if (edge.position === "on_high") return t("edgeOnHigh", label);
+    return t("edgeInside", label, formatCm(edge.from_low_cm), formatCm(edge.from_high_cm));
+  };
+  const edges = pointed ? (result.printed_edges || []) : [];
+  const edgeItems = edges.map(edge => `<li>${escapeHtml(edgeLine(edge))}</li>`).join("");
+  const easeCm = edges.find(edge => edge.ease_cm)?.ease_cm || 0;
+  const fitCm = edges.find(edge => edge.fit_shift_cm)?.fit_shift_cm || 0;
+  const basis = [easeCm ? t("edgeEaseBasis", formatCm(easeCm)) : "", fitCm ? t("edgeFitBasis", formatCm(fitCm)) : ""].filter(Boolean).join(" ");
+  const edgeBlock = edgeItems
+    ? `<ul class="mb-2">${edgeItems}</ul>${basis ? `<p class="text-secondary small mb-3">${escapeHtml(basis)}</p>` : ""}`
+    : "";
+  const pointer = pointed ? `<p class="mb-2">${escapeHtml(t("pointedSize", bestSize))}</p>` : "";
   const comparisonRows = comparison.map(item => {
     const label = t(DEFAULT_FIELD_LABEL_KEYS[item.key] || item.key);
     return `<tr><td>${escapeHtml(label)}</td><td>${escapeHtml(formatRange(item.worn))}</td><td>${escapeHtml(formatRange(item.suggested))}</td></tr>`;
@@ -1518,16 +1553,10 @@ function renderResult(result, shouldScroll = true) {
     ${result.known_fit ? `<div class="alert alert-primary mb-3">${escapeHtml(t("knownFitResult", result.known_fit.brand, result.known_fit.size))}</div>` : ""}
     ${comparisonTable}
     ${note ? `<div class="alert alert-info">${escapeHtml(note)}</div>` : ""}
+    ${pointer}
     ${publishedTable}
+    ${edgeBlock}
     ${isSample ? `<div class="alert alert-warning">${escapeHtml(t("sampleWarning"))}</div>` : ""}
-    ${hideScore ? "" : `<div class="d-flex align-items-end justify-content-between gap-3 mb-3">
-      <div class="display-4 mb-0">${escapeHtml(bestSize)}</div>
-      <div class="text-end">
-        <div class="text-secondary">${escapeHtml(t("closestScore"))}</div>
-        <div class="h2 mb-0 text-primary">${bestConfidence}%</div>
-      </div>
-    </div>`}
-    ${hideScore || !rows ? "" : `<div class="list-group list-group-flush">${rows}</div>`}
     ${conversions ? `<h3 class="h4 mt-3">${escapeHtml(t("equivalentSizes"))}</h3><div class="datagrid">${conversions}</div>` : ""}
     <p class="text-secondary small mt-3 mb-0">${escapeHtml(t("sourceHeading"))}: ${escapeHtml(sourceType)} · ${escapeHtml(t("regionLabel"))} ${escapeHtml(result.chart_source.region)}<br>
       ${escapeHtml(measureType)}<br>

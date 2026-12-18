@@ -833,4 +833,7 @@ def test_garment_flat_still_matches_when_ease_is_unstated(client):
     assert response.status_code == 200
     body = _json(response)
     assert body["recommendations"][0]["size"] == "S"
-    assert "published_sizes" not in body
+    assert body["published_sizes"][0]["measures"]["chest"] == {"min": 44.0, "max": 44.0}
+    assert body["printed_edges"] == [
+        {"key": "chest", "position": "exact", "ease_cm": 0.0, "fit_shift_cm": 0.0}
+    ]

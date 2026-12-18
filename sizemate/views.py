@@ -14,7 +14,7 @@ from app.services.known_fit import (
     published_sizes,
     size_comparison,
 )
-from app.services.recommender import CATEGORY_WEIGHTS, FIT_SHIFT_CM, Range, recommend_size
+from app.services.recommender import CATEGORY_WEIGHTS, FIT_SHIFT_CM, Range, printed_edges, recommend_size
 from app.services.units import to_cm
 from app.shoe_sources import SHOE_MODELS
 from app.thai_sources import THAI_CHART_MODELS
@@ -324,6 +324,18 @@ def recommend(request):
         recommendations = [{"size": "Unknown", "confidence": 0.0, "coverage": 0.0}]
 
     top = recommendations[0]
+    edges = []
+    if top["size"] != "Unknown":
+        edges = printed_edges(
+            measurements,
+            chart_rows,
+            top["size"],
+            category,
+            fit_preference,
+            chart.measurement_type,
+            measurement_input,
+            garment_ease,
+        )
     note = None
     if no_match_reason == "insufficient_measurements":
         note = "ข้อมูลสัดส่วนไม่เพียงพอสำหรับตารางนี้"
@@ -362,6 +374,8 @@ def recommend(request):
                 "ease_stated": garment_ease > 0,
             },
             "recommendations": recommendations[:3],
+            "published_sizes": published_sizes(chart),
+            "printed_edges": edges,
             "note": note,
             "no_match_reason": no_match_reason,
             "conversions": conversions,
