@@ -43,6 +43,15 @@ const translations = {
     knownCompareCaption: "ช่วงจากตารางไซส์ของแต่ละแบรนด์ หน่วยเซนติเมตร",
     bodyMeasurements: "สัดส่วนของคุณ",
     optionalMeasurements: "ไม่จำเป็นต้องกรอกทุกช่อง ระบบจะใช้เฉพาะข้อมูลที่กรอก",
+    ocrLabel: "อ่านตัวเลขจากรูป",
+    ocrHelp: "อัปโหลดรูปตารางไซส์ ป้าย หรือสายวัด ระบบอ่านเฉพาะตัวเลขที่มีป้ายกำกับ และไม่เก็บรูป",
+    ocrReading: "กำลังอ่านรูป",
+    ocrNone: "ไม่พบตัวเลขที่มีป้ายกำกับในรูป จึงยังไม่เลือกไซส์",
+    ocrUsed: fields => `อ่านได้ ${fields} ระบบใช้เฉพาะตัวเลขนี้`,
+    ocrAmbiguous: fields => `${fields} มีหลายค่าในรูป จึงไม่ใช้ช่องนั้น`,
+    ocrBadImage: "อ่านรูปนี้ไม่ได้ ลองรูปที่ตัวเลขชัดกว่านี้",
+    ocrTooBig: "รูปต้องมีขนาดไม่เกิน 4 MB",
+    ocrMissing: "เครื่องนี้ยังไม่มีโปรแกรมอ่านตัวอักษรในรูป",
     howToMeasure: "วิธีวัด",
     guideStepsHeading: "ขั้นตอนการวัด",
     guideMoreLinks: "แหล่งอ้างอิง",
@@ -366,6 +375,15 @@ const translations = {
     knownCompareCaption: "Ranges from each brand's size chart, in centimetres",
     bodyMeasurements: "Your measurements",
     optionalMeasurements: "You don't need to fill in every field. Only entered values are used.",
+    ocrLabel: "Read numbers from a photo",
+    ocrHelp: "Upload a size chart, tag, or tape photo. Only labelled numbers are read, and the photo is not stored.",
+    ocrReading: "Reading the photo",
+    ocrNone: "No labelled number was found, so no size was chosen.",
+    ocrUsed: fields => `Read ${fields}. Only these numbers are used.`,
+    ocrAmbiguous: fields => `${fields} appeared more than once, so those fields were left out.`,
+    ocrBadImage: "This photo could not be read. Try a sharper picture of the numbers.",
+    ocrTooBig: "The photo must be 4 MB or smaller.",
+    ocrMissing: "This computer has no program that can read text in a photo.",
     howToMeasure: "How to measure",
     guideStepsHeading: "Steps",
     guideMoreLinks: "References",
@@ -1126,6 +1144,8 @@ function syncSizingMode() {
   if (modeField) modeField.hidden = converterMode;
   if (knownFields) knownFields.hidden = !known;
   if (brandLabel) brandLabel.textContent = t("brandLabel");
+  const ocrRead = document.querySelector("#ocr-read");
+  if (ocrRead) ocrRead.hidden = converterMode || known;
   if (known) {
     bodyFields.hidden = true;
     shoeFields.hidden = true;
@@ -1153,6 +1173,8 @@ function setCategory(category) {
   convertRegionField.hidden = !isConvert;
   brandField.hidden = isConvert;
   convertFields.hidden = !isConvert;
+  const ocrRead = document.querySelector("#ocr-read");
+  if (ocrRead) ocrRead.hidden = isConvert || sizingMode() === "known";
   formCard.hidden = false;
   submitLabel.dataset.i18n = isConvert ? "convertButton" : "recommendButton";
   submitLabel.textContent = t(submitLabel.dataset.i18n);
@@ -1196,6 +1218,57 @@ unit.addEventListener("change", () => {
     label.textContent = `(${unitLabels[newUnit]})`;
   });
   selectedUnit = newUnit;
+});
+
+document.querySelector("#ocr-file")?.addEventListener("change", async event => {
+  const file = event.target.files?.[0];
+  const status = document.querySelector("#ocr-status");
+  if (!file || !status) return;
+  status.hidden = false;
+  status.textContent = t("ocrReading");
+  const body = new FormData();
+  body.append("file", file);
+  try {
+    const response = await fetch("/api/v1/ocr/measurements", {method: "POST", body});
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const errors = {
+        "Image must be 4 MB or smaller": "ocrTooBig",
+        "Could not read image": "ocrBadImage",
+        "Measurement reader is not installed": "ocrMissing",
+      };
+      status.textContent = t(errors[result.detail] || "ocrBadImage");
+      return;
+    }
+    const active = currentCategory() === "shoes" ? ["foot_length"] : ["height", "chest", "waist", "hip"];
+    for (const key of active) {
+      const input = document.querySelector(`[data-measure="${key}"]`);
+      if (input) input.value = "";
+    }
+    unit.value = "cm";
+    selectedUnit = "cm";
+    document.querySelectorAll(".unit-label").forEach(label => {
+      label.textContent = "(cm)";
+    });
+    const used = [];
+    for (const key of active) {
+      const value = result.measurements_cm?.[key];
+      if (value == null) continue;
+      const input = document.querySelector(`[data-measure="${key}"]`);
+      if (!input) continue;
+      input.value = value;
+      used.push(`${t(DEFAULT_FIELD_LABEL_KEYS[key])} ${value} cm`);
+    }
+    const ambiguous = (result.ambiguous || [])
+      .filter(key => active.includes(key))
+      .map(key => t(DEFAULT_FIELD_LABEL_KEYS[key]));
+    const parts = [used.length ? t("ocrUsed", used.join(", ")) : t("ocrNone")];
+    if (ambiguous.length) parts.push(t("ocrAmbiguous", ambiguous.join(", ")));
+    status.textContent = parts.join(" ");
+    if (used.length) document.querySelector("#recommend-form").requestSubmit();
+  } catch {
+    status.textContent = t("ocrBadImage");
+  }
 });
 
 document.querySelector("#recommend-form").addEventListener("submit", async event => {
