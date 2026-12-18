@@ -334,19 +334,7 @@ def convert_size(request):
         elif region in ("KR", "CN", "MONDOPOINT"):
             cm = numeric / 10
         return JsonResponse(convert_shoe_size(cm * 10))
-    return JsonResponse(
-        {
-            "note": "การแปลงนี้ใช้ค่ามาตรฐานทั่วไป และค่าของแต่ละแบรนด์อาจต่างออกไป",
-            "from": f"{from_region} {size}",
-            "equivalents": {
-                "UK": "Approx.",
-                "EU": "Approx.",
-                "JP": "Approx.",
-                "KR": "Approx.",
-                "CN": "Approx.",
-            },
-        }
-    )
+    return _json_error("Size conversion is only available for shoes", 422)
 
 
 @csrf_exempt
