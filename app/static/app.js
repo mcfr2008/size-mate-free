@@ -316,6 +316,7 @@ const translations = {
     publishedRangeHeading: "ช่วงที่ตีพิมพ์ (cm)",
     pointedSize: size => `แถวที่ตรงกับตัวเลขที่กรอก: ${size}`,
     thisRow: "แถวนี้",
+    moreMeasures: "ในแถวนี้ยังเว้นอยู่",
     edgeBelow: (label, cm) => `${label} ต่ำกว่าขอบล่าง ${cm} cm`,
     edgeAbove: (label, cm) => `${label} สูงกว่าขอบบน ${cm} cm`,
     edgeExact: label => `${label} ตรงกับค่าที่ตีพิมพ์`,
@@ -658,6 +659,7 @@ const translations = {
     publishedRangeHeading: "Published range (cm)",
     pointedSize: size => `Row matching the entered numbers: ${size}`,
     thisRow: "This row",
+    moreMeasures: "Still blank on this row",
     edgeBelow: (label, cm) => `${label} is ${cm} cm under the lower edge`,
     edgeAbove: (label, cm) => `${label} is ${cm} cm over the upper edge`,
     edgeExact: label => `${label} matches the printed value`,
@@ -710,6 +712,7 @@ let language = localStorage.getItem("sizemate-language") === "en" ? "en" : "th";
 let converterMode = false;
 let lastRecommendation = null;
 let recommendationVersion = 0;
+let refreshInPlace = false;
 
 function invalidateRecommendation() {
   recommendationVersion++;
@@ -755,6 +758,13 @@ const DEFAULT_FIELD_LABEL_KEYS = {
   waist: "waistLabel",
   hip: "hipLabel",
   foot_length: "footLengthLabel",
+};
+
+const CATEGORY_MEASURES = {
+  tops: ["height", "chest", "waist"],
+  pants: ["height", "waist", "hip"],
+  dress: ["chest", "waist", "hip"],
+  shoes: ["foot_length"],
 };
 
 let lastMeasurementGuide = null;
@@ -1300,6 +1310,8 @@ document.querySelector("#recommend-form").addEventListener("submit", async event
     return;
   }
   const version = ++recommendationVersion;
+  const inPlace = refreshInPlace;
+  refreshInPlace = false;
   const data = new FormData(form);
   const measurements = {};
   const fields = currentCategory() === "shoes" ? ["foot_length"] : ["height", "chest", "waist", "hip"];
@@ -1329,7 +1341,9 @@ document.querySelector("#recommend-form").addEventListener("submit", async event
   submit.disabled = true;
   submit.setAttribute("aria-busy", "true");
   resultCard.classList.remove("hidden");
-  document.querySelector("#result-content").innerHTML = `<div class="empty"><div class="empty-icon"><i class="ti ti-loader-2"></i></div><p class="empty-title">${escapeHtml(t("resultPending"))}</p></div>`;
+  if (!inPlace) {
+    document.querySelector("#result-content").innerHTML = `<div class="empty"><div class="empty-icon"><i class="ti ti-loader-2"></i></div><p class="empty-title">${escapeHtml(t("resultPending"))}</p></div>`;
+  }
   try {
     const targets = [
       compareInputs.find(input => input.value === String(payload.brand_id)),
@@ -1363,7 +1377,7 @@ document.querySelector("#recommend-form").addEventListener("submit", async event
     if (version !== recommendationVersion) return;
     const selected = Math.max(0, results.findIndex(item => !item.error && !item.no_match_reason));
     lastRecommendation = results.length === 1 ? results[0] : {results, selected};
-    if (!converterMode) renderResult(lastRecommendation);
+    if (!converterMode) renderResult(lastRecommendation, !inPlace);
   } finally {
     submit.disabled = false;
     submit.removeAttribute("aria-busy");
@@ -1533,6 +1547,26 @@ function renderResult(result, shouldScroll = true) {
     ? `<ul class="mb-2">${edgeItems}</ul>${basis ? `<p class="text-secondary small mb-3">${escapeHtml(basis)}</p>` : ""}`
     : "";
   const pointer = pointed ? `<p class="mb-2">${escapeHtml(t("pointedSize", bestSize))}</p>` : "";
+  const pointedRow = pointed
+    ? (result.published_sizes || []).find(item => item.size === best.size)
+    : null;
+  const enteredKeys = new Set(edges.map(edge => edge.key));
+  const moreKeys = pointedRow && !result.known_fit
+    ? (CATEGORY_MEASURES[currentCategory()] || []).filter(key => pointedRow.measures[key] && !enteredKeys.has(key))
+    : [];
+  const moreFields = moreKeys.map(key => {
+    const source = document.querySelector(`#recommend-form [data-measure="${key}"]`);
+    if (source?.value) return "";
+    const label = t(DEFAULT_FIELD_LABEL_KEYS[key] || key);
+    const unitLabel = unitLabels[selectedUnit] || selectedUnit;
+    const min = source?.min ? ` min="${escapeHtml(source.min)}"` : "";
+    const max = source?.max ? ` max="${escapeHtml(source.max)}"` : "";
+    const step = source?.step ? ` step="${escapeHtml(source.step)}"` : ` step="0.1"`;
+    return `<div class="col-6"><label class="form-label" for="more-${escapeHtml(key)}">${escapeHtml(label)} <span class="text-secondary">(${escapeHtml(unitLabel)})</span></label><input class="form-control" id="more-${escapeHtml(key)}" data-more-measure="${escapeHtml(key)}" type="number" inputmode="decimal"${min}${max}${step}></div>`;
+  }).join("");
+  const moreBlock = moreFields
+    ? `<div class="mt-1 mb-3"><p class="text-secondary small mb-2">${escapeHtml(t("moreMeasures"))}</p><div class="row g-2">${moreFields}</div></div>`
+    : "";
   const comparisonRows = comparison.map(item => {
     const label = t(DEFAULT_FIELD_LABEL_KEYS[item.key] || item.key);
     return `<tr><td>${escapeHtml(label)}</td><td>${escapeHtml(formatRange(item.worn))}</td><td>${escapeHtml(formatRange(item.suggested))}</td></tr>`;
@@ -1556,6 +1590,7 @@ function renderResult(result, shouldScroll = true) {
     ${pointer}
     ${publishedTable}
     ${edgeBlock}
+    ${moreBlock}
     ${isSample ? `<div class="alert alert-warning">${escapeHtml(t("sampleWarning"))}</div>` : ""}
     ${conversions ? `<h3 class="h4 mt-3">${escapeHtml(t("equivalentSizes"))}</h3><div class="datagrid">${conversions}</div>` : ""}
     <p class="text-secondary small mt-3 mb-0">${escapeHtml(t("sourceHeading"))}: ${escapeHtml(sourceType)} · ${escapeHtml(t("regionLabel"))} ${escapeHtml(result.chart_source.region)}<br>
@@ -1565,6 +1600,21 @@ function renderResult(result, shouldScroll = true) {
       ${sourceUrl && !isSample ? `<br><a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("openSource"))}</a>` : ""}</p>
   `;
   bindBrandLogoFallbacks(content);
+  content.querySelectorAll("[data-more-measure]").forEach(input => {
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        input.blur();
+      }
+    });
+    input.addEventListener("change", () => {
+      const target = document.querySelector(`#recommend-form [data-measure="${input.dataset.moreMeasure}"]`);
+      if (!target || input.value === "") return;
+      target.value = input.value;
+      refreshInPlace = true;
+      recommendationForm.requestSubmit();
+    });
+  });
   if (shouldScroll) resultCard.scrollIntoView({behavior: "smooth", block: "nearest"});
 }
 
