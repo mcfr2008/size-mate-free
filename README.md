@@ -151,7 +151,6 @@ curl -s http://127.0.0.1:8000/api/v1/recommend \
 | `POST /api/v1/recommend` | แนะนำไซต์ ใส่ `known_fit: {brand_id, size_label}` เมื่อเทียบจากไซส์ที่ใส่ได้ |
 | `GET /api/v1/convert?category=shoes&from=US&size=9&gender=men` | แปลงไซต์รองเท้าคร่าวๆ |
 | `POST /api/v1/feedback` | รับ feedback (เก็บใน memory / stub) |
-| `POST /api/v1/admin/charts/import` | นำเข้า CSV/XLSX (ไม่มี auth ในโหมด dev) |
 
 <a id="brands"></a>
 
@@ -195,7 +194,7 @@ pytest -q
 | `app/templates/` + `app/static/` | UI (Jinja2 + Tabler) |
 | `sizemate.db` | SQLite (สร้าง/อัปเดตเมื่อ migrate + seed) |
 
-Stack: **Django 5**, Jinja2, pandas (import ตาราง)
+Stack: **Django 5**, Jinja2
 
 ## 📍 ตอนนี้ทำถึงไหนแล้ว
 

@@ -1,8 +1,6 @@
 import json
 import math
-from io import BytesIO
 
-import pandas as pd
 from django.http import Http404, JsonResponse
 from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
@@ -422,59 +420,3 @@ def feedback(request):
         return _json_error("Expected a JSON object", 422)
     fit_result = payload.get("fit_result", "fits")
     return JsonResponse({"received": True, "feedback": fit_result})
-
-
-@csrf_exempt
-@require_POST
-def import_charts(request):
-    upload = request.FILES.get("file")
-    if upload is None or not upload.name:
-        return _json_error("File name is required", 422)
-    content = upload.read()
-    try:
-        if upload.name.lower().endswith(".csv"):
-            frame = pd.read_csv(BytesIO(content))
-        else:
-            frame = pd.read_excel(BytesIO(content))
-    except Exception as exc:
-        return _json_error(f"Could not read file: {exc}", 422)
-
-    required = {"brand", "category", "gender", "size", "measure_key", "min_value", "max_value"}
-    if not required.issubset(frame.columns):
-        missing = ", ".join(sorted(required - set(frame.columns)))
-        return _json_error(f"Missing columns: {missing}", 422)
-
-    imported = 0
-    for (brand_name, category, gender), group in frame.groupby(["brand", "category", "gender"]):
-        brand, _ = Brand.objects.get_or_create(
-            name=str(brand_name),
-            defaults={"origin_region": "UN", "fit_note": None, "logo_url": None},
-        )
-        chart = SizeChart.objects.create(
-            brand=brand,
-            category=str(category),
-            gender=str(gender),
-            region="UN",
-            measurement_type="body",
-            source_type="user_submitted",
-            source_url="",
-            effective_date=pd.Timestamp.today().date(),
-            version=1,
-            status="draft",
-            priority=50,
-        )
-        for sort_order, (size_label, size_group) in enumerate(group.groupby("size")):
-            row = SizeChartRow.objects.create(
-                chart=chart,
-                size_label=str(size_label),
-                sort_order=sort_order,
-            )
-            for _, measurement in size_group.iterrows():
-                SizeMeasurement.objects.create(
-                    row=row,
-                    measure_key=str(measurement["measure_key"]),
-                    min_value=float(measurement["min_value"]),
-                    max_value=float(measurement["max_value"]),
-                )
-            imported += 1
-    return JsonResponse({"imported_rows": imported})
