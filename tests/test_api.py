@@ -1,5 +1,6 @@
 import json
 import mimetypes
+from datetime import date
 
 import pytest
 from django.contrib.staticfiles import finders
@@ -7,7 +8,7 @@ from django.test import Client
 
 from app.brand_source_catalog import CATALOG_SLOTS, catalog_link_count, catalog_slot_keys
 from app.seed import BRAND_NAMES
-from sizemate.models import SizeChart
+from sizemate.models import Brand, SizeChart, SizeChartRow, SizeMeasurement
 
 
 pytestmark = pytest.mark.django_db
@@ -394,6 +395,8 @@ def test_recommend_zara_women_dress_uses_flat_garment_chart(client):
     body = _json(response)
     assert "long-satin-dress-p07871061" in body["chart_source"]["url"]
     assert body["chart_source"]["measurement_type"] == "garment"
+    assert body["chart_source"]["ease_stated"] is True
+    assert body["chart_source"]["garment_ease_cm"] == 4.0
     assert body["recommendations"][0]["size"] == "XS"
 
 
@@ -409,6 +412,8 @@ def test_recommend_zara_men_shoes_uses_product_measurements(client):
     assert response.status_code == 200
     body = _json(response)
     assert "leather-shoes-p12481820" in body["chart_source"]["url"]
+    assert body["chart_source"]["ease_stated"] is False
+    assert body["chart_source"]["garment_ease_cm"] is None
     assert body["recommendations"][0]["size"] == "EU 41"
 
 
@@ -734,7 +739,85 @@ def test_thai_model_charts(client, gender, brand, category, measurements, best, 
     })
     assert response.status_code == 200
     body = _json(response)
-    assert body["recommendations"][0]["size"] == best
+    if brand == "Warrix":
+        assert body["note_key"] == "easeNotStated"
+        assert body["chart_source"]["ease_stated"] is False
+        assert body["recommendations"][0]["size"] == "Unknown"
+        published = {item["size"]: item["measures"]["chest"] for item in body["published_sizes"]}
+        assert published["L"] == {"min": 101.6, "max": 101.6}
+    else:
+        assert body["recommendations"][0]["size"] == best
     assert body["chart_source"]["region"] == "TH"
     assert body["chart_source"]["measurement_type"] == measurement_type
     assert model in body["chart_source"]["model"]
+
+
+def _garment_chart_without_ease():
+    brand = Brand.objects.create(name="Flat Only", origin_region="TH", logo_url="")
+    chart = SizeChart.objects.create(
+        brand=brand,
+        category="tops",
+        gender="women",
+        region="TH",
+        source_type="official",
+        source_url="https://example.com/flat-only",
+        effective_date=date(2026, 1, 1),
+        measurement_type="garment",
+        garment_ease_cm=0,
+        status="verified",
+    )
+    row = SizeChartRow.objects.create(chart=chart, size_label="S", sort_order=1)
+    SizeMeasurement.objects.create(row=row, measure_key="chest", min_value=44, max_value=44)
+    return brand
+
+
+def test_body_input_does_not_invent_ease(client):
+    brand = _garment_chart_without_ease()
+    response = _post_json(client, "/api/v1/recommend", {
+        "brand_id": brand.id,
+        "category": "tops",
+        "gender": "women",
+        "measurements": {"chest": 40},
+    })
+    assert response.status_code == 200
+    body = _json(response)
+    assert body["note_key"] == "easeNotStated"
+    assert body["published_from"] == "target"
+    assert body["chart_source"]["ease_stated"] is False
+    assert body["chart_source"]["garment_ease_cm"] is None
+    assert body["recommendations"] == [{"size": "Unknown", "confidence": 0.0, "coverage": 0.0}]
+    assert body["published_sizes"][0]["measures"]["chest"] == {"min": 44.0, "max": 44.0}
+    assert "other_sizes" not in body
+
+
+def test_known_fit_does_not_estimate_body_without_stated_ease(client):
+    worn = _garment_chart_without_ease()
+    response = _post_json(client, "/api/v1/recommend", {
+        "brand_id": _brand_id(client, "Nike"),
+        "category": "tops",
+        "gender": "women",
+        "known_fit": {"brand_id": worn.id, "size_label": "S"},
+    })
+    assert response.status_code == 200
+    body = _json(response)
+    assert body["published_from"] == "worn"
+    assert body["brand"] == "Flat Only"
+    assert body["known_fit"] == {"brand": "Flat Only", "size": "S"}
+    assert "comparison" not in body["known_fit"]
+    assert body["recommendations"][0]["size"] == "Unknown"
+    assert body["published_sizes"][0]["measures"]["chest"] == {"min": 44.0, "max": 44.0}
+
+
+def test_garment_flat_still_matches_when_ease_is_unstated(client):
+    brand = _garment_chart_without_ease()
+    response = _post_json(client, "/api/v1/recommend", {
+        "brand_id": brand.id,
+        "category": "tops",
+        "gender": "women",
+        "measurement_input": "garment_flat",
+        "measurements": {"chest": 44},
+    })
+    assert response.status_code == 200
+    body = _json(response)
+    assert body["recommendations"][0]["size"] == "S"
+    assert "published_sizes" not in body

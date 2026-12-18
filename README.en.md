@@ -189,7 +189,7 @@ The interface uses [Tabler](https://github.com/tabler/tabler) (MIT, The Tabler A
 
 **Internet required?** For install and opening brand URLs; recommendations run locally.
 
-**Why does Zara use garment numbers?** Product Measurements on PDPs are flat garment cm; recommender uses `measurement_type=garment` with ease adjustment.
+**Why does Zara use garment numbers?** Product Measurements on PDPs are flat garment cm. Body input uses ease only when that chart states it. If the source does not state ease, SizeMate does not guess a size and shows the published ranges.
 
 **Are shoe conversions exact?** Approximate only — always check the product page.
 

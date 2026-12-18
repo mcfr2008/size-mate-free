@@ -7,7 +7,12 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 from app.measurement_guides import resolve_how_to_measure_url, resolve_measurement_guide
 from app.services.converter import convert_shoe_size
-from app.services.known_fit import body_from_worn_size, size_comparison
+from app.services.known_fit import (
+    body_from_worn_size,
+    garment_ease_for_body_estimate,
+    published_sizes,
+    size_comparison,
+)
 from app.services.recommender import CATEGORY_WEIGHTS, FIT_SHIFT_CM, Range, recommend_size
 from app.services.units import to_cm
 from app.shoe_sources import SHOE_MODELS
@@ -135,6 +140,39 @@ def brand_sizes(request, brand_id: int):
     return JsonResponse({"chart_available": True, "sizes": labels})
 
 
+def _published_only_response(brand, chart, measurement_input, published, published_from, known_fit_meta):
+    note = (
+        "แหล่งของไซส์ที่ใส่ได้ไม่ได้ระบุ ease จึงไม่ประมาณรอบร่างกาย และไม่นำไปเทียบแบรนด์อื่น"
+        if published_from == "worn"
+        else "ตารางนี้เป็นขนาดเสื้อผ้า และแหล่งไม่ได้ระบุ ease จึงไม่ประมาณจากรอบร่างกาย"
+    )
+    return JsonResponse(
+        {
+            "brand": brand.name,
+            "brand_logo_url": brand.logo_url,
+            "known_fit": known_fit_meta,
+            "chart_source": {
+                "type": chart.source_type,
+                "region": chart.region,
+                "updated": chart.effective_date.isoformat(),
+                "url": chart.source_url,
+                "model": SHOE_MODELS.get(chart.source_url) or THAI_CHART_MODELS.get(chart.source_url),
+                "measurement_type": chart.measurement_type,
+                "measurement_input": measurement_input,
+                "garment_ease_cm": None,
+                "ease_stated": False,
+            },
+            "recommendations": [{"size": "Unknown", "confidence": 0.0, "coverage": 0.0}],
+            "note": note,
+            "note_key": "easeNotStated",
+            "published_from": published_from,
+            "published_sizes": published,
+            "no_match_reason": None,
+            "conversions": {},
+        }
+    )
+
+
 @csrf_exempt
 @require_POST
 def recommend(request):
@@ -197,11 +235,25 @@ def recommend(request):
         if worn_picked is None:
             return _json_error("Known chart not found", 404)
         worn_chart = SizeChart.objects.filter(pk=worn_picked.pk).prefetch_related("rows__measurements").first()
+        if not any(row.size_label == worn_size_label for row in worn_chart.rows.all()):
+            return _json_error("Known size not found", 404)
+        known_fit_meta = {"brand": worn_brand.name, "size": worn_size_label}
+        if garment_ease_for_body_estimate(worn_chart) is None:
+            picked = pick_verified_chart(brand_id=brand.id, category=category, gender=gender)
+            if picked is None:
+                return _json_error("Verified chart not found", 404)
+            return _published_only_response(
+                worn_brand,
+                worn_chart,
+                "body",
+                published_sizes(worn_chart, worn_size_label),
+                "worn",
+                known_fit_meta,
+            )
         measurements = body_from_worn_size(worn_chart, worn_size_label)
         if measurements is None:
             return _json_error("Known size not found", 404)
         measurement_input = "body"
-        known_fit_meta = {"brand": worn_brand.name, "size": worn_size_label}
 
     if category == "shoes":
         foot = measurements.get("foot_length")
@@ -219,9 +271,18 @@ def recommend(request):
     if measurement_input == "garment_flat" and chart.measurement_type != "garment":
         return _json_error("Garment measurements are only supported for garment charts", 422)
 
-    garment_ease = float(chart.garment_ease_cm or 0)
-    if chart.measurement_type == "garment" and garment_ease <= 0:
-        garment_ease = 4.0
+    garment_ease = garment_ease_for_body_estimate(chart)
+    if measurement_input == "body" and garment_ease is None:
+        return _published_only_response(
+            brand,
+            chart,
+            measurement_input,
+            published_sizes(chart),
+            "target",
+            known_fit_meta,
+        )
+    if garment_ease is None:
+        garment_ease = 0.0
 
     chart_rows = []
     for row in chart.rows.all():
@@ -296,7 +357,8 @@ def recommend(request):
                 "model": SHOE_MODELS.get(chart.source_url) or THAI_CHART_MODELS.get(chart.source_url),
                 "measurement_type": chart.measurement_type,
                 "measurement_input": measurement_input,
-                "garment_ease_cm": garment_ease if chart.measurement_type == "garment" else 0,
+                "garment_ease_cm": garment_ease if garment_ease > 0 else None,
+                "ease_stated": garment_ease > 0,
             },
             "recommendations": recommendations[:3],
             "note": note,
