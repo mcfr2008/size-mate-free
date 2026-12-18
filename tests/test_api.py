@@ -707,8 +707,13 @@ def test_convert_rejects_nonfinite_size(client, size):
     assert response.status_code == 422
 
 
-def test_feedback_requires_object(client):
-    assert client.post("/api/v1/feedback", data="[]", content_type="application/json").status_code == 422
+def test_feedback_endpoint_is_removed(client):
+    response = client.post(
+        "/api/v1/feedback",
+        data='{"fit_result": "fits"}',
+        content_type="application/json",
+    )
+    assert response.status_code == 404
 
 
 @pytest.mark.parametrize("gender", ["men", "women", "unisex"])

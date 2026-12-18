@@ -351,19 +351,6 @@ def convert_size(request):
 
 @csrf_exempt
 @require_POST
-def feedback(request):
-    try:
-        payload = json.loads(request.body.decode("utf-8"))
-    except (json.JSONDecodeError, UnicodeDecodeError):
-        return _json_error("Invalid JSON body", 422)
-    if not isinstance(payload, dict):
-        return _json_error("Expected a JSON object", 422)
-    fit_result = payload.get("fit_result", "fits")
-    return JsonResponse({"received": True, "feedback": fit_result})
-
-
-@csrf_exempt
-@require_POST
 def import_charts(request):
     upload = request.FILES.get("file")
     if upload is None or not upload.name:
