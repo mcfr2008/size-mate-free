@@ -51,12 +51,15 @@ def recommend_size(
     for row in chart_rows:
         total = 0.0
         weight_sum = 0.0
+        off_centre = 0.0
         for key, weight in weights.items():
             if key not in user or key not in row["measures"]:
                 continue
             ease, preference = _applied_shift(key, fit, measurement_type, measurement_input, garment_ease_cm)
             value = user[key] + ease + preference
-            total += dimension_score(value, row["measures"][key]) * weight
+            span = row["measures"][key]
+            total += dimension_score(value, span) * weight
+            off_centre += abs(value - (float(span.min) + float(span.max)) / 2) * weight
             weight_sum += weight
 
         if weight_sum > 0:
@@ -65,10 +68,47 @@ def recommend_size(
                     "size": row["size_label"],
                     "confidence": round(total / weight_sum * 100, 1),
                     "coverage": round(weight_sum, 2),
+                    "off_centre": off_centre / weight_sum,
                 }
             )
 
-    return sorted(results, key=lambda item: (item["confidence"], item["coverage"]), reverse=True)
+    # Equal scores go to the size whose printed middle is nearest, not to the
+    # first row of the chart.
+    results.sort(key=lambda item: (-item["confidence"], -item["coverage"], item["off_centre"]))
+    for item in results:
+        del item["off_centre"]
+    return results
+
+
+def sizes_between(
+    user: dict,
+    chart_rows: list[dict],
+    size_label: str,
+    category: str,
+    fit: str = "regular",
+    measurement_type: str = "body",
+    measurement_input: str = "body",
+    garment_ease_cm: float = 0.0,
+) -> tuple[str, str] | None:
+    """The two neighbouring sizes that together span every compared number.
+
+    chart_rows must be in chart order, and size_label must be one of the pair.
+    """
+    for lower, upper in zip(chart_rows, chart_rows[1:]):
+        if size_label not in (lower["size_label"], upper["size_label"]):
+            continue
+        spanned = []
+        for key in CATEGORY_WEIGHTS[category]:
+            if key not in user or key not in lower["measures"] or key not in upper["measures"]:
+                continue
+            value = user[key] + sum(
+                _applied_shift(key, fit, measurement_type, measurement_input, garment_ease_cm)
+            )
+            first, second = lower["measures"][key], upper["measures"][key]
+            spanned.append(min(first.min, second.min) <= value <= max(first.max, second.max))
+        if spanned and all(spanned):
+            return lower["size_label"], upper["size_label"]
+    return None
 
 
 def _cm(value: float) -> float:

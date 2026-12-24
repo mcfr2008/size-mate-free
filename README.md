@@ -95,6 +95,24 @@ python manage.py runserver
 
 คัดลอก `.env.example` เป็น `.env` ได้ (ไม่บังคับใน dev) — โหมด production ตั้ง `DJANGO_DEBUG=0` แล้วใส่ `DJANGO_SECRET_KEY` และ `DJANGO_ALLOWED_HOSTS`
 
+### รันด้วย Docker
+
+image รันด้วย `gunicorn` ปิด `DEBUG` และติดตั้ง Tesseract (ไทย/อังกฤษ) สำหรับอ่านรูป ต้องส่ง secret key และชื่อโฮสต์ตอนรัน
+
+```bash
+docker build -t sizemate .
+docker run -p 8000:8000 \
+  -e DJANGO_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(50))')" \
+  -e DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1 \
+  sizemate
+```
+
+เมื่อเปิดใช้ผ่าน HTTPS เท่านั้นแล้ว จึงตั้ง `DJANGO_SECURE_SSL_REDIRECT=1` และ `DJANGO_SECURE_HSTS_SECONDS` (เบราว์เซอร์จะจำค่า HSTS ไว้)
+
+การอ่านรูปจำกัด 10 ครั้งต่อนาทีต่อ IP โดยนับแยกตาม worker ถ้าอยู่หลัง reverse proxy ผู้ใช้อาจถูกนับรวมเป็น IP เดียว ควรจำกัดที่ proxy
+
+ถ้ารัน `DEBUG=0` โดยไม่ใช้ Docker ให้รัน `python manage.py collectstatic` ก่อน
+
 <a id="web"></a>
 
 ## 🌐 หน้าเว็บ

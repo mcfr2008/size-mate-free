@@ -1,6 +1,7 @@
 import json
 import math
 
+from django.core.cache import cache
 from django.http import Http404, JsonResponse
 from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
@@ -14,7 +15,7 @@ from app.services.known_fit import (
     published_sizes,
     size_comparison,
 )
-from app.services.recommender import CATEGORY_WEIGHTS, FIT_SHIFT_CM, Range, printed_edges, recommend_size
+from app.services.recommender import CATEGORY_WEIGHTS, FIT_SHIFT_CM, Range, printed_edges, recommend_size, sizes_between
 from app.services.units import to_cm
 from app.shoe_sources import SHOE_MODELS
 from app.thai_sources import THAI_CHART_MODELS
@@ -179,7 +180,7 @@ def _published_only_response(brand, chart, measurement_input, published, publish
 def recommend(request):
     try:
         payload = json.loads(request.body.decode("utf-8"))
-    except (json.JSONDecodeError, UnicodeDecodeError):
+    except (ValueError, RecursionError):
         return _json_error("Invalid JSON body", 422)
 
     if not isinstance(payload, dict):
@@ -271,6 +272,13 @@ def recommend(request):
     chart = SizeChart.objects.filter(pk=picked.pk).prefetch_related("rows__measurements").first()
     if measurement_input == "garment_flat" and chart.measurement_type != "garment":
         return _json_error("Garment measurements are only supported for garment charts", 422)
+    if not known_fit:
+        # Garment charts hold flat widths, which can be under 40 cm.
+        low = 40 if chart.measurement_type == "body" else 0
+        for key in ("chest", "waist", "hip"):
+            value = measurements.get(key)
+            if value is not None and not low <= value <= 200:
+                return _json_error("Chest, waist and hip must be between 40 and 200 cm", 422)
 
     garment_ease = garment_ease_for_body_estimate(chart)
     if measurement_input == "body" and garment_ease is None:
@@ -286,7 +294,7 @@ def recommend(request):
         garment_ease = 0.0
 
     chart_rows = []
-    for row in chart.rows.all():
+    for row in sorted(chart.rows.all(), key=lambda item: item.sort_order):
         measures = {
             measurement.measure_key: {
                 "min": float(measurement.min_value),
@@ -340,7 +348,17 @@ def recommend(request):
     if no_match_reason == "insufficient_measurements":
         note = "ข้อมูลสัดส่วนไม่เพียงพอสำหรับตารางนี้"
     elif top["confidence"] < 60:
-        note = "ไม่มีไซต์ที่พอดี"
+        pair = sizes_between(
+            measurements,
+            chart_rows,
+            top["size"],
+            category,
+            fit_preference,
+            chart.measurement_type,
+            measurement_input,
+            garment_ease,
+        )
+        note = f"อยู่ระหว่าง {pair[0]} และ {pair[1]}" if pair else "ไม่มีไซต์ที่พอดี"
     elif len(recommendations) > 1 and abs(top["confidence"] - recommendations[1]["confidence"]) <= 10:
         note = f"อยู่ระหว่าง {recommendations[1]['size']} และ {top['size']}"
 
@@ -383,6 +401,9 @@ def recommend(request):
     )
 
 
+_SHOE_REGIONS = ("US", "UK", "EU", "JP", "CM", "KR", "CN", "MONDOPOINT")
+
+
 @require_GET
 def convert_size(request):
     category = request.GET.get("category", "")
@@ -395,9 +416,11 @@ def convert_size(request):
             numeric = float(size)
         except ValueError:
             return _json_error("Size must be numeric", 422)
-        if not math.isfinite(numeric * 10):
+        if not math.isfinite(numeric):
             return _json_error("Size must be numeric", 422)
         region = from_region.upper()
+        if region not in _SHOE_REGIONS:
+            return _json_error("Invalid region", 422)
         cm = numeric
         if region == "US":
             us_men = numeric - 1.5 if gender.lower() == "women" else numeric
@@ -408,16 +431,33 @@ def convert_size(request):
             cm = (numeric - 2) / 1.5
         elif region in ("KR", "CN", "MONDOPOINT"):
             cm = numeric / 10
+        if not 10 <= cm <= 40:
+            return _json_error("Size is out of range", 422)
         return JsonResponse(convert_shoe_size(cm * 10))
     return _json_error("Size conversion is only available for shoes", 422)
 
 
 _MAX_OCR_BYTES = 4 * 1024 * 1024
+_OCR_PER_MINUTE = 10
+
+
+def _ocr_over_limit(request) -> bool:
+    """Count reads per client address. The count is per server process."""
+    key = f"ocr:{request.META.get('REMOTE_ADDR', '')}"
+    cache.add(key, 0, 60)
+    try:
+        return cache.incr(key) > _OCR_PER_MINUTE
+    except ValueError:  # expired between the two calls
+        return False
 
 
 @csrf_exempt
 @require_POST
 def read_measurement_image(request):
+    if _ocr_over_limit(request):
+        response = _json_error("Too many image reads", 429)
+        response["Retry-After"] = "60"
+        return response
     upload = request.FILES.get("file")
     if upload is None or not upload.name:
         return _json_error("Image file is required", 422)

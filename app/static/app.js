@@ -8,6 +8,7 @@ const translations = {
     productTypes: "เสื้อผ้าและรองเท้า",
     categoryTabsLabel: "เลือกประเภทสินค้า",
     clothingTab: "เสื้อผ้า",
+    shoes: "รองเท้า",
     shoesTab: "รองเท้า",
     convertTab: "แปลงไซต์รองเท้า",
     clothingCategoryLabel: "ประเภทเสื้อผ้า",
@@ -18,7 +19,6 @@ const translations = {
     men: "ผู้ชาย",
     women: "ผู้หญิง",
     unisex: "ไม่จำกัดเพศ",
-    kids: "เด็ก",
     unitLabel: "หน่วยวัด",
     centimeters: "เซนติเมตร (cm)",
     inches: "นิ้ว (in)",
@@ -50,6 +50,7 @@ const translations = {
     ocrUsed: fields => `อ่านได้ ${fields} ระบบใช้เฉพาะตัวเลขนี้`,
     ocrAmbiguous: fields => `${fields} มีหลายค่าในรูป จึงไม่ใช้ช่องนั้น`,
     ocrBadImage: "อ่านรูปนี้ไม่ได้ ลองรูปที่ตัวเลขชัดกว่านี้",
+    ocrBusy: "อ่านรูปถี่เกินไป รอประมาณหนึ่งนาทีแล้วลองใหม่",
     ocrTooBig: "รูปต้องมีขนาดไม่เกิน 4 MB",
     ocrMissing: "เครื่องนี้ยังไม่มีโปรแกรมอ่านตัวอักษรในรูป",
     howToMeasure: "วิธีวัด",
@@ -287,7 +288,7 @@ const translations = {
     footerTemplate: "เทมเพลต",
     brandLogoDisclaimer: "โลโก้และเครื่องหมายการค้าเป็นของเจ้าของแต่ละแบรนด์ ใช้เพื่อระบุตัวตนเท่านั้น ไม่ได้เป็นการรับรอง",
     converterHeading: "แปลงไซต์รองเท้า",
-    converterIntro: "เลือกภูมิภาคและไซต์ต้นทาง ผลเทียบจะแสดงในการ์ดด้านขวา",
+    converterIntro: "เลือกภูมิภาคและไซต์ต้นทาง ผลเทียบจะแสดงในการ์ดด้านล่าง",
     convertRegionLabel: "ภูมิภาคต้นทาง",
     convertSizeLabel: "ไซต์ต้นทาง",
     convertPrivacy: "การเทียบนี้ใช้ค่ามาตรฐานทั่วไป และค่าของแต่ละแบรนด์อาจต่างออกไป",
@@ -333,6 +334,9 @@ const translations = {
     errorKnownSize: "ไม่พบไซส์นี้ในตารางของแบรนด์ที่ใส่ได้",
     errorFootLength: "ความยาวเท้าต้องอยู่ระหว่าง 10–40 เซนติเมตร",
     errorHeight: "ส่วนสูงต้องอยู่ระหว่าง 50–250 เซนติเมตร",
+    errorSizeRange: "ไซส์ต้นทางอยู่นอกช่วง ตรวจภูมิภาคและหน่วยอีกครั้ง (KR และ CN ใช้ มม.)",
+    errorBodyRange: "รอบอก เอว และสะโพกต้องอยู่ระหว่าง 40–200 ซม.",
+    errorPositive: "สัดส่วนต้องเป็นตัวเลขที่มากกว่า 0",
     errorNumeric: "กรุณากรอกตัวเลขสำหรับไซต์",
     insufficientMeasurements: "ข้อมูลที่มีไม่พอสำหรับเทียบไซซ์ ลองเพิ่มสัดส่วนตามคู่มือหรือเลือกแบรนด์ที่มีตารางละเอียดขึ้น",
     outsideChart: "ไม่พบไซซ์ใกล้เคียงในตารางนี้ ลองตรวจหน่วยวัดหรือเลือกแบรนด์อื่น",
@@ -351,6 +355,7 @@ const translations = {
     productTypes: "Clothing and shoes",
     categoryTabsLabel: "Choose a product category",
     clothingTab: "Clothing",
+    shoes: "Shoes",
     shoesTab: "Shoes",
     convertTab: "Convert shoe sizes",
     clothingCategoryLabel: "Clothing type",
@@ -361,7 +366,6 @@ const translations = {
     men: "Men",
     women: "Women",
     unisex: "Unisex",
-    kids: "Kids",
     unitLabel: "Measurement unit",
     centimeters: "Centimeters (cm)",
     inches: "Inches (in)",
@@ -393,6 +397,7 @@ const translations = {
     ocrUsed: fields => `Read ${fields}. Only these numbers are used.`,
     ocrAmbiguous: fields => `${fields} appeared more than once, so those fields were left out.`,
     ocrBadImage: "This photo could not be read. Try a sharper picture of the numbers.",
+    ocrBusy: "Too many image reads. Wait about a minute and try again.",
     ocrTooBig: "The photo must be 4 MB or smaller.",
     ocrMissing: "This computer has no program that can read text in a photo.",
     howToMeasure: "How to measure",
@@ -630,7 +635,7 @@ const translations = {
     footerTemplate: "Template",
     brandLogoDisclaimer: "Brand logos and trademarks belong to their owners and are shown for identification only; no endorsement is implied.",
     converterHeading: "Convert shoe sizes",
-    converterIntro: "Choose the source region and size. The equivalents appear on the card to the right.",
+    converterIntro: "Choose the source region and size. The equivalents appear on the card below.",
     convertRegionLabel: "Source region",
     convertSizeLabel: "Starting size",
     convertPrivacy: "This comparison uses a general standard. A brand's own chart may differ.",
@@ -676,6 +681,9 @@ const translations = {
     errorKnownSize: "That size is not on the chart for the brand you already wear.",
     errorFootLength: "Foot length must be between 10 and 40 centimeters.",
     errorHeight: "Height must be between 50 and 250 centimeters.",
+    errorSizeRange: "That size is out of range. Check the region and unit (KR and CN use mm).",
+    errorBodyRange: "Chest, waist and hip must be between 40 and 200 cm.",
+    errorPositive: "Measurements must be numbers above 0.",
     errorNumeric: "Enter a number for the size.",
     insufficientMeasurements: "Too few measurements match this chart. Add measurements from the guide or try a brand with a more detailed chart.",
     outsideChart: "No close size in this chart. Check the measurement units or try another brand.",
@@ -1232,6 +1240,12 @@ document.querySelector("#clothing-category").addEventListener("change", event =>
   if (categoryInput.value !== "shoes") categoryInput.value = event.target.value;
 });
 
+// Each region counts in its own unit, so a number cannot carry over between them.
+const CONVERT_DEFAULT_SIZES = {US: "9", UK: "8", EU: "40", JP: "25", KR: "250", CN: "250"};
+document.querySelector("#convert-region").addEventListener("change", event => {
+  document.querySelector("#convert-size").value = CONVERT_DEFAULT_SIZES[event.target.value];
+});
+
 unit.addEventListener("change", () => {
   const newUnit = unit.value;
   document.querySelectorAll("input[data-measure]").forEach(input => {
@@ -1264,6 +1278,7 @@ document.querySelector("#ocr-file")?.addEventListener("change", async event => {
     if (!response.ok) {
       const errors = {
         "Image must be 4 MB or smaller": "ocrTooBig",
+        "Too many image reads": "ocrBusy",
         "Could not read image": "ocrBadImage",
         "Measurement reader is not installed": "ocrMissing",
       };
@@ -1271,15 +1286,12 @@ document.querySelector("#ocr-file")?.addEventListener("change", async event => {
       return;
     }
     const active = currentCategory() === "shoes" ? ["foot_length"] : ["height", "chest", "waist", "hip"];
+    unit.value = "cm";
+    unit.dispatchEvent(new Event("change"));
     for (const key of active) {
       const input = document.querySelector(`[data-measure="${key}"]`);
       if (input) input.value = "";
     }
-    unit.value = "cm";
-    selectedUnit = "cm";
-    document.querySelectorAll(".unit-label").forEach(label => {
-      label.textContent = "(cm)";
-    });
     const used = [];
     for (const key of active) {
       const value = result.measurements_cm?.[key];
@@ -1402,6 +1414,10 @@ function localizedError(error) {
     "Foot length must be between 10 and 40 cm": "errorFootLength",
     "Height must be between 50 and 250 cm": "errorHeight",
     "Size must be numeric": "errorNumeric",
+    "Size is out of range": "errorSizeRange",
+    "Chest, waist and hip must be between 40 and 200 cm": "errorBodyRange",
+    "Measurements must be positive finite numbers": "errorPositive",
+    "Measurement out of range": "errorPositive",
   };
   return errorKeys[error] ? t(errorKeys[error]) : error;
 }
@@ -1515,19 +1531,30 @@ function renderResult(result, shouldScroll = true) {
     return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
   };
   const formatRange = range => `${formatCm(range.min)}–${formatCm(range.max)}`;
+  const measureOrder = ["height", "chest", "waist", "hip", "foot_length"];
+  const measureKeys = [];
+  for (const item of result.published_sizes || []) {
+    const keys = Object.keys(item.measures);
+    for (const key of [...measureOrder, ...keys]) {
+      if (item.measures[key] && !measureKeys.includes(key)) measureKeys.push(key);
+    }
+  }
   const publishedRows = (result.published_sizes || []).map(item => {
-    const cells = Object.entries(item.measures).map(([key, range]) => {
-      const label = t(DEFAULT_FIELD_LABEL_KEYS[key] || key);
-      return `${escapeHtml(label)} ${escapeHtml(formatRange(range))}`;
-    }).join(", ");
     const marked = pointed && item.size === best.size;
     const badge = marked
       ? ` <span class="badge bg-primary-lt text-primary">${escapeHtml(t("thisRow"))}</span>`
       : "";
-    return `<tr${marked ? ' class="table-active"' : ""}><td>${escapeHtml(item.size)}${badge}</td><td>${cells}</td></tr>`;
+    const ranges = measureKeys.map(key => {
+      const range = item.measures[key];
+      return `<td class="text-end">${range ? escapeHtml(formatRange(range)) : "—"}</td>`;
+    }).join("");
+    return `<tr${marked ? ' class="table-active"' : ""}><th scope="row">${escapeHtml(item.size)}${badge}</th>${ranges}</tr>`;
   }).join("");
+  const publishedHead = measureKeys.map(key =>
+    `<th scope="col" class="text-end">${escapeHtml(t(DEFAULT_FIELD_LABEL_KEYS[key] || key))}</th>`
+  ).join("");
   const publishedTable = publishedRows
-    ? `<div class="table-responsive mb-3"><table class="table table-sm table-vcenter card-table"><thead><tr><th>${escapeHtml(t("publishedSizeColumn"))}</th><th>${escapeHtml(t("publishedRangeHeading"))}</th></tr></thead><tbody>${publishedRows}</tbody></table></div>`
+    ? `<p class="text-secondary small mb-2">${escapeHtml(t("publishedRangeHeading"))}</p><div class="size-chart-scroll mb-3"><table class="table table-vcenter card-table size-chart"><thead><tr><th scope="col">${escapeHtml(t("publishedSizeColumn"))}</th>${publishedHead}</tr></thead><tbody>${publishedRows}</tbody></table></div>`
     : "";
   const edgeLine = edge => {
     const label = t(DEFAULT_FIELD_LABEL_KEYS[edge.key] || edge.key);
@@ -1569,13 +1596,13 @@ function renderResult(result, shouldScroll = true) {
     : "";
   const comparisonRows = comparison.map(item => {
     const label = t(DEFAULT_FIELD_LABEL_KEYS[item.key] || item.key);
-    return `<tr><td>${escapeHtml(label)}</td><td>${escapeHtml(formatRange(item.worn))}</td><td>${escapeHtml(formatRange(item.suggested))}</td></tr>`;
+    return `<tr><th scope="row">${escapeHtml(label)}</th><td class="text-end">${escapeHtml(formatRange(item.worn))}</td><td class="text-end">${escapeHtml(formatRange(item.suggested))}</td></tr>`;
   }).join("");
   const comparisonTable = comparisonRows
-    ? `<div class="table-responsive mb-3"><table class="table table-sm table-vcenter card-table">
-        <thead><tr><th></th><th>${escapeHtml(result.known_fit.brand)} ${escapeHtml(result.known_fit.size)}</th><th>${escapeHtml(result.brand)} ${escapeHtml(bestSize)}</th></tr></thead>
+    ? `<div class="size-chart-scroll mb-2"><table class="table table-vcenter card-table size-chart">
+        <thead><tr><th></th><th class="text-end">${escapeHtml(result.known_fit.brand)} ${escapeHtml(result.known_fit.size)}</th><th class="text-end">${escapeHtml(result.brand)} ${escapeHtml(bestSize)}</th></tr></thead>
         <tbody>${comparisonRows}</tbody>
-      </table><p class="text-secondary small mb-0">${escapeHtml(t("knownCompareCaption"))}</p></div>`
+      </table></div><p class="text-secondary small mb-3">${escapeHtml(t("knownCompareCaption"))}</p>`
     : "";
   const brandInitial = escapeHtml(String(result.brand).trim().charAt(0).toUpperCase());
   const brandLogo = result.brand_logo_url
@@ -1600,6 +1627,10 @@ function renderResult(result, shouldScroll = true) {
       ${sourceUrl && !isSample ? `<br><a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("openSource"))}</a>` : ""}</p>
   `;
   bindBrandLogoFallbacks(content);
+  content.querySelectorAll(".size-chart-scroll").forEach(chartScroll => {
+    const activeRow = chartScroll.querySelector("tr.table-active");
+    if (activeRow) chartScroll.scrollTop = activeRow.offsetTop - chartScroll.clientHeight / 2;
+  });
   content.querySelectorAll("[data-more-measure]").forEach(input => {
     input.addEventListener("keydown", event => {
       if (event.key === "Enter") {
@@ -1650,6 +1681,11 @@ async function submitConversion(submit) {
     lastConversion = result;
     lastConversionMeta = {region, size, gender};
     renderConversion(result);
+  } catch {
+    lastConversion = null;
+    lastConversionMeta = null;
+    document.querySelector("#result-content").innerHTML =
+      `<div class="alert alert-danger mb-0">${escapeHtml(t("compareFailed"))}</div>`;
   } finally {
     submit.disabled = false;
     submit.removeAttribute("aria-busy");
@@ -1730,8 +1766,9 @@ function initCollapsiblePanel(panelId, toggleId, storageKey, {defaultOpen = fals
 
   const stored = storageKey ? localStorage.getItem(storageKey) : null;
   const shouldOpen = stored === "1" || (defaultOpen && stored !== "0");
-  if (shouldOpen && window.bootstrap?.Collapse) {
-    bootstrap.Collapse.getOrCreateInstance(panel, {toggle: false}).show();
+  const Collapse = window.tabler?.bootstrap?.Collapse;
+  if (shouldOpen && Collapse) {
+    Collapse.getOrCreateInstance(panel, {toggle: false}).show();
   }
   syncToggle();
 
