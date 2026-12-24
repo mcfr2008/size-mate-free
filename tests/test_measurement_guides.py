@@ -32,3 +32,8 @@ def test_resolve_how_to_measure_url_nike_women_tops():
         brand_name="Nike", category="tops", gender="women"
     )
     assert "womens-tops-alpha" in url
+
+def test_nike_slot_without_a_guide_page_has_no_link():
+    from app.measurement_guides import resolve_how_to_measure_url
+
+    assert resolve_how_to_measure_url(brand_name="Nike", category="dress", gender="men") is None
