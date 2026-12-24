@@ -44,9 +44,25 @@ BRAND_LOGOS = {
 }
 
 
+def _retire_replaced_charts(specs, brands) -> None:
+    """Draft official charts the importer no longer lists, such as a moved URL."""
+    current = {
+        (brands[s.brand].pk, s.category, s.gender, s.region, s.source_url)
+        for s in specs
+        if s.brand in brands
+    }
+    for chart in SizeChart.objects.filter(source_type="official", status="verified"):
+        key = (chart.brand_id, chart.category, chart.gender, chart.region, chart.source_url)
+        if key not in current:
+            chart.status = "draft"
+            chart.save(update_fields=["status"])
+
+
 def upsert_official_charts() -> None:
     brands = {brand.name: brand for brand in Brand.objects.all()}
-    for spec in official_charts():
+    specs = official_charts()
+    _retire_replaced_charts(specs, brands)
+    for spec in specs:
         brand = brands.get(spec.brand)
         if brand is None:
             continue

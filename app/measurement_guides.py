@@ -104,17 +104,19 @@ def resolve_how_to_measure_url(*, brand_name: str, category: str, gender: str) -
     slot = (category, gender)
     nike: dict[tuple[str, str], str] = {
         ("tops", "women"): "https://www.nike.com/size-fit/womens-tops-alpha",
-        ("tops", "men"): "https://www.nike.com/size-fit/mens-tops-alpha",
-        ("tops", "unisex"): "https://www.nike.com/size-fit/mens-tops-alpha",
+        ("tops", "men"): "https://www.nike.com/size-fit/mens_tops_alpha",
+        ("tops", "unisex"): "https://www.nike.com/size-fit/mens_tops_alpha",
         ("pants", "women"): "https://www.nike.com/size-fit/womens-bottoms-alpha",
-        ("pants", "men"): "https://www.nike.com/size-fit/mens-bottoms-alpha",
+        ("pants", "men"): "https://www.nike.com/size-fit/mens_bottoms_alpha",
         ("dress", "women"): "https://www.nike.com/size-fit/womens-skirt-dress",
         ("shoes", "men"): "https://www.nike.com/size-fit/mens-footwear",
         ("shoes", "women"): "https://www.nike.com/size-fit/womens-footwear",
-        ("shoes", "unisex"): "https://www.nike.com/size-fit/unisex-shoes",
+        ("shoes", "unisex"): "https://www.nike.com/size-fit/mens-footwear",
     }
     if brand_name in {"Nike", "Jordan"}:
-        return nike.get(slot) or "https://www.nike.com/size-fit"
+        # A slot without its own page borrows the guide for the same category.
+        by_category = {"tops": ("tops", "men"), "pants": ("pants", "men"), "dress": ("dress", "women")}
+        return nike.get(slot) or nike.get(by_category.get(category, ("shoes", "men")))
 
     static: dict[str, str] = {
         "Uniqlo": "https://www.uniqlo.com/th/en/special-feature/measurement",

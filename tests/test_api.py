@@ -141,7 +141,7 @@ def test_home_page_shows_research_progress_separately_from_app_charts(client):
     assert f"{len(BRAND_NAMES)}/{len(BRAND_NAMES)}" in _text(response)
     assert 'data-i18n="partialSampleNote"' in _text(response)
     assert "https://www.nike.com/size-fit/womens-tops-alpha" in _text(response)
-    assert "https://www.nike.com/size-fit/mens-tops-alpha" in _text(response)
+    assert "https://www.nike.com/size-fit/mens_tops_alpha" in _text(response)
     assert "https://www.levi.com/US/en_US/info/sizeguide" in _text(response)
     assert "https://www.zara.com/th/en/long-satin-dress-p07871061.html" in _text(response)
     assert "https://www.zara.com/th/en/help-center/MySize" in _text(response)
@@ -507,7 +507,7 @@ def test_recommend_uses_official_chart_for_matching_gender(client):
     })
     assert men.status_code == 200
     assert _json(men)["recommendations"][0]["size"] == "M"
-    assert _json(men)["chart_source"]["url"] == "https://www.nike.com/size-fit/mens-tops-alpha"
+    assert _json(men)["chart_source"]["url"] == "https://www.nike.com/size-fit/mens_tops_alpha"
 
     shoes = _post_json(client, "/api/v1/recommend", {
         "gender": "men",
@@ -837,3 +837,25 @@ def test_garment_flat_still_matches_when_ease_is_unstated(client):
     assert body["printed_edges"] == [
         {"key": "chest", "position": "exact", "ease_cm": 0.0, "fit_shift_cm": 0.0}
     ]
+
+
+def test_seed_retires_a_chart_whose_source_url_moved(client):
+    from sizemate.seed import seed_database
+
+    current = SizeChart.objects.get(brand__name="Nike", category="tops", gender="men", status="verified")
+    old = SizeChart.objects.create(
+        brand=current.brand,
+        category="tops",
+        gender="men",
+        region="US",
+        measurement_type="body",
+        source_type="official",
+        source_url="https://www.nike.com/size-fit/mens-tops-alpha",
+        effective_date=current.effective_date,
+        status="verified",
+        priority=100,
+    )
+    seed_database()
+    old.refresh_from_db()
+    assert old.status == "draft"
+    assert SizeChart.objects.get(pk=current.pk).status == "verified"

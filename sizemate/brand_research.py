@@ -130,12 +130,12 @@ BRAND_RESEARCH = {
             {
                 "label_key": "researchNikeMenTopsSource",
                 "label_th": "เสื้อผู้ชาย — US",
-                "url": "https://www.nike.com/size-fit/mens-tops-alpha",
+                "url": "https://www.nike.com/size-fit/mens_tops_alpha",
             },
             {
                 "label_key": "researchNikeMenPantsSource",
                 "label_th": "กางเกงผู้ชาย — US",
-                "url": "https://www.nike.com/size-fit/mens-bottoms-alpha",
+                "url": "https://www.nike.com/size-fit/mens_bottoms_alpha",
             },
             {
                 "label_key": "researchNikeWomenPantsSource",

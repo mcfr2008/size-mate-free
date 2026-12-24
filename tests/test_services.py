@@ -38,3 +38,15 @@ def test_nike_shoes_use_printed_foot_length_not_box_size():
     assert rows["men"]["US 22"] == 37.31
     assert rows["women"]["US 3.5"] == 20.8
     assert "US 17" in rows["women"] and "US 17.5" not in rows["women"]
+
+
+def test_nike_women_tops_match_the_dress_table():
+    from app.official_charts import official_charts
+
+    rows = {
+        chart.category: chart.rows
+        for chart in official_charts()
+        if chart.brand == "Nike" and chart.gender == "women" and chart.category in ("tops", "dress")
+    }
+    assert rows["tops"] == rows["dress"]
+    assert rows["tops"][0][1][0] == ("chest", 69.85, 74.93)  # XXS bust 27.5-29.5 in

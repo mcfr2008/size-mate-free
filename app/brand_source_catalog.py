@@ -52,8 +52,8 @@ _RAW_BRAND_SOURCE_CATALOG: dict[str, list[CatalogRow]] = {
         (
             ("tops", "women", "US", "https://www.nike.com/size-fit/womens-tops-alpha"),
             ("tops", "women", "UK", "https://www.nike.com/gb/size-fit/womens-tops-alpha"),
-            ("tops", "men", "US", "https://www.nike.com/size-fit/mens-tops-alpha"),
-            ("pants", "men", "US", "https://www.nike.com/size-fit/mens-bottoms-alpha"),
+            ("tops", "men", "US", "https://www.nike.com/size-fit/mens_tops_alpha"),
+            ("pants", "men", "US", "https://www.nike.com/size-fit/mens_bottoms_alpha"),
             ("pants", "women", "US", "https://www.nike.com/size-fit/womens-bottoms-alpha"),
             ("dress", "women", "US", "https://www.nike.com/size-fit/womens-skirt-dress"),
             ("shoes", "men", "US", "https://www.nike.com/size-fit/mens-footwear"),
