@@ -1766,8 +1766,9 @@ function initCollapsiblePanel(panelId, toggleId, storageKey, {defaultOpen = fals
 
   const stored = storageKey ? localStorage.getItem(storageKey) : null;
   const shouldOpen = stored === "1" || (defaultOpen && stored !== "0");
-  if (shouldOpen && window.bootstrap?.Collapse) {
-    bootstrap.Collapse.getOrCreateInstance(panel, {toggle: false}).show();
+  const Collapse = window.tabler?.bootstrap?.Collapse;
+  if (shouldOpen && Collapse) {
+    Collapse.getOrCreateInstance(panel, {toggle: false}).show();
   }
   syncToggle();
 

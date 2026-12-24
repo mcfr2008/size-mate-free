@@ -81,6 +81,24 @@ Press `Ctrl+C` in the terminal to stop.
 
 Copy `.env.example` to `.env` (optional in dev). For production set `DJANGO_DEBUG=0` plus `DJANGO_SECRET_KEY` and `DJANGO_ALLOWED_HOSTS`.
 
+### Run with Docker
+
+The image serves with `gunicorn`, has `DEBUG` off and includes Tesseract (Thai/English) for reading photos. Pass a secret key and host names at run time.
+
+```bash
+docker build -t sizemate .
+docker run -p 8000:8000 \
+  -e DJANGO_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(50))')" \
+  -e DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1 \
+  sizemate
+```
+
+Set `DJANGO_SECURE_SSL_REDIRECT=1` and `DJANGO_SECURE_HSTS_SECONDS` only once the site is served over HTTPS alone (browsers remember HSTS).
+
+Photo reading is limited to 10 per minute per IP, counted per worker. Behind a reverse proxy all users may share one IP, so limit at the proxy instead.
+
+To run with `DEBUG=0` outside Docker, run `python manage.py collectstatic` first.
+
 <a id="web"></a>
 
 ## 🌐 Web UI
