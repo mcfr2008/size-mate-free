@@ -671,7 +671,7 @@ def test_recommend_rejects_invalid_input(client, invalid):
 
 @pytest.mark.parametrize(("measurements", "reason"), [
     ({"height": 170}, "insufficient_measurements"),
-    ({"chest": 250}, "outside_chart"),
+    ({"chest": 199}, "outside_chart"),
 ])
 def test_no_match_does_not_suggest_first_size(client, measurements, reason):
     response = _post_json(client, "/api/v1/recommend", {

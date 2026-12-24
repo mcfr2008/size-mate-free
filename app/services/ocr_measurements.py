@@ -10,6 +10,11 @@ _LABELS = (
     ("hip", ("hip", "hips", "รอบสะโพก")),
     ("height", ("height", "ส่วนสูง")),
 )
+# Short labels that sit inside other words ("shipping", "robust"). Longer ones
+# stay loose, because OCR often doubles a letter, as in "Cchest".
+_MAX_PIXELS = 25_000_000
+_OCR_TIMEOUT_SECONDS = 20
+_WHOLE_WORD_LABELS = {"hip", "hips", "bust"}
 _RANGES = {
     "chest": (40, 200),
     "waist": (40, 200),
@@ -18,7 +23,10 @@ _RANGES = {
     "foot_length": (10, 40),
 }
 _NUMBER = r"(\d{1,3}(?:[.,]\d)?)"
-_UNIT = r"(\s*(?:cm|mm|in|inch|inches|นิ้ว|มม\.?))?"
+_UNIT_WORDS = r"cm|mm|inches|inch|in(?![a-z])|นิ้ว|มม\.?"
+_UNIT = r"(\s*(?:" + _UNIT_WORDS + r"""|["″”“]|''))?"""
+# A unit written between the label and the number, as in "Chest (in) 36".
+_HEADER_UNIT = re.compile(r"(?<![a-z])(cm|mm|inches|inch|in)(?![a-z])|นิ้ว|มม", re.IGNORECASE)
 
 
 class OcrUnavailable(RuntimeError):
@@ -36,15 +44,20 @@ def parse_measurements(text: str) -> dict:
     for key, labels in _LABELS:
         for label in labels:
             flags = re.IGNORECASE if label.isascii() else 0
+            word = re.escape(label)
+            if label in _WHOLE_WORD_LABELS:
+                word = rf"(?<![a-z]){word}(?![a-z])"
             pattern = re.compile(
-                re.escape(label) + r"[^\d\n]{0,16}" + _NUMBER + r"(?:\s*[-–—~]\s*" + _NUMBER + r")?" + _UNIT,
+                word + r"([^\d\n]{0,16})" + _NUMBER + _UNIT + r"(?:\s*[-–—~]\s*" + _NUMBER + _UNIT + r")?",
                 flags,
             )
             for match in pattern.finditer(text):
-                if match.group(2):
+                gap, number, unit, range_end = match.group(1, 2, 3, 4)
+                if range_end:
                     ambiguous.add(key)
                     continue
-                centimetres = _to_cm(match.group(1), match.group(3) or "")
+                header = _HEADER_UNIT.search(gap)
+                centimetres = _to_cm(number, unit or (header.group(0) if header else ""))
                 low, high = _RANGES[key]
                 if centimetres is None or not low <= centimetres <= high:
                     continue
@@ -68,17 +81,22 @@ def read_image_text(content: bytes) -> str:
         raise OcrUnavailable("Measurement reader is not installed") from exc
     try:
         image = Image.open(BytesIO(content))
+        # A small file can declare a huge picture; check before decoding it.
+        if image.width * image.height > _MAX_PIXELS:
+            raise ValueError("Could not read image")
         image.load()
-    except (UnidentifiedImageError, OSError) as exc:
+    except (UnidentifiedImageError, Image.DecompressionBombError, OSError) as exc:
         raise ValueError("Could not read image") from exc
     if image.mode not in ("RGB", "L"):
         image = image.convert("RGB")
     try:
         languages = set(pytesseract.get_languages(config=""))
         lang = "eng+tha" if {"eng", "tha"} <= languages else "eng"
-        return pytesseract.image_to_string(image, lang=lang)
+        return pytesseract.image_to_string(image, lang=lang, timeout=_OCR_TIMEOUT_SECONDS)
     except pytesseract.TesseractNotFoundError as exc:
         raise OcrUnavailable("Measurement reader is not installed") from exc
+    except RuntimeError as exc:  # timeout, or Tesseract failed on this image
+        raise ValueError("Could not read image") from exc
 
 
 def _to_cm(raw: str, unit: str) -> float | None:
@@ -87,7 +105,7 @@ def _to_cm(raw: str, unit: str) -> float | None:
     except ValueError:
         return None
     unit = unit.strip().lower().rstrip(".")
-    if unit in {"in", "inch", "inches", "นิ้ว"}:
+    if unit in {"in", "inch", "inches", "นิ้ว", '"', "″", "”", "“", "''"}:
         value *= 2.54
     elif unit in {"mm", "มม"}:
         value /= 10
