@@ -23,3 +23,18 @@ def test_shoe_conversion_uses_realistic_region_sizes():
     assert converted["US Women"] == "9"
     assert converted["EU"] == "40"
     assert converted["JP/CM"] == "25.0"
+
+
+def test_nike_shoes_use_printed_foot_length_not_box_size():
+    from app.official_charts import official_charts
+
+    rows = {
+        chart.gender: {label: measures[0][1] for label, measures in chart.rows}
+        for chart in official_charts()
+        if chart.brand == "Nike" and chart.category == "shoes"
+    }
+    assert rows["men"]["US 7"] == 24.61  # 9 11/16 in; the box says 25
+    assert rows["men"]["US 4.5"] != rows["men"]["US 5"]
+    assert rows["men"]["US 22"] == 37.31
+    assert rows["women"]["US 3.5"] == 20.8
+    assert "US 17" in rows["women"] and "US 17.5" not in rows["women"]

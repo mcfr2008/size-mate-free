@@ -5,6 +5,7 @@ and tables that do not state a unit stay out of this list.
 """
 
 from dataclasses import dataclass
+from fractions import Fraction
 
 from app.shoe_sources import GAP_JP, GU_HIGH_TOP, GU_OXFORD, MUJI_US
 from app.thai_sources import NANYANG_KHYA, WARRIX_CHEER
@@ -229,8 +230,16 @@ def _nike_inch_body(
     return tuple(rows)
 
 
-def _nike_shoe_chart(gender: str, region: str, url: str, pairs: tuple[tuple[float, float], ...]) -> OfficialChart:
-    rows = tuple(_point(f"US {_label(us_size)}", cm) for us_size, cm in pairs)
+def _mixed_inches(text: str) -> float:
+    """Read a printed length such as "9 11/16"."""
+    return float(sum(Fraction(part) for part in text.split()))
+
+
+def _nike_shoe_chart(gender: str, region: str, url: str, lengths: tuple[str, ...]) -> OfficialChart:
+    rows = tuple(
+        _point(f"US {_label(3.5 + step / 2)}", _inches_point(_mixed_inches(length))[0])
+        for step, length in enumerate(lengths)
+    )
     return OfficialChart("Nike", "shoes", gender, region, url, rows)
 
 
@@ -286,86 +295,21 @@ def _nike_extra_charts() -> list[OfficialChart]:
     ),
     include_chest=False,
   )
-  men_shoe_pairs = (
-    (3.5, 22.5),
-    (4, 23),
-    (4.5, 23.5),
-    (5, 23.5),
-    (5.5, 24),
-    (6, 24),
-    (6.5, 24.5),
-    (7, 25),
-    (7.5, 25.5),
-    (8, 26),
-    (8.5, 26.5),
-    (9, 27),
-    (9.5, 27.5),
-    (10, 28),
-    (10.5, 28.5),
-    (11, 29),
-    (11.5, 29.5),
-    (12, 30),
-    (12.5, 30.5),
-    (13, 31),
-    (13.5, 31.5),
-    (14, 32),
-    (14.5, 32.5),
-    (15, 33),
-    (15.5, 33.5),
-    (16, 34),
-    (16.5, 34.5),
-    (17, 35),
-    (17.5, 35.5),
-    (18, 36),
-    (18.5, 36.5),
-    (19, 37),
-    (19.5, 37.5),
-    (20, 38),
-    (20.5, 38.5),
-    (21, 39),
-    (21.5, 39.5),
-    (22, 40),
+  # Foot length as printed, in inches. The CM/JP row is the shoe box size, which
+  # Nike says is not foot length. Sizes start at US 3.5 in half steps.
+  men_foot_lengths = (
+    "8 1/2", "8 11/16", "8 13/16", "9", "9 3/16", "9 5/16", "9 1/2", "9 11/16",
+    "9 13/16", "10", "10 3/16", "10 5/16", "10 1/2", "10 11/16", "10 13/16", "11",
+    "11 3/16", "11 5/16", "11 1/2", "11 11/16", "11 13/16", "12", "12 3/16", "12 5/16",
+    "12 1/2", "12 11/16", "12 13/16", "13", "13 3/16", "13 5/16", "13 1/2", "13 11/16",
+    "13 13/16", "14", "14 3/16", "14 5/16", "14 1/2", "14 11/16",
   )
-  women_shoe_pairs = (
-    (3.5, 21),
-    (4, 21),
-    (4.5, 21.5),
-    (5, 22),
-    (5.5, 22.5),
-    (6, 23),
-    (6.5, 23.5),
-    (7, 24),
-    (7.5, 24.5),
-    (8, 25),
-    (8.5, 25.5),
-    (9, 26),
-    (9.5, 26.5),
-    (10, 27),
-    (10.5, 27.5),
-    (11, 28),
-    (11.5, 28.5),
-    (12, 29),
-    (12.5, 29.5),
-    (13, 30),
-    (13.5, 30.5),
-    (14, 31),
-    (14.5, 31.5),
-    (15, 32),
-    (15.5, 32.5),
-    (16, 33),
-    (16.5, 33.5),
-    (17, 34),
-    (17.5, 34.5),
-    (18, 35),
-    (18.5, 35.5),
-    (19, 36),
-    (19.5, 36.5),
-    (20, 37),
-    (20.5, 37.5),
-    (21, 38),
-    (21.5, 38.5),
-    (22, 39),
-    (22.5, 39.5),
+  # Nike prints no foot length above US 17 for women, so those sizes stay out.
+  women_foot_lengths = (
+    "8 3/16", "8 5/16", "8 1/2", "8 11/16", "8 13/16", "9", "9 3/16", "9 5/16",
+    "9 1/2", "9 11/16", "9 13/16", "10", "10 3/16", "10 5/16", "10 1/2", "10 11/16",
+    "10 13/16", "11", "11 3/16", "11 5/16", "11 1/2", "11 11/16", "11 13/16", "12",
+    "12 3/16", "12 5/16", "12 1/2", "12 11/16",
   )
   women_dress_url = "https://www.nike.com/size-fit/womens-skirt-dress"
   women_dress = _nike_inch_body(
@@ -390,8 +334,8 @@ def _nike_extra_charts() -> list[OfficialChart]:
     OfficialChart("Nike", "pants", "men", "US", men_pants_url, men_pants),
     OfficialChart("Nike", "pants", "women", "US", women_pants_url, women_pants),
     OfficialChart("Nike", "dress", "women", "US", women_dress_url, women_dress),
-    _nike_shoe_chart("men", "US", men_shoes_url, men_shoe_pairs),
-    _nike_shoe_chart("women", "US", women_shoes_url, women_shoe_pairs),
+    _nike_shoe_chart("men", "US", men_shoes_url, men_foot_lengths),
+    _nike_shoe_chart("women", "US", women_shoes_url, women_foot_lengths),
   ]
 
 
