@@ -334,7 +334,7 @@ const translations = {
     errorKnownSize: "ไม่พบไซส์นี้ในตารางของแบรนด์ที่ใส่ได้",
     errorFootLength: "ความยาวเท้าต้องอยู่ระหว่าง 10–40 เซนติเมตร",
     errorHeight: "ส่วนสูงต้องอยู่ระหว่าง 50–250 เซนติเมตร",
-    errorSizeRange: "ไซส์ต้นทางอยู่นอกช่วง ตรวจภูมิภาคและหน่วยอีกครั้ง (KR และ CN ใช้ มม.)",
+    errorSizeRange: "ไซส์ต้นทางอยู่นอกช่วง ตรวจภูมิภาคและหน่วยอีกครั้ง (KR ใช้ มม.)",
     errorBodyRange: "รอบอก เอว และสะโพกต้องอยู่ระหว่าง 40–200 ซม.",
     errorPositive: "สัดส่วนต้องเป็นตัวเลขที่มากกว่า 0",
     errorNumeric: "กรุณากรอกตัวเลขสำหรับไซต์",
@@ -681,7 +681,7 @@ const translations = {
     errorKnownSize: "That size is not on the chart for the brand you already wear.",
     errorFootLength: "Foot length must be between 10 and 40 centimeters.",
     errorHeight: "Height must be between 50 and 250 centimeters.",
-    errorSizeRange: "That size is out of range. Check the region and unit (KR and CN use mm).",
+    errorSizeRange: "That size is out of range. Check the region and unit (KR uses mm).",
     errorBodyRange: "Chest, waist and hip must be between 40 and 200 cm.",
     errorPositive: "Measurements must be numbers above 0.",
     errorNumeric: "Enter a number for the size.",
@@ -1241,7 +1241,7 @@ document.querySelector("#clothing-category").addEventListener("change", event =>
 });
 
 // Each region counts in its own unit, so a number cannot carry over between them.
-const CONVERT_DEFAULT_SIZES = {US: "9", UK: "8", EU: "40", JP: "25", KR: "250", CN: "250"};
+const CONVERT_DEFAULT_SIZES = {US: "9", UK: "8", EU: "40", JP: "25", KR: "250", CN: "40"};
 document.querySelector("#convert-region").addEventListener("change", event => {
   document.querySelector("#convert-size").value = CONVERT_DEFAULT_SIZES[event.target.value];
 });

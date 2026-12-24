@@ -61,7 +61,7 @@ def brand_charts(request, brand_id: int):
         brand = Brand.objects.get(pk=brand_id)
     except Brand.DoesNotExist as exc:
         raise Http404("Brand not found") from exc
-    charts = SizeChart.objects.filter(brand=brand).order_by("category", "-priority")
+    charts = SizeChart.objects.filter(brand=brand, status="verified").order_by("category", "-priority")
     return JsonResponse(
         [
             {
@@ -427,9 +427,9 @@ def convert_size(request):
             cm = (us_men + 22) / 3 * 2.54
         elif region == "UK":
             cm = (numeric + 23) / 3 * 2.54
-        elif region == "EU":
+        elif region in ("EU", "CN"):  # CN shoe labels run like EU ones
             cm = (numeric - 2) / 1.5
-        elif region in ("KR", "CN", "MONDOPOINT"):
+        elif region in ("KR", "MONDOPOINT"):
             cm = numeric / 10
         if not 10 <= cm <= 40:
             return _json_error("Size is out of range", 422)
