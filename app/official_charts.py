@@ -218,6 +218,24 @@ def _levis_charts() -> list[OfficialChart]:
     ]
 
 
+# Nike prints one women's table for tops and dresses: label, then bust, waist
+# and hip ranges in inches.
+NIKE_WOMEN_UPPER_INCHES = (
+    ("XXS", 27.5, 29.5, 21.25, 23.5, 30.5, 33),
+    ("XS", 29.5, 32.5, 23.5, 26, 33, 35.5),
+    ("S", 32.5, 35.5, 26, 29, 35.5, 38.5),
+    ("M", 35.5, 38, 29, 31.5, 38.5, 41),
+    ("L", 38, 41, 31.5, 34.5, 41, 44),
+    ("XL", 41, 44.5, 34.5, 38.5, 44, 47),
+    ("XXL", 44.5, 48.5, 38.5, 42.5, 47, 50),
+    ("0X", 44, 47, 40, 43, 48, 51),
+    ("1X", 47, 49.5, 43, 45.5, 51, 54),
+    ("2X", 49.5, 52, 45.5, 49, 54, 57),
+    ("3X", 52, 55, 49, 53, 57, 61),
+    ("4X", 55, 58, 53, 57, 61, 65),
+)
+
+
 def _nike_inch_body(
     spec: tuple[tuple[str, float, float, float, float, float, float], ...],
     *,
@@ -244,8 +262,8 @@ def _nike_shoe_chart(gender: str, region: str, url: str, lengths: tuple[str, ...
 
 
 def _nike_extra_charts() -> list[OfficialChart]:
-  men_tops_url = "https://www.nike.com/size-fit/mens-tops-alpha"
-  men_pants_url = "https://www.nike.com/size-fit/mens-bottoms-alpha"
+  men_tops_url = "https://www.nike.com/size-fit/mens_tops_alpha"
+  men_pants_url = "https://www.nike.com/size-fit/mens_bottoms_alpha"
   women_pants_url = "https://www.nike.com/size-fit/womens-bottoms-alpha"
   men_shoes_url = "https://www.nike.com/size-fit/mens-footwear"
   women_shoes_url = "https://www.nike.com/size-fit/womens-footwear"
@@ -312,23 +330,7 @@ def _nike_extra_charts() -> list[OfficialChart]:
     "12 3/16", "12 5/16", "12 1/2", "12 11/16",
   )
   women_dress_url = "https://www.nike.com/size-fit/womens-skirt-dress"
-  women_dress = _nike_inch_body(
-    (
-      ("XXS", 27.5, 29.5, 21.25, 23.5, 30.5, 33),
-      ("XS", 29.5, 32.5, 23.5, 26, 33, 35.5),
-      ("S", 32.5, 35.5, 26, 29, 35.5, 38.5),
-      ("M", 35.5, 38, 29, 31.5, 38.5, 41),
-      ("L", 38, 41, 31.5, 34.5, 41, 44),
-      ("XL", 41, 44.5, 34.5, 38.5, 44, 47),
-      ("XXL", 44.5, 48.5, 38.5, 42.5, 47, 50),
-      ("0X", 44, 47, 40, 43, 48, 51),
-      ("1X", 47, 49.5, 43, 45.5, 51, 54),
-      ("2X", 49.5, 52, 45.5, 49, 54, 57),
-      ("3X", 52, 55, 49, 53, 57, 61),
-      ("4X", 55, 58, 53, 57, 61, 65),
-    ),
-    include_chest=True,
-  )
+  women_dress = _nike_inch_body(NIKE_WOMEN_UPPER_INCHES, include_chest=True)
   return [
     OfficialChart("Nike", "tops", "men", "US", men_tops_url, men_tops),
     OfficialChart("Nike", "pants", "men", "US", men_pants_url, men_pants),
@@ -831,20 +833,7 @@ def _zara_garment_charts() -> list[OfficialChart]:
 
 
 def official_charts() -> tuple[OfficialChart, ...]:
-    nike_women_tops = (
-        _body("XXS", (70, 76), (54, 60), (78, 84)),
-        _body("XS", (76, 83), (60, 67), (84, 91)),
-        _body("S", (83, 90), (67, 74), (91, 98)),
-        _body("M", (90, 97), (74, 81), (98, 105)),
-        _body("L", (97, 104), (81, 88), (105, 112)),
-        _body("XL", (104, 114), (88, 98), (112, 120)),
-        _body("XXL", (114, 124), (98, 108), (120, 128)),
-        _body("0X", (112, 119), (101.5, 108.5), (122.5, 129.5)),
-        _body("1X", (119, 126), (108.5, 115.5), (129.5, 136.5)),
-        _body("2X", (126, 133), (115.5, 124), (136.5, 145)),
-        _body("3X", (133, 140), (124, 134), (145, 155)),
-        _body("4X", (140, 147), (134, 144), (155, 165)),
-    )
+    nike_women_tops = _nike_inch_body(NIKE_WOMEN_UPPER_INCHES, include_chest=True)
     adidas_men_tops = (
         _body("XS", (83, 86), (71, 74), (82, 85)),
         _body("S", (87, 92), (75, 80), (86, 91)),
