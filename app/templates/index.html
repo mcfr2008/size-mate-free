@@ -53,7 +53,7 @@
         <div class="page-body">
           <div class="container-xl">
             <div class="row row-cards">
-              <div class="col-lg-8">
+              <div class="col-lg-8 order-1">
                 <div class="card">
                   <div class="card-header">
                     <ul class="nav nav-tabs card-header-tabs" id="category-tabs" role="tablist" aria-label="เลือกประเภทสินค้า" data-i18n-aria="categoryTabsLabel">
@@ -363,20 +363,23 @@
                 </div>
               </div>
 
-              <div class="col-lg-4">
-                <div class="sticky-lg-top">
-                  <div class="card" id="result" aria-live="polite">
-                    <div class="card-header">
-                      <h3 class="card-title" id="result-title" data-i18n="resultHeading">ไซต์ที่แนะนำ</h3>
-                    </div>
-                    <div class="card-body" id="result-content">
-                      <div class="empty">
-                        <div class="empty-icon"><i class="ti ti-ruler-measure"></i></div>
-                        <p class="empty-title" data-i18n="resultEmpty">กรอกสัดส่วน แล้วกดดูไซต์ที่แนะนำ ผลจะอยู่บนใบนี้</p>
-                      </div>
+              <div class="col-12 order-2 order-lg-3">
+                <div class="card" id="result" aria-live="polite">
+                  <div class="card-header">
+                    <h3 class="card-title" id="result-title" data-i18n="resultHeading">ไซต์ที่แนะนำ</h3>
+                  </div>
+                  <div class="card-body" id="result-content">
+                    <div class="empty">
+                      <div class="empty-icon"><i class="ti ti-ruler-measure"></i></div>
+                      <p class="empty-title" data-i18n="resultEmpty">กรอกสัดส่วน แล้วกดดูไซต์ที่แนะนำ ผลจะอยู่บนใบนี้</p>
                     </div>
                   </div>
-                  <div class="card mt-3">
+                </div>
+              </div>
+
+              <div class="col-lg-4 order-3 order-lg-2">
+                <div class="sticky-lg-top">
+                  <div class="card">
                     <div class="card-body">
                       <div class="d-flex gap-3">
                         <span class="avatar bg-primary-lt text-primary"><i class="ti ti-bulb"></i></span>
@@ -390,7 +393,7 @@
                 </div>
               </div>
 
-              <div class="col-12">
+              <div class="col-12 order-4">
                 <div class="card sources-card">
                     <button
                       type="button"

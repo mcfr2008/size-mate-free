@@ -1515,19 +1515,30 @@ function renderResult(result, shouldScroll = true) {
     return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
   };
   const formatRange = range => `${formatCm(range.min)}–${formatCm(range.max)}`;
+  const measureOrder = ["height", "chest", "waist", "hip", "foot_length"];
+  const measureKeys = [];
+  for (const item of result.published_sizes || []) {
+    const keys = Object.keys(item.measures);
+    for (const key of [...measureOrder, ...keys]) {
+      if (item.measures[key] && !measureKeys.includes(key)) measureKeys.push(key);
+    }
+  }
   const publishedRows = (result.published_sizes || []).map(item => {
-    const cells = Object.entries(item.measures).map(([key, range]) => {
-      const label = t(DEFAULT_FIELD_LABEL_KEYS[key] || key);
-      return `${escapeHtml(label)} ${escapeHtml(formatRange(range))}`;
-    }).join(", ");
     const marked = pointed && item.size === best.size;
     const badge = marked
       ? ` <span class="badge bg-primary-lt text-primary">${escapeHtml(t("thisRow"))}</span>`
       : "";
-    return `<tr${marked ? ' class="table-active"' : ""}><td>${escapeHtml(item.size)}${badge}</td><td>${cells}</td></tr>`;
+    const ranges = measureKeys.map(key => {
+      const range = item.measures[key];
+      return `<td class="text-end">${range ? escapeHtml(formatRange(range)) : "—"}</td>`;
+    }).join("");
+    return `<tr${marked ? ' class="table-active"' : ""}><th scope="row">${escapeHtml(item.size)}${badge}</th>${ranges}</tr>`;
   }).join("");
+  const publishedHead = measureKeys.map(key =>
+    `<th scope="col" class="text-end">${escapeHtml(t(DEFAULT_FIELD_LABEL_KEYS[key] || key))}</th>`
+  ).join("");
   const publishedTable = publishedRows
-    ? `<div class="table-responsive mb-3"><table class="table table-sm table-vcenter card-table"><thead><tr><th>${escapeHtml(t("publishedSizeColumn"))}</th><th>${escapeHtml(t("publishedRangeHeading"))}</th></tr></thead><tbody>${publishedRows}</tbody></table></div>`
+    ? `<p class="text-secondary small mb-2">${escapeHtml(t("publishedRangeHeading"))}</p><div class="size-chart-scroll mb-3"><table class="table table-vcenter card-table size-chart"><thead><tr><th scope="col">${escapeHtml(t("publishedSizeColumn"))}</th>${publishedHead}</tr></thead><tbody>${publishedRows}</tbody></table></div>`
     : "";
   const edgeLine = edge => {
     const label = t(DEFAULT_FIELD_LABEL_KEYS[edge.key] || edge.key);
@@ -1569,13 +1580,13 @@ function renderResult(result, shouldScroll = true) {
     : "";
   const comparisonRows = comparison.map(item => {
     const label = t(DEFAULT_FIELD_LABEL_KEYS[item.key] || item.key);
-    return `<tr><td>${escapeHtml(label)}</td><td>${escapeHtml(formatRange(item.worn))}</td><td>${escapeHtml(formatRange(item.suggested))}</td></tr>`;
+    return `<tr><th scope="row">${escapeHtml(label)}</th><td class="text-end">${escapeHtml(formatRange(item.worn))}</td><td class="text-end">${escapeHtml(formatRange(item.suggested))}</td></tr>`;
   }).join("");
   const comparisonTable = comparisonRows
-    ? `<div class="table-responsive mb-3"><table class="table table-sm table-vcenter card-table">
-        <thead><tr><th></th><th>${escapeHtml(result.known_fit.brand)} ${escapeHtml(result.known_fit.size)}</th><th>${escapeHtml(result.brand)} ${escapeHtml(bestSize)}</th></tr></thead>
+    ? `<div class="size-chart-scroll mb-2"><table class="table table-vcenter card-table size-chart">
+        <thead><tr><th></th><th class="text-end">${escapeHtml(result.known_fit.brand)} ${escapeHtml(result.known_fit.size)}</th><th class="text-end">${escapeHtml(result.brand)} ${escapeHtml(bestSize)}</th></tr></thead>
         <tbody>${comparisonRows}</tbody>
-      </table><p class="text-secondary small mb-0">${escapeHtml(t("knownCompareCaption"))}</p></div>`
+      </table></div><p class="text-secondary small mb-3">${escapeHtml(t("knownCompareCaption"))}</p>`
     : "";
   const brandInitial = escapeHtml(String(result.brand).trim().charAt(0).toUpperCase());
   const brandLogo = result.brand_logo_url
@@ -1600,6 +1611,10 @@ function renderResult(result, shouldScroll = true) {
       ${sourceUrl && !isSample ? `<br><a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("openSource"))}</a>` : ""}</p>
   `;
   bindBrandLogoFallbacks(content);
+  content.querySelectorAll(".size-chart-scroll").forEach(chartScroll => {
+    const activeRow = chartScroll.querySelector("tr.table-active");
+    if (activeRow) chartScroll.scrollTop = activeRow.offsetTop - chartScroll.clientHeight / 2;
+  });
   content.querySelectorAll("[data-more-measure]").forEach(input => {
     input.addEventListener("keydown", event => {
       if (event.key === "Enter") {
