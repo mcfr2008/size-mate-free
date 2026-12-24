@@ -35,7 +35,7 @@ def test_oversized_image_is_rejected(client):
 
 
 @pytest.mark.parametrize(
-    "region,size", [("KR", "250"), ("CN", "250"), ("JP", "25"), ("EU", "40")]
+    "region,size", [("KR", "250"), ("CN", "40"), ("JP", "25"), ("EU", "40")]
 )
 def test_converter_accepts_each_region_unit(client, region, size):
     response = client.get("/api/v1/convert", {"category": "shoes", "from": region, "size": size})
@@ -43,7 +43,7 @@ def test_converter_accepts_each_region_unit(client, region, size):
 
 
 @pytest.mark.parametrize(
-    "region,size", [("KR", "25"), ("CN", "40"), ("XX", "9"), ("US", "-100"), ("US", "1e300")]
+    "region,size", [("KR", "25"), ("CN", "250"), ("XX", "9"), ("US", "-100"), ("US", "1e300")]
 )
 def test_converter_rejects_wrong_unit_region_and_range(client, region, size):
     response = client.get("/api/v1/convert", {"category": "shoes", "from": region, "size": size})
@@ -117,3 +117,12 @@ def test_security_headers(client):
     response = client.get("/api/v1/source")
     assert response["X-Frame-Options"] == "DENY"
     assert "frame-ancestors 'none'" in response["Content-Security-Policy"]
+
+
+@pytest.mark.django_db
+def test_chart_listing_hides_sample_drafts(client):
+    brand = Brand.objects.get(name="Nike")
+    charts = client.get(f"/api/v1/brands/{brand.id}/charts").json()
+    assert charts
+    assert {chart["status"] for chart in charts} == {"verified"}
+    assert not any("example.com" in chart["source_url"] for chart in charts)

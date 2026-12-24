@@ -1,0 +1,11 @@
+# Versions the Docker image is built with. Regenerate with pip freeze after an upgrade.
+asgiref==3.14.0
+Django==6.1.4
+gunicorn==27.0.1
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+packaging==26.4
+pillow==13.0.0
+pytesseract==0.3.13
+sqlparse==0.6.1
+whitenoise==6.12.0
