@@ -33,7 +33,8 @@ def test_resolve_how_to_measure_url_nike_women_tops():
     )
     assert "womens-tops-alpha" in url
 
-def test_nike_slot_without_a_guide_page_has_no_link():
+def test_nike_slot_without_its_own_page_links_the_same_category():
     from app.measurement_guides import resolve_how_to_measure_url
 
-    assert resolve_how_to_measure_url(brand_name="Nike", category="dress", gender="men") is None
+    url = resolve_how_to_measure_url(brand_name="Nike", category="dress", gender="men")
+    assert url == "https://www.nike.com/size-fit/womens-skirt-dress"

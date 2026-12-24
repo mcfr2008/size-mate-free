@@ -114,7 +114,9 @@ def resolve_how_to_measure_url(*, brand_name: str, category: str, gender: str) -
         ("shoes", "unisex"): "https://www.nike.com/size-fit/mens-footwear",
     }
     if brand_name in {"Nike", "Jordan"}:
-        return nike.get(slot)
+        # A slot without its own page borrows the guide for the same category.
+        by_category = {"tops": ("tops", "men"), "pants": ("pants", "men"), "dress": ("dress", "women")}
+        return nike.get(slot) or nike.get(by_category.get(category, ("shoes", "men")))
 
     static: dict[str, str] = {
         "Uniqlo": "https://www.uniqlo.com/th/en/special-feature/measurement",
